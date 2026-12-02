@@ -1,0 +1,1014 @@
+/* === Homepage — Matching MagicPath HP Selected === */
+
+.home-template .gh-viewport { padding-top: var(--head-h); }
+
+/* -- Shared tokens -- */
+
+/* -- Photo treatment -- */
+
+/* -- S1: HERO (layered parallax; heroParallax.js moves each layer by (1 - speed) × scroll) -- */
+.home-template .gh-viewport { padding-top: 0; }
+
+/* Everything scrolls up; each layer lags the page by (1 - speed) */
+.hp-hero {
+  --speed-back: 0.25;
+  --speed-head: 0.3;   /* text drifts much slower than the page; buttons have no parallax */
+  --speed-mid: 0.6;
+  --speed-front: 0.85;   /* hill: close to page speed, but still lagging a little */
+  --speed-ctas: 0.7;     /* buttons: slowed, between the hill and the page */
+  --hp-fade: 20vh;      /* halftone dissolve, parked just below the fold */
+  position: relative;
+  overflow-anchor: none;   /* never a scroll-anchor: the decoder + parallax move things in here every frame */
+  height: calc(100vh + var(--hp-fade));
+  height: calc(100svh + var(--hp-fade));
+  overflow: hidden;
+  background: var(--theme-bg);
+}
+
+.hp-hero-art {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;                    /* the placeholder sits under the layers, over the hero's paper */
+}
+/* instant placeholder (index.hbs › --hero-lq): the whole scene in a few hundred bytes, blurred, until the far layer is in */
+.hp-hero-art::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  z-index: -1;
+  background: var(--hero-lq) center bottom / cover no-repeat;
+  filter: blur(22px);
+  transition: opacity 0.6s ease;
+}
+@media (max-width: 740px) and (max-aspect-ratio: 3/4) { .hp-hero-art::before { background-image: var(--hero-lq-phone); } }
+.hp-hero.is-lit .hp-hero-art::before { opacity: 0; }
+@media (max-width: 740px) {
+  /* hero on phones: stamp smaller, buttons low on the first screen, clear of the claim */
+  .hp-hero .hp-hero-wordmark { width: min(130px, 38vw); }
+  .hp-hero .hp-hero-ctas { bottom: calc(5vh + var(--hp-fade) + env(safe-area-inset-bottom, 0px)); flex-wrap: wrap; padding: 0 var(--space-4); }   /* low on the first screen, in thumb reach, clear of the claim */ .hp-hero-art { will-change: transform; } }
+
+.hp-hero-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  will-change: transform;
+}
+.hp-hero-back  { z-index: 0; top: -7vh; bottom: auto; opacity: 0.7; }   /* far ridges start a bit higher */
+.hp-hero-mid   { z-index: 2; }
+.hp-hero-front { z-index: 4; transform: scale(1.25); transform-origin: 50% 100%; }   /* in front of the buttons */
+.hp-hero-layer { pointer-events: none; }   /* the hill covers the buttons visually, never their clicks */
+
+/* Claim sits right in front of the far ridges, behind the canyon and the hill */
+.hp-hero-head {
+  position: absolute;
+  z-index: 1;
+  top: 13vh;
+  left: 0;
+  right: 0;
+  padding: 0 var(--space-4);
+  text-align: center;
+  will-change: transform;
+}
+/* eyebrow sits on the busy print: paper chip keeps it readable */
+
+/* the wordmark, big and centred, above the claim (the editor, 16/10/2026: the round stamp moved to the nav) */
+.hp-hero-wordmark {
+  display: block;
+  width: min(130px, 34vw);
+  margin: 0 auto;
+}
+.hp-hero-wordmark img { display: block; width: 100%; height: auto; }
+.hp-hero-wordmark + .hp-hero-title { margin-top: 4.8rem; }
+
+/* the round stamp (partials/un-stamp.hbs), used in the nav: one colour, the name along the ring, UN in the middle */
+.un-stamp { display: inline-block; }
+.un-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.un-stamp .stamp-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.36;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.un-stamp .stamp-text {
+  fill: currentColor;
+  font-family: var(--font-sans-serif);
+  font-size: 9.5px;
+  font-weight: 800;
+  stroke: currentColor;
+  stroke-width: 0.4;
+  stroke-linejoin: round;
+  letter-spacing: 0.1em;
+}
+.un-stamp .stamp-dot,
+.un-stamp .stamp-mark { fill: currentColor; }
+.un-stamp .stamp-thin { stroke-width: 0.7; }
+.un-stamp .stamp-mark-outline { fill: none; stroke: currentColor; stroke-linejoin: round; }
+
+.hp-hero-title {
+  margin-top: var(--space-4);
+  font-size: min(var(--text-display), 5.5vw);
+  color: var(--color-ink);
+}
+/* dark theme: the chip inverts — dark paper, light ink */
+
+.hp-hero-fixed { display: block; }
+/* dark theme: the claim goes paper-white */
+[data-theme="dark"] .hp-hero-title { color: #F5F0EB; }
+
+/* Rotating ending (heroRotator.js).
+   The phrases are invisible sizers stacked in one grid cell, so the block keeps
+   the height of the longest; .hp-hero-live is the visible line */
+.hp-hero-rotator {
+  display: grid;
+  contain: layout;
+  max-width: 16em;
+  margin: 0 auto;
+}
+.hp-hero-phrase,
+.hp-hero-live { grid-area: 1 / 1; }
+.hp-hero-phrase { visibility: hidden; }
+/* ending swap (heroRotator.js): fade + short slide, opacity/transform only */
+.hp-hero-live {
+  transition: opacity 0.26s ease, transform 0.26s ease;
+  will-change: opacity, transform;
+}
+.hp-hero-live.is-out { opacity: 0; transform: translateY(-0.18em); }
+.hp-hero-live.is-pre { opacity: 0; transform: translateY(0.22em); transition: none; }
+
+.hp-hero-ctas {
+  position: absolute;
+  z-index: 3;             /* one layer back: behind the foreground hill */
+  left: 0;
+  right: 0;
+  bottom: calc(33vh + var(--hp-fade));   /* same spot on screen; the dissolve starts below the fold */
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  will-change: transform;   /* desktop parallax (heroParallax.js), none on phones */
+}
+/* outline button needs a paper backing on top of the photo */
+.hp-hero-ctas .btn-outline { background: var(--theme-bg); border-color: var(--theme-bg); }
+/* the hero sits on a photo in both themes: its ink button keeps fixed colours */
+.hp-hero-ctas .btn-secondary { background: var(--color-ink); border-color: var(--color-ink); color: #F5F0EB !important; }
+.hp-hero-ctas .btn-secondary:hover { background: #4A1A1F; border-color: #4A1A1F; }
+/* dark theme: inverted — paper button, ink text (reads on the print like the light version) */
+[data-theme="dark"] .hp-hero-ctas .btn-outline { background: #F5F0EB; border-color: #F5F0EB; color: var(--color-ink) !important; }
+[data-theme="dark"] .hp-hero-ctas .btn-outline:hover { color: var(--color-accent) !important; }
+
+/* Parallax, compositor-driven: tied straight to the scroll position, so the layers never
+   trail the page by a frame (the JS version in heroParallax.js is only the fallback).
+   Each layer lags the page by --lag × the hero's height (120vh) over the first 120vh of scroll. */
+@keyframes hp-par {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, calc(var(--lag) * 120vh), 0); }
+}
+@keyframes hp-par-front {
+  from { transform: translate3d(0, 0, 0) scale(1.25); }
+  to   { transform: translate3d(0, calc(var(--lag) * 120vh), 0) scale(1.25); }
+}
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 741px) and (prefers-reduced-motion: no-preference) {
+    .hp-hero-back  { --lag: calc(1 - var(--speed-back)); }
+    .hp-hero-head  { --lag: calc(1 - var(--speed-head)); }
+    .hp-hero-mid   { --lag: calc(1 - var(--speed-mid)); }
+    .hp-hero-front { --lag: calc(1 - var(--speed-front)); }
+    .hp-hero-ctas  { --lag: calc(1 - var(--speed-ctas)); }
+    /* longhands only: the minifier reorders declarations, and a late `animation` shorthand would wipe the timeline */
+    .hp-hero-back, .hp-hero-head, .hp-hero-mid, .hp-hero-ctas { animation-name: hp-par; }
+    .hp-hero-front { animation-name: hp-par-front; }
+    .hp-hero-back, .hp-hero-head, .hp-hero-mid, .hp-hero-front, .hp-hero-ctas {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120vh;
+    }
+  }
+  /* phones: the whole hero just lags a little */
+  @media (max-width: 740px) and (prefers-reduced-motion: no-preference) {
+    .hp-hero-art {
+      --lag: 0.3;
+      animation-name: hp-par;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120vh;
+    }
+  }
+}
+
+/* -- S4: BRÈVES -- */
+/* one line under the hero that says what the site is: the serif voice, centred, lots of air */
+.hp-intro {
+  position: relative;
+  padding: calc(var(--space-section) * 1.4) var(--space-page);
+  text-align: center;
+}
+/* set apart from the feed below: a hairline across the page gutters, like the book band's rules */
+.hp-intro::after {
+  content: '';
+  position: absolute;
+  left: var(--space-page); right: var(--space-page); bottom: 0;
+  border-bottom: 1px solid var(--theme-line-subtle);
+}
+/* the line itself in the display sans, bold; its gloss underneath in the serif italic, smaller */
+.hp-intro-title {
+  max-width: 20ch;
+  margin: 0 auto;
+  font-family: var(--font-sans-serif);
+  font-weight: 800;
+  font-size: clamp(3.2rem, 4vw, 5.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--theme-text);
+  text-wrap: balance;
+}
+.hp-intro-sub {
+  margin: var(--space-4) auto 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 2.8vw, 3.8rem);
+  line-height: 1.15;
+  color: var(--theme-text-sub);
+}
+
+.hp-breves {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  overflow: hidden;
+}
+
+.hp-breves-text {
+  padding: 120px var(--space-page);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hp-breves-title {
+  margin: 24px 0 24px;
+  color: var(--theme-text);
+}
+
+.hp-breves-sub {
+  color: var(--theme-text-sub);
+  max-width: 480px;
+  margin: 0 0 32px;
+}
+
+.hp-breves-stack {
+  position: relative;
+  min-height: 620px;
+  display: block;
+  text-decoration: none;
+}
+
+/* Stack of .ds-photocard — positioning only */
+.hp-breves-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(68%, 360px);
+  transition: transform 0.4s ease;
+}
+
+/* stacked cards: soft, warm drop shadow so the pile reads as physical */
+.hp-breves-card { box-shadow: var(--shadow-md); }
+.hp-breves-card:nth-child(1) { transform: translate(-50%, -50%) rotate(3deg);   z-index: 4; }
+.hp-breves-card:nth-child(2) { transform: translate(-46%, -52%) rotate(-4deg);  z-index: 3; }
+.hp-breves-card:nth-child(3) { transform: translate(-54%, -49%) rotate(7deg);   z-index: 2; }
+.hp-breves-card:nth-child(4) { transform: translate(-49%, -51%) rotate(-9deg);  z-index: 1; }
+@media (hover: hover) {
+  .hp-breves-stack:hover .hp-breves-card:nth-child(1) { transform: translate(-36%, -38%) rotate(4deg); }    /* lower right */
+  .hp-breves-stack:hover .hp-breves-card:nth-child(2) { transform: translate(-14%, -66%) rotate(10deg); }   /* upper right */
+  .hp-breves-stack:hover .hp-breves-card:nth-child(3) { transform: translate(-88%, -36%) rotate(-9deg); }   /* lower left */
+  .hp-breves-stack:hover .hp-breves-card:nth-child(4) { transform: translate(-66%, -68%) rotate(-6deg); }   /* upper left */
+  .hp-breves-stack:hover .hp-breves-go { opacity: 1; }
+}
+
+/* stamp on the stack — Airbnb-style: one-colour outline, no fill, line icon */
+.hp-breves-calendar {
+  position: absolute;
+  top: calc(50% - min(34%, 180px) * 1.25 - 40px);
+  left: calc(50% + min(34%, 180px) - 70px);
+  z-index: 5;
+  width: 104px;
+  height: 94px;
+  color: var(--color-ink);       /* darkest ink, in both themes (outline only) */
+  transform: rotate(-9deg);
+  pointer-events: none;
+}
+[data-theme="dark"] .hp-breves-calendar { color: var(--theme-text); }   /* dark mode: same as the brèves title */
+.hp-breves-calendar svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* Hover: the call to action appears over the fanned-out stack */
+.hp-breves-go {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ease);
+}
+.hp-breves-stack:focus-visible .hp-breves-go { opacity: 1; }
+[data-theme="dark"] .hp-breves-go { background: #D8CFC6; border-color: #D8CFC6; }   /* a shade brighter than the default dark-mode ink button */
+/* touch screens, phones and tablets: no hover to reveal it, so the button stays in view, on top of
+   the stack, in its middle */
+@media (hover: none), (max-width: 1099px) {
+  .hp-breves-go { opacity: 1; white-space: nowrap; }
+}
+
+/* "Cette semaine" — latest brève, compact, single colour */
+.hp-thisweek {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  --inner-radius: 8px;
+  max-width: 420px;
+  padding: var(--space-2);
+  border: var(--border-subtle);
+  /* concentric corners: outer = inner + padding + border */
+  border-radius: calc(var(--inner-radius) + var(--space-2) + 1px);
+  text-decoration: none;
+  color: var(--theme-text);
+  transition: border-color var(--ease);
+}
+/* hover = colour only: nothing moves, scales or reflows (overrides the global a[class]:hover transition) */
+.hp-thisweek,
+.hp-thisweek:hover { transition: border-color 0.2s ease; transform: none; }
+.hp-thisweek:hover { border-color: var(--color-accent); }
+.hp-thisweek:hover .hp-thisweek-label,
+.hp-thisweek:hover .hp-thisweek-title { color: var(--color-accent); }
+
+.hp-thisweek-img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--inner-radius);
+  display: block;
+}
+
+.hp-thisweek-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.hp-thisweek-label {
+  display: block;
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  color: var(--theme-text-muted);
+  transition: color 0.2s ease;
+}
+.hp-thisweek-title {
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  color: var(--theme-text-sub);
+  text-wrap: balance;
+  transition: color 0.2s ease;   /* full title, wraps to 2–3 lines — never clipped */
+}
+
+/* -- S5: FORMATS LONGS — the library, on the page's own paper: prints in ink, stamps, the hat -- */
+.hp-long {
+  position: relative;
+  padding: var(--space-section) var(--space-page);
+  background: var(--theme-bg2);          /* its own paper, a shade down — not inverted */
+}
+.hp-long-head {
+  max-width: 1600px;                     /* the site's content width: same edge as the nav on wide screens */
+  margin-left: auto;
+  margin-right: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-8);
+  margin-bottom: var(--space-7);
+}
+.hp-long-title {
+  margin: 0;
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-display);
+  font-weight: var(--weight-bold);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--theme-text);
+  text-wrap: balance;
+}
+.hp-long-lead { margin: 0; max-width: 42ch; font-family: var(--font-sans-serif); font-size: var(--text-lg); line-height: 1.55; color: var(--theme-text-sub); }
+
+.hp-long-club {
+  position: absolute;
+  z-index: 3;
+  left: -16px;                         /* stamped on the left end of the headline, overlapping it */
+  top: -66px;
+  width: 136px;
+  height: 136px;
+  color: var(--color-hat);
+  transform: rotate(-28deg);
+  pointer-events: none;
+}
+.hp-long-club svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.club-stamp .club-line { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+.club-stamp .club-text { fill: currentColor; stroke: currentColor; stroke-width: 0.35; stroke-linejoin: round; font-family: var(--font-sans-serif); font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; }
+
+.club-stamp .club-wave { stroke-linecap: round; }   /* same weight as the rings */
+.club-stamp .club-fill { fill: currentColor; }
+.club-stamp .club-hat { stroke-width: 1.7; }   /* the hat is drawn in line now (partials/icons/hat-paths.hbs) */
+
+/* round club seal: smaller ring text and a smaller inner circle so rim, text and circle breathe;
+   the hat and waves are scaled to 0.88, strokes compensated so they keep the same weight */
+.club-stamp .club-ring { font-size: 8px; letter-spacing: 0.14em; }
+.club-stamp .club-core .club-hat { stroke-width: 1.93; }
+.club-stamp .club-core .club-wave { stroke-width: 2.5; }
+/* the round seal draws finer than the other stamps (the diesel stamp keeps 2.2):
+   rim and circle 1.7, waves 1.7 and hat 1.4 once the 0.88 core scale is applied */
+.club-round .club-line { stroke-width: 1.7; }
+.club-round .club-core .club-wave { stroke-width: 1.93; }
+.club-round .club-core .club-hat { stroke-width: 1.6; }
+.hp-long-titlewrap { position: relative; justify-self: start; }
+
+.hp-long-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+  max-width: 1600px;                     /* contained at the site's content width, like everything else */
+  margin: 0 auto;
+}
+.hp-long-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  text-decoration: none;
+}
+.hp-long-name {
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-5xl);
+  font-weight: var(--weight-bold);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.hp-long-desc { max-width: 40ch; font-family: var(--font-sans-serif); font-size: var(--text-sm); line-height: 1.5; color: var(--theme-text-sub); }
+.hp-long-foot { display: flex; align-items: center; gap: var(--space-4); font-family: var(--font-sans-serif); font-size: var(--text-sm); }
+/* the count, as a rubber stamp: outline only, a little tilted */
+.hp-long-print .hp-long-stamp { --count-tilt: var(--stamp-tilt, 3deg); }   /* look: .ds-count (ds.css) */
+/* the count sits in the tile's top-right corner, the foot keeps only the link */
+.hp-long-stamp { position: absolute; top: var(--space-6); right: var(--space-6); z-index: 3; }
+/* the tile is the link: its only call to action is a round arrow, no words */
+.hp-long-go {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; flex-shrink: 0;
+  border: 1.5px solid currentColor; border-radius: 50%;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.hp-long-go svg { width: 20px; height: 20px; transition: transform 0.25s ease; }
+.hp-long-tile:hover .hp-long-go svg { transform: translateX(4px); }   /* the only hover: the arrow slides on, the circle stays as it is */
+
+/* Livres: the real covers, standing on a shelf, on the second paper */
+.hp-long-books {
+  grid-column: span 5;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-7);
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+.hp-long-shelf {                        /* no shelf: two books tossed on the tile, the top one off the edge */
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  margin: calc(var(--space-7) * -1) calc(var(--space-7) * -1) 0;
+}
+.hp-long-book {
+  position: absolute;
+  width: 45%;
+  aspect-ratio: 2 / 3;
+  border-radius: 2px 5px 5px 2px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);          /* solid cast, no blur */
+  transition: transform 0.5s cubic-bezier(.2,.7,.2,1);
+}
+.hp-long-book img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hp-long-book::after {                   /* spine crease + a little light on the cover */
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.3) 0%, rgba(255,255,255,.14) 3%, rgba(0,0,0,.06) 6%, transparent 10%),
+    linear-gradient(160deg, rgba(255,255,255,.12), transparent 40%);
+}
+.hp-long-book:nth-child(1) { top: -14%; left: 9%; z-index: 1; transform: rotate(-16deg); }
+.hp-long-book:nth-child(2) { bottom: 2%; right: 10%; z-index: 2; transform: rotate(11deg); }
+.hp-long-books .hp-long-info { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-6); }
+
+/* Essais / Guides: the latest one as a big ink print (dither.js: mono, colour on hover) */
+.hp-long-print { grid-column: span 7; aspect-ratio: 16 / 9; height: auto; color: #F5F0EB; }   /* ratio kept at every width */
+/* ink from the bottom for the title, and a soft shade in the top-right corner for the count stamp:
+   the paper-white stamp vanished on pale photos (the Guides line drawing) */
+.hp-long-print::after { inset: 0; background:
+  radial-gradient(ellipse 45% 40% at 100% 0%, rgba(43,7,11,.55) 0%, rgba(43,7,11,0) 100%),
+  linear-gradient(to top, rgba(43,7,11,.88) 0%, rgba(43,7,11,.45) 45%, rgba(43,7,11,0) 75%); }
+.hp-long-print .ds-photocard-img, .hp-long-print .dz { transition: opacity 0.35s ease, transform 0.6s ease; }
+.hp-long-print:hover .ds-photocard-img,
+.hp-long-print:hover .dz { transform: scale(1.04); }
+.hp-long-print .hp-long-info {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-7);
+}
+.hp-long-print .hp-long-name { text-shadow: 0.03em 0.03em 0 rgba(43,7,11,.35); }
+.hp-long-tagline { max-width: 34ch; font-family: var(--font-sans-serif); font-size: var(--text-base); line-height: 1.35; color: #F5F0EB; }
+.hp-long-tagline small { display: block; margin-bottom: 2px; font-size: var(--text-xs); color: rgba(245,240,235,.7); }
+
+@media (max-width: 1099px) {
+  .hp-long-club { width: 112px; height: 112px; top: -58px; left: -24px; }
+}
+@media (max-width: 740px) {
+  .hp-long-head { grid-template-columns: 1fr; gap: var(--space-5); }
+  .hp-long-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+  .hp-long-books, .hp-long-print { grid-column: auto; grid-row: auto; }
+  .hp-long-print { aspect-ratio: 4 / 3; }
+  .hp-long-books { min-height: 520px; }
+  .hp-long-book { width: min(40%, 220px); }   /* the tile goes full width here: covers in % of it grew past the tile and over its text */
+  .hp-long { padding: var(--space-8) 16px; }
+  .hp-long-books, .hp-long-print .hp-long-info { padding: var(--space-5); }
+  .hp-long-name { font-size: var(--text-4xl); }
+  .hp-long-titlewrap { justify-self: stretch; }            /* full width, so the stamp can sit on the right */
+  .hp-long-title { font-size: 5.6rem; line-height: 1; padding-right: 96px; }
+  .hp-long-club { width: 96px; height: 96px; top: -40px; left: auto; right: -6px; transform: rotate(14deg); }
+  .hp-long-shelf { min-height: 240px; margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) 0; }
+}
+
+/* -- S6: PODCAST (compact) -- */
+.hp-podcast {
+  /* a big card inside the brèves section, spanning both columns */
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+  width: min(1600px, 100% - 2 * var(--space-page));    /* as wide as the long-form grid below, on the page gutter */
+  justify-self: center;
+  margin: 0 0 96px;
+  padding: var(--space-8);
+  background: var(--theme-bg2);
+  border-radius: var(--radius-card);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* print texture in the corner (dither.js › cornerHalftone): page-coloured dots growing
+   toward the bottom-left until they merge */
+.hp-podcast .dz-corner {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  bottom: 0;
+  width: 55%;
+  height: 90%;
+  pointer-events: none;
+}
+
+.hp-podcast-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.hp-podcast-title {
+  margin: 0;
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--theme-text);
+  text-wrap: balance;
+}
+.hp-podcast-lead {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--theme-text-sub);
+}
+.hp-podcast-all { margin-top: var(--space-3); }
+
+.hp-extraits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* lighter: plain rows, a hairline between them */
+.hp-extrait {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+}
+.hp-extrait:first-child { padding-top: 0; }
+.hp-extrait + .hp-extrait { border-top: 1px solid var(--theme-border); }
+
+/* plain round ink play button */
+.hp-extrait-play {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.hp-extrait-btn {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--theme-text);
+  color: var(--theme-bg);
+  transition: background 0.2s ease;
+}
+.hp-extrait-btn svg { width: 11px; height: 11px; }
+.hp-extrait .hp-icon-pause, .hp-extrait.is-playing .hp-icon-play { display: none; }
+.hp-extrait.is-playing .hp-icon-pause { display: block; }
+
+.hp-extrait-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+}
+.hp-extrait-title {
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: 1.25;
+  color: var(--theme-text);
+  text-decoration: none;
+}
+/* hover: the whole row answers, colour only, nothing moves */
+.hp-extrait-title { transition: color 0.2s ease; }
+.hp-extrait-meta { transition: color 0.2s ease; }
+.hp-extrait:hover .hp-extrait-title,
+.hp-extrait:hover .hp-extrait-meta { color: var(--color-accent); }
+.hp-extrait:hover .hp-extrait-btn { background: var(--color-accent); color: var(--color-on-accent); }
+.hp-extrait-meta {
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-xs);
+  color: var(--theme-text-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+/* progress: an orange ring filling round the play button, only while playing */
+.hp-extrait-bar { display: none; }
+.hp-extrait-play { position: relative; overflow: visible; }
+.hp-extrait-play::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(var(--color-accent) calc(var(--progress, 0) * 360deg), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.hp-extrait.is-playing .hp-extrait-play::before,
+.hp-extrait[style*="--progress"] .hp-extrait-play::before { opacity: 1; }
+
+/* -- S7: AUTHORS + CONTRIBUTE -- */
+.hp-authors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding: 96px var(--space-page);
+  align-items: center;
+  overflow: hidden;              /* the grid runs off the right edge */
+}
+
+.hp-authors-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+.hp-authors-text .ds-h2 { margin-bottom: var(--space-1); }
+.hp-authors-ctas { margin-top: var(--space-4); }
+
+.hp-authors-ctas {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.hp-authors-grid {
+  display: grid;
+  --tile: clamp(190px, 17vw, 340px);   /* scales with the screen: 4 tiles ≈ 68vw in a ~45vw column, the last always cut */
+  grid-template-columns: repeat(4, var(--tile));
+  gap: 10px;
+  margin-right: -60vw;
+}
+
+.hp-author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--theme-text);
+}
+
+.hp-author-avatar {
+  width: var(--tile, 190px);
+  height: var(--tile, 190px);
+  border-radius: 14px;            /* rounded square, not a circle */
+  position: relative;             /* holds the print canvas (dither.js) */
+  overflow: hidden;
+  background: var(--theme-bg2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hp-author-avatar img { width: 100%; height: 100%; object-fit: cover; }
+/* post count: a small, quiet notification bubble on the corner */
+.hp-author-pic { position: relative; display: block; }
+.hp-author-count {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: var(--theme-bg2);
+  border: 2px solid var(--theme-bg);
+  color: var(--theme-text-muted);
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hp-author-avatar svg { width: 60%; height: 60%; }
+.hp-author-avatar svg path { fill: var(--theme-text-muted); }
+
+.hp-author-name {
+  /* on the photo, bottom-left, over a soft shade — like the photo cards */
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 11px;
+  z-index: 2;
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  color: #F5F0EB;
+  text-align: left;
+  pointer-events: none;
+}
+.hp-author-avatar::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: 1;
+  background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.55));
+  pointer-events: none;
+}
+
+/* -- Responsive -- */
+
+/* Tablets and small desktops keep the two-column sections. The headline of a column is sized by
+   its column (container units), so it never breaks one word per line next to the stack. */
+@media (min-width: 741px) and (max-width: 1279px) {
+  .hp-breves-text { container-type: inline-size; }
+  .hp-breves-title { font-size: min(var(--text-display), 16cqi); text-wrap: balance; }   /* "Une brève / par semaine.", as big as "Les longs formats" */
+  .hp-authors .ds-h2 { text-wrap: balance; }
+}
+
+/* Tablet (741–1099): every section edge sits on the shared gutter; tighter gaps, same structure */
+@media (min-width: 741px) and (max-width: 1099px) {
+  .hp-hero-title { font-size: calc(1.93vw + 4.57rem); }   /* 60 at 741 → the desktop's 5.5vw at 1280: never smaller than a section title */
+
+  .hp-breves { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .hp-breves-text { padding: var(--space-section) var(--space-4) var(--space-section) var(--space-page); }
+  .hp-breves-stack { min-height: 500px; }
+  .hp-breves-card { width: min(74%, 320px); }
+
+  .hp-podcast { gap: var(--space-6); padding: var(--space-6); width: calc(100% - 2 * var(--space-page)); margin: 0 0 var(--space-section); }
+
+  .hp-long { padding: var(--space-section) var(--space-page); }
+  .hp-long-head { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-6); margin-bottom: var(--space-6); }
+  .hp-long-print .hp-long-info, .hp-long-books { padding: var(--space-6); }
+  .hp-long-shelf { margin: calc(var(--space-6) * -1) calc(var(--space-6) * -1) 0; }
+  .hp-long-stamp { top: var(--space-5); right: var(--space-5); }
+
+  .hp-authors { grid-template-columns: 1fr; gap: var(--space-6); padding: var(--space-section) var(--space-page); }
+  /* stacked under the text: the tiles hug the right edge, the last column cut by the screen */
+  .hp-authors-grid { justify-self: end; margin-right: 0; translate: calc(var(--space-page) + var(--tile) * 0.4) 0; }   /* pushed past the page edge: the last column cut */
+}
+/* portrait tablets: the shelf takes a full row, Essais and Guides share the next one */
+@media (min-width: 741px) and (max-width: 980px) {
+  .hp-long-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hp-long-books { grid-column: 1 / -1; grid-row: auto; min-height: 440px; }
+  .hp-long-print { grid-column: span 1; aspect-ratio: 4 / 5; }
+  .hp-long-book { width: min(34%, 220px); }
+}
+
+@media (max-width: 740px) {
+  .hp-breves { grid-template-columns: 1fr; }
+  .hp-breves-text { padding: 80px 32px 24px; }
+  .hp-podcast { grid-template-columns: 1fr; gap: var(--space-6); }
+  .hp-authors { grid-template-columns: 1fr; padding: 64px 32px; }
+  /* hero claim: bigger on phones (desktop caps it at 5.5vw) */
+  .hp-hero-title { font-size: 9.5vw; }
+
+  .hp-breves-stack { min-height: 440px; }
+  .hp-breves-card { width: min(72%, 320px); }   /* capped: wider than 320 the card outgrew its 440px box and climbed over the text (600–740px screens) */
+  .hp-breves-calendar { width: 80px; height: 72px; }
+  .hp-breves-text, .hp-authors { padding-left: 24px; padding-right: 24px; }
+  .hp-podcast { width: calc(100% - 32px); margin: 0 0 48px; padding: var(--space-5); }
+  .hp-extrait { gap: var(--space-4); }
+  .hp-extrait-title { font-size: var(--text-base); }
+  .hp-authors-ctas { flex-direction: column; align-items: flex-start; }
+}
+
+/* Tablet and phone: the authors grid fills the column in three columns and runs off the bottom of
+   the section instead of the right. Its height is ~2.4 rows (aspect-ratio 5/4 of its own width),
+   so the third row is always cut by the section's edge — a hint that there are more. */
+@media (max-width: 980px) {
+  .hp-authors { padding-bottom: 0; }
+  .hp-authors-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-right: 0;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    align-content: start;
+  }
+  /* tiles follow their column here: fixed 190px pictures overflowed a 100px column */
+  .hp-authors-grid .hp-author, .hp-authors-grid .hp-author-pic, .hp-authors-grid .hp-author-avatar { width: 100%; }
+  .hp-authors-grid .hp-author-pic, .hp-authors-grid .hp-author-avatar { height: auto; aspect-ratio: 1; }
+}
+
+/* Home: the last authors row runs under the footer's halftone instead of stopping short of it.
+   The footer is pulled up over the section by its fade height; its top band is see-through and the
+   dots there grow in the footer's own colour (dither.js › footerDissolve, "over" mode). */
+.home-template .hp-authors { margin-bottom: -96px; padding-bottom: 96px; }
+.home-template .gh-foot { background: linear-gradient(to bottom, transparent var(--foot-fade), var(--theme-bg2) var(--foot-fade)); }
+@media (max-width: 980px) { .home-template .hp-authors { padding-bottom: 0; } }
+
+/* phones: the "Les longs formats" head in one column that can't be stretched by the title + stamp,
+   the intro a size down so it reads as a lead, not a second headline */
+@media (max-width: 740px) {
+  .hp-long-head { grid-template-columns: minmax(0, 1fr); }
+  .hp-long-title { padding-right: 72px; }
+  .hp-long-lead { font-size: var(--text-md); max-width: none; }
+}
+
+/* Essais / Guides as plain tiles: a flat field of house ink, the name huge, nothing else to look at.
+   Essais in ink, Guides in the warm brown of the dark paper; the shade from the photo version goes. */
+.hp-long-plain { background: var(--color-ink, #2B070B); transition: background-color .3s ease; }
+.hp-long-plain[data-kind="guides"] { background: #4A2E22; }
+.hp-long-plain::after { display: none; }
+.hp-long-plain .hp-long-name { font-size: clamp(5.6rem, 8vw, 12rem); line-height: .9; letter-spacing: -0.035em; text-shadow: none; }
+.hp-long-plain .hp-long-tagline { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.9rem, 1.6vw, 2.4rem); line-height: 1.25; color: rgba(245,240,235,.78); }
+.hp-long-plain:hover { background: #3A0E13; }
+.hp-long-plain[data-kind="guides"]:hover { background: #5A3828; }
+[data-theme="dark"] .hp-long-plain { background: #1E1715; }
+[data-theme="dark"] .hp-long-plain[data-kind="guides"] { background: #3D2A22; }
+/* the page heroes' rough paper (speckles.svg, pages.css) on the plain tiles: paper-coloured specks on the ink */
+.hp-long-plain::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: #F5F0EB; opacity: 0.4;
+  -webkit-mask: url('../images/speckles.svg') 0 0 / 480px 480px repeat;
+          mask: url('../images/speckles.svg') 0 0 / 480px 480px repeat;
+}
+.hp-long-plain[data-kind="guides"]::before { -webkit-mask-position: 240px 160px; mask-position: 240px 160px; }
+/* Livres | Essais + Guides: half and half (desktop; tablets and phones keep their own layout) */
+@media (min-width: 981px) {
+  .hp-long-books { grid-column: span 6; }
+  .hp-long-print.hp-long-plain { grid-column: span 6; }
+}
+/* the two tossed books in 3D (assets/js/book3d.js): the canvas replaces the flat cover and its fake
+   crease/shadow; the tile's own tilt still applies around it */
+.hp-long-book.has-book3d { overflow: visible; box-shadow: none; border-radius: 0; }
+.hp-long-book.has-book3d::after { display: none; }
+/* the arrow sits on the same line as the text under the name, on the right */
+.hp-long-print .hp-long-info,
+.hp-long-books .hp-long-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-5); row-gap: var(--space-3); align-content: end; align-items: center; }
+.hp-long-info > .hp-long-name { grid-column: 1 / -1; }
+.hp-long-info > :not(.hp-long-name):not(.hp-long-foot) { grid-column: 1; }
+.hp-long-info > .hp-long-foot { grid-column: 2; }   /* auto-placed right after the text: same row */
+/* the count stamps on the long-format tiles: much lighter — regular weight, a hairline, faded */
+/* the two books swapped: the first on the right, the second on the left, back to back */
+.hp-long-book:nth-child(1) { top: auto; left: auto; bottom: 2%; right: 10%; z-index: 2; transform: rotate(11deg); }
+.hp-long-book:nth-child(2) { bottom: auto; right: auto; top: -14%; left: 9%; z-index: 1; transform: rotate(-16deg); }
+/* Livres: its name the same size as Essais and Guides */
+.hp-long-books .hp-long-name { font-size: clamp(5.6rem, 8vw, 12rem); line-height: .9; letter-spacing: -0.035em; }
+
+/* Livres: the still 3D renders (covers/<slug>-3d.png). The image is the render's whole frame (1.36x the
+   book, the book centred in it), no crease or shadow of its own; it drifts on the scroll (shelfParallax.js) */
+.hp-long-book-3d { overflow: visible; box-shadow: none; border-radius: 0; background: none; transform: translate3d(0, var(--py, 0px), 0) rotate(var(--rot, 0deg)); will-change: transform; }
+.hp-long-book-3d::after { display: none; }
+.hp-long-book-3d img { position: absolute; left: -18%; top: -18%; width: 136%; height: 136%; max-width: none; object-fit: contain; }
+.hp-long-book-3d:nth-child(1) { top: auto; left: auto; bottom: 2%; right: 10%; z-index: 2; --rot: 11deg; transform: translate3d(0, var(--py, 0px), 0) rotate(var(--rot)); }
+.hp-long-book-3d:nth-child(2) { bottom: auto; right: auto; top: -14%; left: 9%; z-index: 1; --rot: -16deg; transform: translate3d(0, var(--py, 0px), 0) rotate(var(--rot)); }
+
+/* The podcast card and the email signup (partials/home-signup.hbs) share a row: 2/3 – 1/3.
+   Members have no signup card: the podcast card takes the row, as before. */
+.hp-duo {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  width: min(1600px, 100% - 2 * var(--space-page));
+  justify-self: center;
+  margin: 0 0 96px;
+}
+.hp-duo:not(:has(.hp-signup)) { grid-template-columns: 1fr; }
+.hp-duo > .hp-podcast { width: auto; margin: 0; grid-column: auto; justify-self: stretch; }
+.hp-signup {
+  display: flex; flex-direction: column; justify-content: center; gap: var(--space-3);
+  padding: var(--space-7);
+  border-radius: var(--radius-card);
+  background: var(--color-ink, #2B070B);
+  color: #F5F0EB;
+}
+.hp-signup-k { font-family: var(--font-serif); font-style: italic; font-size: var(--text-md); color: rgba(245, 240, 235, 0.7); }
+.hp-signup-title { margin: 0; font-family: var(--font-sans-serif); font-size: clamp(2.4rem, 2.1vw, 3.2rem); font-weight: var(--weight-bold); line-height: 1.1; letter-spacing: -0.015em; color: #F5F0EB; text-wrap: balance; }
+.hp-signup-sub { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.7rem, 1.3vw, 2rem); line-height: 1.3; color: rgba(245, 240, 235, 0.8); }
+/* the form: the brèves one, stacked and in the card's colours */
+.hp-signup .br-sub-form { margin: var(--space-2) 0 0; width: 100%; flex-direction: column; border-color: rgba(245, 240, 235, 0.25); }
+.hp-signup .br-sub-input { flex: none; color: #F5F0EB; }
+.hp-signup .br-sub-input::placeholder { color: rgba(245, 240, 235, 0.5); }
+.hp-signup .br-sub-btn { background: #F5F0EB; color: var(--color-ink, #2B070B); width: 100%; }
+.hp-signup .br-sub-msg { color: rgba(245, 240, 235, 0.8); }
+.hp-signup-fine { margin: 0; font-family: var(--font-sans-serif); font-size: var(--text-xs); line-height: 1.5; color: rgba(245, 240, 235, 0.6); }
+@media (max-width: 980px) {
+  .hp-duo { grid-template-columns: 1fr; width: calc(100% - 2 * var(--space-page)); margin: 0 0 var(--space-section); }
+  .hp-signup { padding: var(--space-6); }
+}
+@media (max-width: 740px) { .hp-duo { width: calc(100% - 32px); margin: 0 0 48px; } }
+.hp-signup .br-sub-form.hp-signup-form { display: grid; grid-template-columns: 1fr; gap: var(--space-2); }
+.hp-signup .br-sub-form.hp-signup-form .br-sub-input,
+.hp-signup .br-sub-form.hp-signup-form .br-sub-btn { width: 100%; min-width: 0; }
+/* home signup: the field and the button as two separate pieces, no frame around both */
+.hp-signup .br-sub-form.hp-signup-form { padding: 0; border: 0; gap: var(--space-3); }
+.hp-signup .br-sub-form.hp-signup-form .br-sub-input { height: 56px; border: 1px solid rgba(245, 240, 235, 0.3); background: rgba(245, 240, 235, 0.06); }
+.hp-signup .br-sub-form.hp-signup-form .br-sub-input:focus { border-color: #F5F0EB; background: rgba(245, 240, 235, 0.1); }
+.hp-signup .br-sub-form.hp-signup-form .br-sub-btn { height: 56px; }
+
+/* Home, the club under the long formats (partials/home-club.hbs, 18/10/2026): a few words in a hairline frame,
+   on the section's own paper; the one orange is the trial button. */
+.hp-club {
+  max-width: 1600px;
+  margin: var(--space-8) auto 0;
+  padding: var(--space-6) var(--space-7);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.hp-club-kicker { margin: 0 0 var(--space-2); font-family: var(--font-serif); font-style: italic; font-size: var(--text-lg); color: var(--theme-text-sub); }
+.hp-club-title { margin: 0; font-family: var(--font-sans-serif); font-size: var(--text-2xl); font-weight: var(--weight-bold); line-height: 1.1; letter-spacing: -0.01em; color: var(--theme-text); }
+.hp-club-lead { margin: var(--space-3) 0 0; font-size: var(--text-base); line-height: 1.5; color: var(--theme-text-sub); }
+.hp-club-cta { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.hp-club-go { display: inline-flex; }
+.hp-club-reassure { margin: 0; font-size: var(--text-sm); color: var(--theme-text-muted); }
+@media (max-width: 740px) {
+  .hp-club { flex-direction: column; align-items: stretch; padding: var(--space-5); margin-top: var(--space-7); }
+  .hp-club-cta { align-items: stretch; text-align: center; }
+  .hp-club-go { justify-content: center; }
+}

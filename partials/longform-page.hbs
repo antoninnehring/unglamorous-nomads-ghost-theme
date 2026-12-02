@@ -1,0 +1,42 @@
+{{!-- Essais / Guides: few texts, so each one gets room. Pass verb="Lire l'essai" id="essais" --}}
+<div class="lf">
+  {{#tag}}
+  <header class="lf-hero">
+    <div class="lf-hero-text">
+      <span class="lf-kicker">Les longs formats</span>
+      <h1 class="lf-title">{{name}}</h1>
+      {{#if description}}<p class="lf-lead">{{description}}</p>{{/if}}
+      {{> "club-note" id=slug}}
+    </div>
+  </header>
+  {{/tag}}
+
+  <div class="lf-list" data-total="{{pagination.total}}" data-page="{{pagination.page}}" data-limit="{{pagination.limit}}">
+    {{#foreach posts}}
+    <article class="lf-item">
+      <a href="{{url}}" class="lf-media" aria-label="{{title}}">
+        {{#match ../id "guides"}}
+        {{!-- a guide shows its printed booklet (covers/<slug>.jpg, the editor's mockups), like a book; the photo if there is none --}}
+        <span class="lf-media-box lf-booklet"><img class="lf-cover" src="/content/images/size/w600/format/webp/covers/{{slug}}.jpg" srcset="/content/images/size/w300/format/webp/covers/{{slug}}.jpg 300w, /content/images/size/w600/format/webp/covers/{{slug}}.jpg 600w" sizes="(max-width: 740px) 60vw, 300px" alt="Couverture de {{title}}"{{#unless @first}} loading="lazy"{{/unless}}{{#if feature_image}} onerror="this.onerror=null;this.className='lf-img';this.parentNode.classList.remove('lf-booklet');this.src='{{img_url feature_image size="l"}}'"{{/if}}></span>
+        {{else}}
+        <span class="lf-media-box">{{#if feature_image}}<picture class="pp"><source type="image/avif" {{#unless @first}}data-{{/unless}}srcset="{{> "print-srcset-avif" src=feature_image}}" sizes="{{#if @first}}(max-width: 740px) and (min-resolution: 2.2dppx) 75vw, {{/if}}(max-width: 740px) 100vw, 50vw"><img class="lf-img" {{#unless @first}}data-{{/unless}}srcset="{{> "print-srcset" src=feature_image}}" sizes="{{#if @first}}(max-width: 740px) and (min-resolution: 2.2dppx) 75vw, {{/if}}(max-width: 740px) 100vw, 50vw" {{#unless @first}}data-{{/unless}}src="{{img_url feature_image size='l'}}" alt=""{{#if @first}} fetchpriority="high"{{else}} data-lazy-print{{/if}}></picture>{{/if}}</span>
+        {{#unless access}}{{#has visibility="paid"}}{{> "club-seal"}}{{/has}}{{/unless}}
+        {{/match}}
+      </a>
+      <div class="lf-body">
+        <span class="lf-num" data-i="{{@number}}">N° {{@number}}</span>
+        <h2 class="lf-item-title"><a href="{{url}}">{{title}}</a></h2>
+        <p class="lf-excerpt">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{excerpt words="45"}}…{{/if}}</p>
+        <p class="lf-by">{{primary_author.name}} · {{reading_time minute="1 min de lecture" minutes="% min de lecture"}} · {{date format="MMMM YYYY"}}</p>
+        <a href="{{url}}" class="btn btn-secondary lf-go">{{../verb}}</a>
+      </div>
+    </article>
+    {{/foreach}}
+  </div>
+
+  {{#if pagination.pages}}{{#if pagination.next}}
+  <nav class="br-pages"><a class="btn btn-secondary btn-sm" href="{{page_url pagination.next}}">Plus anciens →</a></nav>
+  {{/if}}{{/if}}
+</div>
+
+{{> "explorateur-cta"}}

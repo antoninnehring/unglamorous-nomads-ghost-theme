@@ -1,0 +1,22 @@
+{{!-- The player of partials/ecouter.hbs, given the candidate audio posts (audio=), optionally only those
+     titled like the brève (want=). assets/js/ecouter.js picks among them and builds it. --}}
+<section class="ecoute" aria-label="Écouter cette histoire" hidden>
+    {{#foreach audio}}{{> "ecouter-src" by="slug" canread=../canread}}{{/foreach}}
+    {{#foreach more}}{{#match title ../want}}{{> "ecouter-src" by="title" canread=../canread}}{{/match}}{{/foreach}}
+    <button type="button" class="ecoute-play" aria-label="Écouter">
+        <svg class="ecoute-ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <svg class="ecoute-ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
+    </button>
+    <div class="ecoute-body">
+        <div class="ecoute-top">
+            <span class="ecoute-label">Écouter</span>
+            <span class="ecoute-meta"></span>
+        </div>
+        <div class="ecoute-track" role="slider" tabindex="0" aria-label="Position de lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ecoute-fill"></span></div>
+        {{#if @member}}
+        <p class="ecoute-note" hidden>Ceci est un extrait. Pour écouter l'histoire en entier, il te faut l'<a href="#/portal/account/plans" data-portal="account/plans">abonnement explorateur</a>.</p>
+        {{else}}
+        <p class="ecoute-note" hidden>Ceci est un extrait. Pour écouter l'histoire en entier, il te suffit d'un <a href="#/portal/signup/free" data-portal="signup/free">compte touriste</a>, gratuit.</p>
+        {{/if}}
+    </div>
+</section>

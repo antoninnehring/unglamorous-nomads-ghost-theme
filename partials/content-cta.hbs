@@ -1,0 +1,41 @@
+{{!-- Paywall (Ghost renders this in place of locked content, via {{content}}).
+     The free preview dissolves in halftone dots into a full-bleed band (dither.js › paywallDissolve). --}}
+{{{html}}}
+<aside class="gh-post-upgrade-cta pw">
+    <canvas class="pw-fade" aria-hidden="true"></canvas>
+    <div class="pw-band">
+        <div class="pw-inner">
+            {{!-- the text-free mark: the ring already says what it is, the wording is right below --}}
+            {{> "club-stamp" class="pw-stamp" id="pw" notext=true}}
+            {{#has visibility="members"}}
+                {{!-- the editor's words, 22/10/2026 (the designer: no capitals, « Oups ») --}}
+                <h2 class="pw-title">Oups, tu n'es pas encore un touriste</h2>
+                <p class="pw-lead">La suite de cette brève et une autre chaque mardi&nbsp;? Rejoins-nous&nbsp;! ❤️ Range ton portefeuille&nbsp;: pas de numéro de carte, pas de pub, pas de spam, que des histoires vraies&nbsp;!</p>
+                <div class="pw-actions">
+                    <a class="btn pw-btn-free" data-portal="signup/free" href="#/portal/signup/free">Je deviens touriste</a>
+                </div>
+                <p class="pw-fine">(le bouton se désabonner n'est pas planqué 😉)</p>
+            {{else}}
+                <h2 class="pw-title">La suite est réservée aux explorateurs</h2>
+                <p class="pw-lead">Contrairement aux touristes, les explorateurs ont accès à tout&nbsp;:</p>   {{!-- the editor, 18/10/2026; the list is the paid tier's benefits --}}
+                <ul class="pw-perks">
+                    {{#get "tiers" filter="type:paid+active:true" include="benefits" limit="1"}}{{#foreach tiers}}{{#foreach benefits}}<li>{{this}}</li>{{/foreach}}{{/foreach}}{{/get}}
+                </ul>
+                {{!-- the trial is the way in (strategy: the 31-day trial is the permanent offer, 18/10/2026); paying at once stays one line below --}}
+                <div class="pw-actions">
+                    {{#if @custom.trial_code}}
+                        <a class="btn pw-btn" data-track="trial_open" href="{{@site.url}}/{{@custom.trial_code}}/">{{@custom.trial_label}}</a>
+                        <a class="pw-trial" {{#if @member}}data-portal="account/plans" href="#/portal/account/plans"{{else}}data-portal="signup" href="#/portal/signup"{{/if}}>ou deviens explorateur tout de suite{{#get "tiers" filter="type:paid+active:true" include="monthly_price,yearly_price" limit="1"}}{{#foreach tiers}} · {{price monthly_price currency=currency numberFormat="short" currencyFormat="narrowSymbol"}}/mois{{/foreach}}{{/get}}</a>
+                    {{else if @member}}
+                        <a class="btn pw-btn" data-portal="account/plans" href="#/portal/account/plans">Deviens explorateur{{#get "tiers" filter="type:paid+active:true" include="monthly_price,yearly_price" limit="1"}}{{#foreach tiers}} · {{price monthly_price currency=currency numberFormat="short" currencyFormat="narrowSymbol"}}/mois{{/foreach}}{{/get}}</a>
+                    {{else}}
+                        <a class="btn pw-btn" data-portal="signup" href="#/portal/signup">Deviens explorateur{{#get "tiers" filter="type:paid+active:true" include="monthly_price,yearly_price" limit="1"}}{{#foreach tiers}} · {{price monthly_price currency=currency numberFormat="short" currencyFormat="narrowSymbol"}}/mois{{/foreach}}{{/get}}</a>
+                    {{/if}}
+                </div>
+            {{/has}}
+            {{#unless @member}}
+                <p class="pw-signin">Tu as déjà un compte&nbsp;? <a data-portal="signin" href="#/portal/signin">Connecte-toi</a></p>
+            {{/unless}}
+        </div>
+    </div>
+</aside>

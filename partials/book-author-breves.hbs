@@ -1,0 +1,15 @@
+{{!-- Bottom of a book page (the editor's idea, 18/10/2026): the author's brèves, a last way in for a hesitant reader —
+      free ones first (they can read them right away), else any; nothing if the author has no brève. --}}
+{{#get "posts" filter="authors:{{primary_author.slug}}+tag:breves+visibility:public" limit="3" include="tags,authors"}}
+<section class="book-author-breves gh-canvas">
+    <h2 class="bab-title">Découvre la plume de {{../primary_author.name}}</h2>
+    <div class="br-grid">{{#foreach posts}}{{> "breve-card"}}{{/foreach}}</div>
+</section>
+{{else}}
+{{#get "posts" filter="authors:{{primary_author.slug}}+tag:breves" limit="3" include="tags,authors"}}
+<section class="book-author-breves gh-canvas">
+    <h2 class="bab-title">Découvre la plume de {{../primary_author.name}}</h2>
+    <div class="br-grid">{{#foreach posts}}{{> "breve-card"}}{{/foreach}}</div>
+</section>
+{{/get}}
+{{/get}}

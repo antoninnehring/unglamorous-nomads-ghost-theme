@@ -1,0 +1,30 @@
+{{!< default}}
+
+<div class="gh-page ">
+        {{#tag}}
+        <div class="gh-container"></div>
+        <div class="gh-page-head gh-postfeed-header">
+            <span>
+               <h1>{{name}}</h1>
+               {{#if description}}
+                   <p>{{description}}</p>
+               {{/if}}
+            </span>
+            {{#if feature_image}}
+                <picture class="pp"><source type="image/avif" data-srcset="{{> "print-srcset-avif" src=feature_image}}" sizes="(max-width: 740px) 100vw, 50vw"><img class="gh-page-image" data-src="{{img_url feature_image size="l"}}" data-srcset="{{> "print-srcset" src=feature_image}}" sizes="(max-width: 740px) 100vw, 50vw" alt="{{name}}" data-lazy-print /></picture>
+            {{/if}}
+        </div>
+
+
+        {{/tag}}
+
+        <div class="gh-postfeed gh-feedall">
+        {{#foreach posts}}
+            {{> "card"}}    
+        {{/foreach}}
+        </div>
+
+    </div>
+</div>
+
+{{> "explorateur-cta"}}

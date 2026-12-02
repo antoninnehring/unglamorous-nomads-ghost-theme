@@ -1,0 +1,155 @@
+/* === Club Explorateur — paid membership CTA (partials/explorateur-cta.hbs) ===
+   Full-bleed, high contrast and inverted against the page: ink band on the light theme,
+   paper band on the dark one. The hat's orange (--color-hat, paid tier only) is the only colour. */
+.xp {
+  --xp-bg: #2B070B;
+  --xp-fg: #F5F0EB;
+  --xp-muted: rgba(245, 240, 235, 0.64);
+  --xp-line: rgba(245, 240, 235, 0.18);
+  --xp-panel: rgba(245, 240, 235, 0.06);
+  position: relative;
+  isolation: isolate;                  /* no overflow clip: the stamp hangs over the block's edge */
+  box-sizing: border-box;
+  width: auto;
+  margin: var(--space-section) var(--space-page);        /* a contained block, not a band: the page paper frames it */
+  border-radius: calc(var(--radius-card) * 1.5);
+  padding: var(--space-section) calc(var(--space-page) * 0.9);
+  background: var(--xp-bg);
+  color: var(--xp-fg);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-8) * 1.25);
+}
+[data-theme="dark"] .xp {
+  --xp-bg: #F5F0EB;
+  --xp-fg: #2B070B;
+  --xp-muted: rgba(43, 7, 11, 0.66);
+  --xp-line: rgba(43, 7, 11, 0.18);
+  --xp-panel: rgba(43, 7, 11, 0.05);
+}
+
+/* all-in halftone (dither.js › xpDots): solid orange dots growing into the bottom-right corner */
+.xp-dots { position: absolute; z-index: -1; right: 0; bottom: 0; width: 58%; height: 52%; pointer-events: none; border-bottom-right-radius: calc(var(--radius-card) * 1.5); }   /* anchored in the block's bottom-right corner, below the numbers */
+
+.xp-head { display: flex; flex-direction: column; gap: var(--space-5); max-width: 980px; }
+.xp-stamp {
+  position: absolute;
+  top: -62px;                          /* straddles the block's top edge, pinned to its right side */
+  right: 6%;
+  width: 170px;
+  height: 170px;
+  color: var(--color-hat);
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+.xp-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.xp-kicker { color: var(--xp-muted); }   /* type: .ds-eyebrow */
+.xp .xp-title,
+.gh-article .xp .xp-title {
+  margin: 0;
+  font-family: var(--font-sans-serif);
+  font-size: clamp(5.6rem, 9vw, 13rem);
+  font-weight: var(--weight-bold);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--xp-fg);
+}
+.xp-title em { font-style: normal; color: var(--color-hat); }
+.xp .xp-lead { margin: 0; max-width: 60ch; font-family: var(--font-sans-serif); font-size: var(--text-lg); line-height: 1.6; color: var(--xp-muted); }
+
+/* the numbers: no rules, just type */
+.xp-numbers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-7);
+}
+.xp-numbers li { display: flex; flex-direction: column; gap: var(--space-2); }
+.xp .xp-num { font-family: var(--font-sans-serif); font-size: clamp(5.6rem, 7vw, 10.4rem); font-weight: var(--weight-bold); line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--xp-fg); }
+.xp-num-label { font-family: var(--font-sans-serif); font-size: var(--text-lg); font-weight: var(--weight-bold); color: var(--color-hat); }
+.xp-num-desc { max-width: 26ch; font-family: var(--font-sans-serif); font-size: var(--text-sm); line-height: 1.5; color: var(--xp-muted); }
+/* count-up entrance (explorateur.js adds .is-counting, then .is-in) */
+.xp-numbers li { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.7,.2,1); }
+.xp-numbers.is-waiting li { opacity: 0; transform: translateY(18px); }
+.xp-numbers.is-waiting li:nth-child(2) { transition-delay: 0.08s; }
+.xp-numbers.is-waiting li:nth-child(3) { transition-delay: 0.16s; }
+.xp-numbers.is-waiting li:nth-child(4) { transition-delay: 0.24s; }
+
+/* offer: one framed block, no light card — free / club / price */
+.xp-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);   /* two plans, each with its price and its choice */
+  border: 1px solid var(--xp-line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--xp-bg);
+}
+.xp-col { padding: var(--space-7); display: flex; flex-direction: column; gap: var(--space-5); }
+.xp-col + .xp-col, .xp-buy { border-left: 1px solid var(--xp-line); }
+.xp-col-paid { background: var(--xp-panel); }
+.xp-col-name { font-family: var(--font-sans-serif); font-size: var(--text-xl); font-weight: var(--weight-bold); color: var(--xp-fg); }
+.xp-col-paid .xp-col-name { color: var(--color-hat); }
+.xp-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.xp-col li { position: relative; padding-left: 1.6em; font-family: var(--font-sans-serif); font-size: var(--text-base); line-height: 1.45; color: var(--xp-muted); }
+.xp-col li::before { content: '•'; position: absolute; left: 0.2em; }
+.xp-col-paid li { color: var(--xp-fg); font-weight: var(--weight-medium); }
+.xp-col-paid li::before { content: '✓'; color: var(--color-hat); font-weight: var(--weight-bold); }
+
+.xp-buy { padding: var(--space-7); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-4); }
+.xp-price { display: flex; align-items: baseline; gap: var(--space-3); }
+.xp-amount { font-family: var(--font-sans-serif); font-size: clamp(7.2rem, 8vw, 11.2rem); font-weight: var(--weight-bold); line-height: 0.88; letter-spacing: -0.04em; color: var(--color-hat); }
+.xp-per { font-family: var(--font-sans-serif); font-size: var(--text-lg); color: var(--xp-muted); white-space: nowrap; }
+.xp-alt { margin: 0; font-family: var(--font-sans-serif); font-size: var(--text-sm); line-height: 1.5; color: var(--xp-muted); }
+.xp-go { font-size: var(--text-base); padding: var(--space-4) var(--space-6); }
+.xp-free { font-family: var(--font-sans-serif); font-size: var(--text-sm); color: var(--xp-muted); text-decoration: underline; text-underline-offset: 3px; }
+.xp-free:hover { color: var(--xp-fg); }
+
+.gh-article .xp { margin-left: var(--space-page); margin-right: var(--space-page); }
+
+@media (max-width: 1100px) {
+}
+@media (max-width: 980px) {
+  .xp { margin: var(--space-8) var(--space-6); padding: var(--space-8) var(--space-6); gap: var(--space-7); }
+  .xp-numbers { grid-template-columns: 1fr 1fr; }
+  .xp-stamp { width: 120px; height: 120px; top: -46px; right: 4%; }
+}
+@media (max-width: 740px) {
+  .xp { margin: var(--space-7) var(--space-3); padding: var(--space-8) var(--space-4); border-radius: var(--radius-card); }
+  .xp-offer { grid-template-columns: 1fr; }
+  .xp-col + .xp-col { border-left: 0; border-top: 1px solid var(--xp-line); }
+  .xp-col, .xp-buy { padding: var(--space-5); }
+  .xp-stamp { width: 96px; height: 96px; top: -36px; right: -8px; }
+  .xp-dots { border-bottom-right-radius: var(--radius-card); }
+  .xp-head { padding-right: 90px; }
+}
+
+/* the trial (theme settings trial_code / trial_label): the main button, with one reassuring line */
+.xp-trial-note { margin: 0; max-width: 30ch; font-family: var(--font-sans-serif); font-size: var(--text-sm); line-height: 1.45; color: var(--xp-muted); }
+
+/* the price: the amount, "/mois" right against it */
+.xp-price { gap: 0.15em; }
+.xp-per { font-size: var(--text-lg); }
+/* the paid frame: price under the name, the one call to action at the bottom */
+.xp-col-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.xp-col-top .xp-price { flex: none; margin-top: -0.12em; }
+.xp-col-top .xp-amount { font-size: clamp(4rem, 4.4vw, 5.6rem); }
+.xp-col-free .xp-amount { color: var(--xp-fg); }   /* orange stays the Explorateur's */
+.xp-col-paid .xp-per { font-size: var(--text-base); }
+.xp-col-paid .xp-alt { margin-top: calc(var(--space-3) * -1); text-align: right; }
+.xp-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.xp-note { flex-basis: 100%; margin: 0; font-family: var(--font-sans-serif); font-size: var(--text-xs); line-height: 1.5; color: var(--xp-muted); }
+/* the Explorateur hat stamp before the tier name: outline only, the hat orange, the shared stamp line */
+.xp-col-paid .xp-col-name { display: inline-flex; align-items: center; gap: var(--space-3); }
+.xp-col-seal { flex: none; display: block; width: 44px; height: 44px; color: var(--color-hat); transform: rotate(-8deg); }
+.xp-col-seal .club-mark { display: block; width: 100%; height: 100%; overflow: visible; }
+.xp-col-seal .club-mark :is(path, circle) { vector-effect: non-scaling-stroke; stroke-width: var(--stamp-line-sm); }
+/* the free plan's Choisir: same size and place as the trial button, in the card's ink */
+.xp .xp-free-go { --theme-text: var(--xp-fg); --theme-bg: var(--xp-bg); --theme-text-sub: var(--xp-muted); }
+
+/* the editor 07/10: the line that sums up the split, the book line on book pages, each tier's description */
+.xp-tagline { margin: var(--space-2) 0 0; font-family: var(--font-serif); font-style: italic; font-size: var(--text-lg); color: var(--xp-muted); }
+.xp-book { margin: var(--space-3) 0 0; font-family: var(--font-sans-serif); font-weight: var(--weight-bold); font-size: var(--text-base); }
+.xp-col-desc { margin: 0; font-family: var(--font-sans-serif); font-size: var(--text-sm); line-height: 1.5; color: var(--xp-muted); }

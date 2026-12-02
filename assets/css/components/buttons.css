@@ -1,0 +1,48 @@
+/* Buttons
+/* ---------------------------------------------------------- */
+
+.gh-button-play-podcast {
+    background-color: var(--color-darkest);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 8px 4px 16px;
+    justify-content: center;
+    border-radius: var(--radius);
+    gap: 4px;
+}
+.gh-button-play-podcast .smallcaps {
+     color: var(--color-blanc) !important;
+}
+
+.gh-button-play-podcast:hover {
+    background-color: var(--color-primary);
+}
+
+.gh-button-share {
+    background-color: var(--color-light);
+    color: var(--color-blanc);
+    border: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 8px 4px 16px;
+    justify-content: center;
+    border-radius: var(--radius);
+    gap: 4px;
+}
+
+.gh-button-share:hover {
+    background-color: var(--color-blanc);
+}
+
+.gh-button-play-podcast img, .gh-button-share img {
+    width: 32px;
+    height: auto;
+}
+
+.gh-podcast-card.is-playing .gh-button-play-podcast {
+    background-color: var(--color-primary);
+}

@@ -1,0 +1,85 @@
+{{!-- Club Explorateur — the paid membership, explained. Sub-pages only (never the home, never brèves).
+      Hidden for paying members. Counts are live; perks match what the theme actually gates on @member.paid. --}}
+{{#unless @member.paid}}
+<section class="xp" aria-labelledby="xp-title">
+  <canvas class="xp-dots" aria-hidden="true"></canvas>
+
+  <div class="xp-head">
+    {{> "club-stamp" class="xp-stamp" id="xp"}}
+    <span class="xp-kicker">L'abonnement</span>
+    <h2 id="xp-title" class="xp-title">Le club des <em>explorateurs</em>.</h2>
+    <p class="xp-tagline">Les brèves sont libres. Les longs voyages se font en explorateur.</p>
+    {{#if book}}{{#get "posts" filter="tag:[essais,guides,livres]" limit="1" as |lf lp|}}{{#get "tags" filter="slug:breves" include="count.posts" limit="1"}}{{#foreach tags}}
+    <p class="xp-book">Ce livre est inclus, avec {{lp.total}} formats longs et {{count.posts}} brèves.</p>
+    {{/foreach}}{{/get}}{{/get}}{{/if}}
+    <p class="xp-lead">Ici, pas de pub, pas de sponsor, pas de lien affilié. Les histoires sont le seul produit, et ce sont les explorateurs qui les font vivre. Pour le prix d'un café par mois, tu lis tout, tu écoutes tout, et ton argent va à des gens qui écrivent, pas à un algorithme.</p>
+  </div>
+
+  <ul class="xp-numbers">
+    {{#get "tags" filter="slug:breves" include="count.posts" limit="1"}}{{#foreach tags}}
+    <li><span class="xp-num" data-to="{{count.posts}}">{{count.posts}}</span><span class="xp-num-label">brèves</span><span class="xp-num-desc">Une nouvelle chaque semaine, toutes libres, archives comprises.</span></li>
+    {{/foreach}}{{/get}}
+    {{#get "posts" filter="tag:[essais,guides,livres]" limit="1" as |lf pages|}}
+    <li><span class="xp-num" data-to="{{pages.total}}">{{pages.total}}</span><span class="xp-num-label">formats longs</span><span class="xp-num-desc">Essais, guides, livres : en entier, sans coupure au meilleur moment.</span></li>
+    {{/get}}
+    {{#get "posts" filter="tag:podcast+tag:-hash-extrait" limit="1" as |vh pages|}}
+    <li><span class="xp-num" data-to="{{pages.total}}">{{pages.total}}</span><span class="xp-num-label">à écouter</span><span class="xp-num-desc">Les brèves en audio, à écouter sur le trajet du boulot, à la salle ou en cuisinant.</span></li>
+    {{/get}}
+    {{#get "authors" limit="1" as |authors pages|}}
+    <li><span class="xp-num" data-to="{{pages.total}}">{{pages.total}}</span><span class="xp-num-label">plumes</span><span class="xp-num-desc">Des voix singulières que les abonnements font exister.</span></li>
+    {{/get}}
+  </ul>
+
+  <div class="xp-offer">
+    {{!-- names and benefits come from the tiers (Ghost Admin › Settings › Tiers): the same lists Portal shows --}}
+    {{#get "tiers" filter="type:free" include="benefits" limit="1"}}{{#foreach tiers}}
+    <div class="xp-col xp-col-free">
+      {{!-- name left, 0 top right, in the paid tier's currency (the free tier has none) --}}
+      <div class="xp-col-top">
+      <span class="xp-col-name">{{name}}</span>
+      {{#get "tiers" filter="type:paid+active:true" limit="1"}}{{#foreach tiers}}<div class="xp-price"><span class="xp-amount">{{price 0 currency=currency numberFormat="short" currencyFormat="narrowSymbol"}}</span></div>{{/foreach}}{{/get}}
+      </div>
+      {{#if description}}<p class="xp-col-desc">{{description}}</p>{{/if}}
+      <ul>
+        {{#foreach benefits}}<li>{{this}}</li>{{/foreach}}
+      </ul>
+      {{!-- visitors only: a logged-in member already has the free plan --}}
+      {{#unless @member}}
+      <div class="xp-actions">
+        <a href="#/portal/signup/free" data-portal="signup/free" class="btn btn-secondary xp-go xp-free-go">Choisir</a>
+      </div>
+      {{/unless}}
+    </div>
+    {{/foreach}}{{/get}}
+    {{!-- name, price, benefits and choice from the paid tier (Ghost Admin › Settings › Tiers), never written here --}}
+    {{#get "tiers" filter="type:paid+active:true" include="benefits,monthly_price,yearly_price" limit="1"}}{{#foreach tiers}}
+    <div class="xp-col xp-col-paid">
+      {{!-- name left, price top right --}}
+      <div class="xp-col-top">
+      {{!-- the hat stamp = Explorateur: the same text-free seal the locked cards wear --}}
+      <span class="xp-col-name"><span class="xp-col-seal" aria-hidden="true">{{> "club-seal-mark"}}</span>{{name}}</span>
+      {{!-- narrowSymbol: "5 $", "5 €" — in French the plain symbol for dollars is "$US", which took the whole width --}}
+      <div class="xp-price"><span class="xp-amount">{{price monthly_price currency=currency numberFormat="short" currencyFormat="narrowSymbol"}}</span><span class="xp-per">/mois</span></div>
+      </div>
+      <p class="xp-alt">À l'année : {{price yearly_price currency=currency numberFormat="short" currencyFormat="narrowSymbol"}}. Sans engagement, tu résilies en un clic.</p>
+      {{#if description}}<p class="xp-col-desc">{{description}}</p>{{/if}}
+      <ul>
+        {{#foreach benefits}}<li>{{this}}</li>{{/foreach}}
+      </ul>
+      {{!-- one call to action: the trial. Offer code and label are theme settings (Design › Site-wide),
+            the offer itself lives in Ghost › Offers. Without a trial, the plain way in. --}}
+      <div class="xp-actions">
+        {{#if @custom.trial_code}}
+          <a href="{{@site.url}}/{{@custom.trial_code}}/" class="btn btn-explorateur xp-go xp-trial" data-track="trial_open">{{@custom.trial_label}}</a>
+          {{#if @custom.trial_note}}<p class="xp-note">{{@custom.trial_note}}</p>{{/if}}
+        {{else if @member}}
+          <a href="#/portal/account/plans" data-portal="account/plans" class="btn btn-explorateur xp-go">Deviens explorateur</a>
+        {{else}}
+          <a href="#/portal/signup" data-portal="signup" class="btn btn-explorateur xp-go">Deviens explorateur</a>
+        {{/if}}
+      </div>
+    </div>
+    {{/foreach}}{{/get}}
+  </div>
+</section>
+{{/unless}}

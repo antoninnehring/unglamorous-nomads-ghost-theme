@@ -1,0 +1,76 @@
+/* "Écouter" player on a brève (partials/ecouter.hbs, assets/js/ecouter.js) */
+.ecoute {
+    position: relative;
+    z-index: 6;                              /* above the hero photo layer, like the article text */
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    max-width: 660px;
+    margin: var(--space-5) auto 0;
+    padding: 14px 18px 14px 14px;
+    border-radius: var(--radius-card);
+    background: var(--theme-text);
+    color: var(--theme-bg);
+}
+.ecoute[hidden] { display: none; }
+.ecoute-play {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px; height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--theme-bg);
+    color: var(--theme-text);
+    cursor: pointer;
+    transition: transform 340ms cubic-bezier(0.2, 2.6, 0.4, 1);
+}
+.ecoute-play:active { transform: scale(0.9); transition-duration: 75ms; }
+.ecoute-play svg { grid-area: 1 / 1; width: 22px; height: 22px; }
+.ecoute-ic-pause { display: none; }
+.ecoute.is-playing .ecoute-ic-play { display: none; }
+.ecoute.is-playing .ecoute-ic-pause { display: block; }
+.ecoute-play:focus-visible, .ecoute-track:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.ecoute-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.ecoute-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.ecoute-label { font-weight: 800; font-size: var(--text-base); }
+.ecoute-meta { font-size: var(--text-xs); opacity: 0.75; font-variant-numeric: tabular-nums; }
+.ecoute-track {
+    position: relative;
+    height: 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--theme-bg) 25%, transparent);
+    cursor: pointer;
+    touch-action: none;
+    overflow: hidden;
+}
+.ecoute-fill { position: absolute; inset: 0; background: var(--color-accent); transform-origin: left; transform: scaleX(0); }
+.ecoute-note { margin: 0; font-size: var(--text-xs); opacity: 0.85; }
+.ecoute-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 740px) {
+    .ecoute { margin-left: var(--space-4); margin-right: var(--space-4); }
+}
+
+/* Ghost's own audio card. On a brève read aloud it repeats the player above: hidden (and removed from
+   the posts by a companion tool outside this repo). Where it's the only audio, it's dressed like the player. */
+.gh-article:has(.ecoute:not([hidden])) .gh-content .kg-audio-card { display: none; }
+.gh-content .kg-audio-card {
+    border: 0;
+    border-radius: var(--radius-card);
+    box-shadow: none;
+    background: var(--theme-text);
+    color: var(--theme-bg);
+    font-family: var(--font-sans-serif);
+    padding: 14px 18px 14px 14px;
+}
+.gh-content .kg-audio-card .kg-audio-thumbnail { border-radius: 6px; filter: grayscale(1) contrast(1.1); mix-blend-mode: screen; }
+.gh-content .kg-audio-card .kg-audio-title { color: inherit; font-weight: 700; font-size: var(--text-base); }
+.gh-content .kg-audio-card .kg-audio-player,
+.gh-content .kg-audio-card .kg-audio-current-time,
+.gh-content .kg-audio-card .kg-audio-playback-rate,
+.gh-content .kg-audio-card .kg-audio-time { color: inherit; font-family: var(--font-sans-serif); }
+.gh-content .kg-audio-card .kg-audio-duration { color: inherit; opacity: 0.6; }
+.gh-content .kg-audio-card button { color: var(--theme-bg); }
+.gh-content .kg-audio-card button svg, .gh-content .kg-audio-card button svg path,
+.gh-content .kg-audio-card button svg rect { fill: currentColor; }
+.gh-content .kg-audio-card input[type="range"] { accent-color: var(--theme-bg); }

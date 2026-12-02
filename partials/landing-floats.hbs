@@ -1,0 +1,7 @@
+{{!-- Campaign pages (custom-embarquement, custom-campagne): brèves' photos floating around the hero (assets/js/landing.js) --}}
+    <div class="lp-floats" aria-hidden="true">
+      {{!-- eight prints at three depths: big and fast in front, small, soft and slow at the back --}}
+      {{#get "posts" filter="tag:breves+visibility:public+tag:-hash-offerte+feature_image:-null" limit="8" page="2"}}{{#foreach posts}}
+      {{#if feature_image}}<figure class="lp-float" data-parallax="{{#match @number 1}}0.32{{else match @number 2}}0.28{{else match @number 3}}0.2{{else match @number 4}}0.22{{else match @number 5}}0.07{{else match @number 6}}0.09{{else match @number 7}}0.12{{else}}0.1{{/match}}"><picture class="pp"><source type="image/avif" srcset="{{> "print-srcset-avif" src=feature_image}}" sizes="(min-width: 1000px) 300px, 44vw"><img srcset="{{> "print-srcset" src=feature_image}}" sizes="(min-width: 1000px) 300px, 44vw" src="{{img_url feature_image size="s"}}?v={{> "print-v"}}" alt="" decoding="async"></picture></figure>{{/if}}
+      {{/foreach}}{{/get}}
+    </div>

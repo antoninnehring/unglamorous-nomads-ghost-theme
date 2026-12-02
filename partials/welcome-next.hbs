@@ -1,0 +1,15 @@
+{{!-- Three brèves to start with, on the free welcome page (custom-bienvenue.hbs), so the visit
+      doesn't end on the thank-you.
+      The three most read (assets/js/welcome.js, views from popularity.json), else the latest. --}}
+<section class="wl">
+  <header class="wl-head">
+    <span class="ds-eyebrow">Pour commencer</span>
+    <h2 class="ds-h2 wl-title">Trois brèves pour te mettre en route.</h2>
+  </header>
+  <div class="wl-grid" data-welcome-picks>
+    {{#get "posts" filter="tag:breves+visibility:[public,members]+tag:-hash-hidden" limit="15" include="tags,authors"}}
+      {{#foreach posts}}{{> "breve-card"}}{{/foreach}}
+    {{/get}}
+  </div>
+  <p class="wl-foot"><a class="ds-link" href="/breves/">Toutes les brèves →</a></p>
+</section>

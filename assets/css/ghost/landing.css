@@ -1,0 +1,263 @@
+/* Campaign landing page: custom-embarquement.hbs (on-embarque), assets/js/landing.js.
+   One screen, one goal: the email. Mobile first. Brand rules (see the design system page): radius 4px on buttons/inputs,
+   14px on photo cards; no drop shadows; paper and warm ink, soft contrasts. */
+
+.lp { overflow-x: clip; }
+
+/* one way out, the form: no menu, no search, no header signup button, no footer, no Portal button */
+body:has(.lp) .gh-head-menu,
+body:has(.lp) .gh-head-search,
+body:has(.lp) .gh-button-cta,
+body:has(.lp) .gh-burger,
+body:has(.lp) .gh-readlist-link,
+body:has(.lp) .gh-foot,
+body:has(.lp) .gh-portal-triggerbtn-iframe { display: none !important; }
+
+/* with the menu gone, its grid column would pull the theme toggle to the centre: keep it in the right one */
+@media (min-width: 741px) { body:has(.lp) .gh-head-right { grid-column: 3; } }
+
+.lp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.lp-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  min-height: calc(100svh - 64px);
+  padding: var(--space-5) 16px 0;
+  text-align: center;
+}
+/* a halftone sun behind the boat: accent dots, fading out from the middle */
+.lp-hero::before {
+  content: ''; position: absolute; z-index: -1;
+  left: 50%; bottom: -30%; width: min(160vw, 1400px); aspect-ratio: 1;
+  translate: -50% 0;
+  background: radial-gradient(circle, var(--color-accent) 0 1.6px, transparent 2.1px) 0 0 / 9px 9px;
+  -webkit-mask: radial-gradient(closest-side, #000 15%, rgba(0,0,0,.5) 45%, transparent 72%);
+          mask: radial-gradient(closest-side, #000 15%, rgba(0,0,0,.5) 45%, transparent 72%);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* brèves' photos floating around the boat, each tilted, each at its own depth (landing.js) */
+.lp-floats { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.lp-float { position: absolute; margin: 0; transform: translate3d(0, var(--py, 0px), 0) rotate(var(--rot, 0deg)); will-change: transform; }
+.lp-float picture { display: block; }
+.lp-float img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); }
+/* phone: the front four half off the sides of the boat, never over the words or the form; the back four
+   small, soft and pale behind the title */
+.lp-float:nth-child(1) { --rot: -7deg; width: 44vw; left: -18vw; bottom: 26vw; z-index: 1; }
+.lp-float:nth-child(2) { --rot: 5deg;  width: 40vw; right: -16vw; bottom: 36vw; z-index: 1; }
+.lp-float:nth-child(3) { --rot: 9deg;  width: 32vw; left: -8vw; bottom: -10vw; z-index: 2; }
+.lp-float:nth-child(4) { --rot: -4deg; width: 34vw; right: -10vw; bottom: -8vw; z-index: 2; }
+.lp-float:nth-child(n+5) { z-index: -1; opacity: .5; filter: blur(1.2px) saturate(.8); }
+.lp-float:nth-child(5) { --rot: 6deg;  width: 22vw; left: -7vw; top: 7%; }
+.lp-float:nth-child(6) { --rot: -8deg; width: 20vw; right: -6vw; top: 3%; }
+.lp-float:nth-child(7) { --rot: -3deg; width: 18vw; left: -5vw; top: 30%; }
+.lp-float:nth-child(8) { --rot: 7deg;  width: 19vw; right: -6vw; top: 24%; }
+.lp-hero-text { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+.lp-text { max-width: 640px; }
+.lp-title {
+  margin: 0;
+  font-family: var(--font-sans-serif); font-weight: 800;
+  font-size: clamp(6rem, 17.5vw, 19rem); line-height: 0.86; letter-spacing: -0.04em;
+  color: var(--theme-text); text-wrap: balance;
+}
+/* the team's own words, from the page in Ghost */
+.lp-text.gh-content { display: block; padding: 0; margin: 0; }
+.lp .lp-text > * { margin: 0 0 var(--space-2) !important; max-width: none; padding: 0 !important; width: auto !important; }
+.lp .lp-text p:first-child { font-style: normal; font-family: var(--font-sans-serif) !important; font-weight: 700; font-size: 2.4rem !important; line-height: 1.2 !important; color: var(--theme-text) !important; }   /* the promise */
+.lp .lp-text p { font-family: var(--font-serif) !important; font-style: italic; font-size: 2.1rem !important; line-height: 1.35 !important; color: var(--theme-text-sub) !important; text-align: center !important; text-wrap: balance; }
+.lp-text strong { font-style: normal; font-family: var(--font-sans-serif); font-weight: 800; font-size: .86em; color: var(--theme-text); }
+.lp-text a { color: inherit; text-decoration: none; }
+.lp-text sub { vertical-align: baseline; font-size: inherit; }
+
+/* the form */
+.lp-hero-form { position: relative; z-index: 3; width: 100%; max-width: 560px; margin-top: var(--space-5); }
+.lp-form {
+  position: relative;
+  padding: var(--space-3);
+  border: 1px solid var(--theme-border); border-radius: var(--radius-card);
+  background: var(--theme-bg2);
+  text-align: center; color: var(--theme-text);
+}
+.lp-form-row { display: flex; flex-direction: column; gap: var(--space-2); }
+.lp-input {
+  width: 100%; min-width: 0; height: 60px; padding: 0 var(--space-4);
+  border: 1px solid var(--theme-border); border-radius: var(--radius);
+  background: var(--theme-bg); color: var(--theme-text);
+  font-family: var(--font-sans-serif); font-size: 1.7rem;   /* ≥16px: iOS doesn't zoom into the field */
+  outline: 0; transition: border-color .15s ease;
+}
+.lp-input::placeholder { color: var(--theme-text-muted); }
+.lp-input:focus { border-color: var(--color-accent); }
+.lp .lp-btn { min-height: 64px; padding: 0 var(--space-5); font-size: 1.9rem; font-weight: 800; white-space: normal; line-height: 1.15; }
+.lp-busy { display: none; }
+.lp-form.loading .lp-idle { display: none; }
+.lp-form.loading .lp-busy { display: inline; }
+.lp-form-fine { margin: var(--space-2) 0 0; font-size: var(--text-xs); color: var(--theme-text-muted); }
+.lp-form-fine a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.lp-form-msg { display: none; margin: 0; font-weight: 700; font-size: var(--text-md); line-height: 1.35; }
+.lp-form.success .lp-form-row, .lp-form.success .lp-form-fine { display: none; }
+.lp-form.success .lp-ok { display: block; padding: var(--space-3) var(--space-2); }
+.lp-form.error .lp-ko { display: block; margin-top: var(--space-2); font-size: var(--text-sm); color: #F05230; }
+.lp-onboard { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-4); }
+.lp-onboard .lp-form-msg { display: block; }
+
+/* the boat, cut out: its flat bottom edge is the page's last edge */
+.lp-boat {
+  position: relative; z-index: 1;
+  width: 100vw; margin: auto 0 0; padding-top: var(--space-4);
+  display: flex; justify-content: center; align-items: flex-end;
+  overflow: hidden;
+}
+.lp-boat picture { display: contents; }
+.lp-boat img {
+  display: block; flex: none;
+  width: 150vw; max-width: none; height: auto;
+  transform-origin: 50% 100%;                   /* the zoom grows from the bottom edge: the cut never shows */
+  will-change: transform;
+}
+
+@media (min-width: 700px) {
+  .lp-form-row { flex-direction: row; }
+  .lp-input { flex: 1; }
+  .lp .lp-btn { flex: none; white-space: nowrap; }
+}
+@media (min-width: 1000px) {
+  .lp-hero { min-height: calc(100svh - 72px); padding-top: var(--space-6); }
+  .lp-title { font-size: min(13vw, 17rem); white-space: nowrap; }
+  .lp .lp-text p:first-child { font-size: 3.2rem !important; }
+  .lp-hero-form { max-width: 640px; }
+  .lp-boat img { width: min(74vw, 1180px); }
+  .lp-float:nth-child(1) { width: clamp(190px, 20vw, 300px); left: -2%; bottom: 34%; }
+  .lp-float:nth-child(2) { width: clamp(180px, 19vw, 280px); right: -2%; bottom: 40%; }
+  .lp-float:nth-child(3) { width: clamp(160px, 16vw, 240px); left: 11%; bottom: 2%; }
+  .lp-float:nth-child(4) { width: clamp(170px, 17vw, 260px); right: 10%; bottom: 4%; }
+  .lp-float:nth-child(5) { width: clamp(100px, 10vw, 150px); left: 7%; top: 9%; }
+  .lp-float:nth-child(6) { width: clamp(100px, 10vw, 150px); right: 8%; top: 4%; }
+  .lp-float:nth-child(7) { width: clamp(90px, 8vw, 120px); left: 20%; top: 46%; }
+  .lp-float:nth-child(8) { width: clamp(90px, 8vw, 130px); right: 20%; top: 50%; }
+}
+
+/* ---------- below the boat: what's inside, the promise, the form again ---------- */
+.lp-sec { display: flex; flex-direction: column; align-items: center; gap: var(--space-5); padding: var(--space-8) 16px; text-align: center; }
+.lp-inside { background: var(--theme-bg2); }
+.lp-eyebrow { color: var(--color-accent); }
+.lp-h2 { margin: 0; font-family: var(--font-sans-serif); font-weight: 800; font-size: clamp(3.4rem, 9vw, 6.4rem); line-height: 1; letter-spacing: -0.025em; color: var(--theme-text); text-wrap: balance; }
+/* the brèves as on the site: title on the photo, in colour (.no-print), laid down by hand */
+.lp-cards { display: grid; grid-template-columns: 1fr; gap: var(--space-5); width: 100%; max-width: 300px; margin: var(--space-3) 0 0; padding: 0; list-style: none; text-align: left; }
+.lp-card { transform: translate3d(0, var(--py, 0px), 0) rotate(var(--rot, 0deg)); will-change: transform; }
+.lp-card:nth-child(1) { --rot: -2deg; }
+.lp-card:nth-child(2) { --rot: 1.5deg; }
+.lp-card:nth-child(3) { --rot: -1deg; }
+.lp-count { margin: var(--space-8) 0 0; font-family: var(--font-serif); font-style: italic; font-size: 2.2rem; line-height: 1.3; color: var(--theme-text-sub); text-wrap: balance; }
+.lp-promises { display: grid; grid-template-columns: 1fr; gap: 0 var(--space-7); width: 100%; max-width: 820px; margin: 0; padding: 0; list-style: none; text-align: left; border-top: 1px solid var(--theme-line-subtle); }
+/* plain text, no box (nothing here is a button): a hand-drawn check in the accent, the promise, the team's line */
+.lp-promises li {
+  position: relative;
+  padding: var(--space-4) 0 var(--space-4) 40px;
+  border-bottom: 1px solid var(--theme-line-subtle);
+  font-family: var(--font-serif); font-style: italic; font-size: 1.9rem; line-height: 1.35; color: var(--theme-text-sub);
+}
+.lp-promises li::before {
+  content: ''; position: absolute; left: 2px; top: calc(var(--space-4) + 3px); width: 24px; height: 20px;
+  background: var(--color-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M2.5 11.5 C5 13 7 15.5 8.6 17.6 C11.5 11 15.8 5.6 21.8 2.2' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M2.5 11.5 C5 13 7 15.5 8.6 17.6 C11.5 11 15.8 5.6 21.8 2.2' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.lp-promises strong { display: block; margin-bottom: 2px; font-family: var(--font-sans-serif); font-style: normal; font-weight: 800; font-size: var(--text-lg); color: var(--theme-text); }
+.lp-end-form { width: 100%; max-width: 820px; margin-top: var(--space-4); }   /* same width as the promises above */
+@media (min-width: 700px) {
+  .lp-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; }
+  .lp-promises { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1000px) {
+  .lp-sec { padding-block: var(--space-section); }
+}
+
+/* the card doesn't clip: the date stamps run past its edges. The photo and its gradient keep the corners */
+.lp-card-photo { overflow: visible; background: none; }
+.lp-card-photo .ds-photocard-img, .lp-card-photo::after { border-radius: var(--radius-card); }
+.lp-card-photo .ds-photocard-img { background: var(--theme-bg2); }
+.lp-card .ds-photocard-cap { padding: var(--space-4); }
+/* a rubber date stamp, inked in burnt orange: no frame, just the date, day / month / year on bands that
+   never quite line up (landing.js), the ink a touch uneven at the edges (#lp-ink, kept light) */
+.lp-datestamp {
+  position: absolute; z-index: 2; top: var(--st-y, 14px); left: var(--st-x, 14px);
+  transform: rotate(var(--tilt, -6deg));
+  color: #D2582B;
+  opacity: var(--ink, .95);
+  filter: url(#lp-ink);
+  pointer-events: none;
+}
+.lp-datestamp-in {
+  display: flex; align-items: center; gap: 5px;
+  font-family: var(--font-cond); font-weight: 400; font-size: 1.9rem; line-height: 1; letter-spacing: .04em;
+}
+/* pressed in a hurry: most of them run off the photo and get cut by its edge */
+.lp-card:nth-child(1) .lp-datestamp { --st-x: -10px; --st-y: -14px; }
+.lp-card:nth-child(2) .lp-datestamp { --st-x: auto; --st-y: -12px; right: -18px; }
+.lp-card:nth-child(3) .lp-datestamp { --st-x: 16px; --st-y: 18px; }
+.lp-card:nth-child(4) .lp-datestamp { --st-x: 30%; --st-y: -14px; }
+.lp-band { display: inline-flex; transform: translateY(var(--dy, 0)) rotate(var(--r, 0deg)); }
+.lp-band > span { display: inline-block; transform: translateY(var(--cy, 0)) rotate(var(--cr, 0deg)); }
+
+/* the travellers: square portraits, overlapping, each tilted and drifting at its own depth (landing.js) */
+.lp-crew { display: flex; flex-wrap: wrap; justify-content: center; max-width: 760px; margin: var(--space-8) 0 0; padding: 0 var(--space-4); }
+.lp-face { margin: 0 -8px 12px; width: 92px; transform: translate3d(0, var(--py, 0px), 0) rotate(var(--rot, 0deg)); will-change: transform; }
+.lp-face img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-card); }
+.lp-face:nth-child(4n+1) { --rot: -6deg; }
+.lp-face:nth-child(4n+2) { --rot: 4deg; margin-top: 18px; }
+.lp-face:nth-child(4n+3) { --rot: -2deg; }
+.lp-face:nth-child(4n)   { --rot: 7deg; margin-top: 10px; }
+@media (min-width: 700px) { .lp-crew { max-width: 1040px; } .lp-face { width: 124px; margin: 0 -10px 12px; } }
+
+/* a line from one of the brèves, between the cards and the travellers: big serif italic, its source under it */
+.lp-quotes { display: grid; width: 100%; max-width: 860px; margin: var(--space-8) 0 var(--space-4); }
+.lp-quote { grid-area: 1 / 1; align-self: center; margin: 0; opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s .8s; }
+.lp-quote.is-on { opacity: 1; visibility: visible; transition: opacity .8s ease .3s, visibility 0s; }
+.lp-quote blockquote {
+  margin: 0; padding: 0; border: 0;
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  font-size: clamp(3rem, 7vw, 5.6rem); line-height: 1.1; color: var(--theme-text); text-wrap: balance;
+}
+.lp-quote blockquote::before { content: '« '; color: var(--color-accent); }
+.lp-quote blockquote::after { content: ' »'; color: var(--color-accent); }
+.lp-quote figcaption { margin-top: var(--space-4); text-align: center; font-size: var(--text-sm); color: var(--theme-text-muted); }
+.lp-quote figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* the story the reader will finish (partials/gift-story-card.hbs, 27/10/2026): big — its share card, as a postcard */
+.lp-gift { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); width: min(560px, 100%); margin: var(--space-6) auto 0; color: inherit; text-decoration: none; }
+.lp-gift-k { font-family: var(--font-serif); font-style: italic; font-size: var(--text-xl); line-height: 1.2; }
+.lp-gift-card { display: block; width: 100%; aspect-ratio: 1200 / 630; border-radius: var(--radius-card); overflow: hidden; background: var(--theme-bg2);
+  box-shadow: 0 22px 44px -22px rgba(43, 7, 11, 0.55); transform: rotate(-1.4deg); transition: transform 0.35s cubic-bezier(.3, 1.4, .5, 1); }
+.lp-gift-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .lp-gift-card { transition: none; } }
+/* the bots' field (partials/landing-form.hbs): off screen, never seen */
+.lp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* Template « Campagne » (custom-campagne.hbs, 27/10/2026): the hero of On embarque, then the editor's own content */
+.lp-campaign-lead { max-width: 30ch; margin: var(--space-4) auto 0; font-size: var(--text-xl); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.lp-campaign-body { padding-block: var(--space-8) var(--space-section, 6rem); }
+.lp-campaign-body > :first-child { margin-top: 0; }
+@media (min-width: 900px) { .lp-gift { width: min(440px, 100%); margin-top: var(--space-5); } }   /* the form stays in the first screen */
+
+/* Ghost's Signup card as the campaign form (custom-campagne.hbs): dressed exactly like our own form — her button,
+   small print and success message, the site's look whatever the editor's colours */
+.lp .lp-text .kg-signup-card { width: 100% !important; max-width: 560px !important; margin: var(--space-5) auto 0 !important; padding: var(--space-3) !important;
+  border: 1px solid var(--theme-border) !important; border-radius: var(--radius-card) !important; background: var(--theme-bg2) !important; background-image: none !important; color: var(--theme-text) !important; }
+.lp .lp-text .kg-signup-card-content { min-height: 0 !important; padding: 0 !important; }
+.lp .lp-text .kg-signup-card-text { padding: 0 !important; text-align: center !important; }
+.lp .lp-text .kg-signup-card-heading:empty, .lp .lp-text .kg-signup-card-subheading:empty, .lp .lp-text .kg-signup-card-disclaimer:empty { display: none !important; }
+.lp .lp-text .kg-signup-card-heading { margin: 0 0 var(--space-2) !important; font-family: var(--font-sans-serif) !important; font-size: 2.2rem !important; font-weight: 800; color: var(--theme-text) !important; }
+.lp .lp-text .kg-signup-card-subheading { margin: 0 0 var(--space-3) !important; font-size: 1.7rem !important; }
+.lp .lp-text .kg-signup-card-form { width: 100% !important; margin: 0 !important; }
+.lp .lp-text .kg-signup-card-fields { display: flex !important; flex-direction: column !important; gap: var(--space-2) !important; padding: 0 !important; border: 0 !important; background: none !important; }
+.lp .lp-text .kg-signup-card-input { width: 100% !important; height: 60px !important; padding: 0 var(--space-4) !important; border: 1px solid var(--theme-border) !important; border-radius: var(--radius) !important;
+  background: var(--theme-bg) !important; color: var(--theme-text) !important; font-family: var(--font-sans-serif) !important; font-size: 1.7rem !important; }
+.lp .lp-text .kg-signup-card-button { width: 100% !important; min-height: 64px !important; margin: 0 !important; padding: 0 var(--space-5) !important; border: 0 !important; border-radius: var(--radius) !important;
+  background: var(--color-accent) !important; color: #fff !important; font-family: var(--font-sans-serif) !important; font-size: 1.9rem !important; font-weight: 800 !important; cursor: pointer; }
+.lp .lp-text .kg-signup-card-disclaimer { margin: var(--space-2) 0 0 !important; font-family: var(--font-sans-serif) !important; font-style: normal !important; font-size: var(--text-xs) !important; line-height: 1.5 !important; color: var(--theme-text-muted) !important; }
+.lp .lp-text .kg-signup-card-success { font-family: var(--font-sans-serif) !important; font-style: normal !important; font-weight: 700; font-size: var(--text-md) !important; color: var(--theme-text) !important; }
+.lp .lp-text .kg-signup-card-error { font-family: var(--font-sans-serif) !important; font-style: normal !important; font-size: var(--text-sm) !important; color: #F05230 !important; }
+@media (min-width: 740px) { .lp .lp-text .kg-signup-card-fields { flex-direction: row !important; } .lp .lp-text .kg-signup-card-button { width: auto !important; flex: none; } }
+.lp .lp-text .kg-signup-card-form, .lp .lp-text .kg-signup-card-fields { max-width: none !important; }

@@ -1,0 +1,189 @@
+/* === /design-system/ page — layout only === */
+
+.dsp {
+    padding: 0 var(--space-page) var(--space-section);
+}
+
+.dsp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-6);
+    padding: var(--space-section) 0 var(--space-6);
+    border-bottom: var(--border);
+}
+.dsp-head .ds-h1 { margin: var(--space-3) 0 var(--space-4); }
+
+.dsp-switch {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: var(--space-1);
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--theme-bg2);
+}
+.dsp-switch-opt {
+    padding: var(--space-2) var(--space-5);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    color: var(--theme-text-sub);
+    cursor: pointer;
+}
+.dsp-switch-opt.is-active {
+    background: var(--theme-text);
+    color: var(--theme-bg);
+}
+
+.dsp-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    padding: var(--space-5) 0;
+    border-bottom: var(--border);
+}
+
+.dsp-section {
+    padding: var(--space-8) 0;
+    border-bottom: var(--border);
+}
+.dsp-section > .ds-h2 { margin: var(--space-3) 0 var(--space-5); }
+.dsp-section > .ds-body { margin-bottom: var(--space-6); }
+.dsp-sub { margin: var(--space-7) 0 var(--space-4); }
+
+.dsp-section code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    padding: 0 var(--space-1);
+    background: var(--theme-bg2);
+    border-radius: var(--radius);
+}
+
+/* Swatches */
+.dsp-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--space-4);
+}
+.dsp-swatch {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-sm);
+    color: var(--theme-text);
+}
+.dsp-chip {
+    height: 72px;
+    margin-bottom: var(--space-2);
+    background: var(--sw);
+    border: var(--border);
+    border-radius: var(--radius);
+}
+
+.dsp-cats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: var(--border);
+}
+.dsp-cat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6) var(--space-5) var(--space-8);
+    background: var(--cat-bg);
+    color: var(--cat-fg);
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+}
+.dsp-cat .ds-eyebrow { color: var(--cat-fg); opacity: 0.7; }
+.dsp-tint {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: var(--space-5);
+    background: var(--cat-tint);
+}
+
+/* Type */
+.dsp-type-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: var(--space-5);
+    align-items: baseline;
+    padding: var(--space-5) 0;
+    border-top: var(--border-subtle);
+}
+.dsp-type-row p { margin: 0; }
+
+.dsp-scale-row,
+.dsp-space-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: var(--space-5);
+    align-items: center;
+    padding: var(--space-2) 0;
+}
+.dsp-scale-sample {
+    font-family: var(--font-sans-serif);
+    font-weight: var(--weight-bold);
+    line-height: 1;
+    color: var(--theme-text);
+}
+.dsp-space { margin-bottom: var(--space-6); }
+.dsp-space-bar {
+    height: var(--space-3);
+    background: var(--color-accent);
+}
+
+/* Buttons & shapes */
+.dsp-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+.dsp-usage { display: grid; gap: var(--space-1); }
+
+.dsp-shape {
+    width: 160px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid var(--color-accent);
+    background: var(--theme-bg2);
+}
+.dsp-shape-round { width: 96px; height: 96px; }
+
+.dsp-cards { padding: 0; }
+.dsp .contrib-cta,
+.dsp .nl-cta { margin: 0; width: auto; }   /* in the specimen: contained, not full bleed */
+
+.dsp-rules {
+    display: grid;
+    gap: var(--space-3);
+    padding-left: var(--space-5);
+}
+.dsp-rules li { max-width: 80ch; }
+.dsp-rules strong { color: var(--theme-text); }
+
+@media (max-width: 980px) {
+    .dsp { padding: 0 var(--space-6) var(--space-8); }
+    .dsp-head { flex-direction: column; align-items: flex-start; }
+    .dsp-cats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 740px) {
+    .dsp { padding: 0 var(--space-4) var(--space-8); }
+    .dsp-type-row,
+    .dsp-scale-row,
+    .dsp-space-row { grid-template-columns: 1fr; gap: var(--space-2); }
+    .dsp-cats { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,4 @@
+{{!-- A button to the story given on signup. The campaign one first: the brève carrying the internal tag
+      #campagne (the ads tease it; to change campaign, the editor moves the tag to another brève in Ghost).
+      No campaign running: the standing gift, internal tag #offerte. Same lookup: gift-story-card.hbs --}}
+{{#get "posts" filter="tag:hash-campagne" limit="1"}}{{#foreach posts}}<a class="btn btn-primary lp-btn" href="{{url}}">Lire la fin →</a>{{/foreach}}{{else}}{{#get "posts" filter="tag:hash-offerte" limit="1"}}{{#foreach posts}}<a class="btn btn-primary lp-btn" href="{{url}}">Lire l'histoire →</a>{{/foreach}}{{/get}}{{/get}}

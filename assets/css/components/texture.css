@@ -1,0 +1,94 @@
+/* Photo stacking
+/* Photos are printed in their files now (a companion tool outside this repo); the old live texture layer (a
+/* blended overlay on every photo, edited by a floating panel) is gone. What it set up for the
+/* layers that remain: the card's bottom gradient over the photo, the caption over both.
+/* ---------------------------------------------------------- */
+
+.gh-card-picture { position: relative; }
+.ds-photocard::after { z-index: 1; }            /* bottom gradient */
+.ds-photocard-cap { z-index: 2; }
+.hp-thisweek-thumb { position: relative; display: block; overflow: hidden; border-radius: var(--inner-radius, 8px); }
+
+/* <picture class="pp">: a printed photo's AVIF source next to its JPEG img (partials/print-srcset-avif.hbs).
+   No box of its own, so the img lays out exactly as if it sat in its container directly. */
+.pp { display: contents; }
+
+/* === Printed photos (dither.js): one-ink halftone by default, CMYK on hover === */
+.dz {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: none;
+}
+.has-dither > .dz { display: block; }
+.has-dither > img,
+.has-dither > picture img { opacity: 0; }
+.dz-mono { transition: opacity 0.35s ease; }
+/* real pointers only: on touch, a finger crossing a card while scrolling counts as :hover */
+@media (hover: hover) {
+  .dz-hover:hover .dz-mono { opacity: 0; }
+}
+.dz-hover:focus-visible .dz-mono { opacity: 0; }
+
+/* article hero: colour print at the top, fading to the mono print as you scroll */
+.dz-scroll.dz-color-ready .dz-mono { opacity: var(--dz-p, 0); transition: none; }
+
+/* pages other than the home: the real photo stays, the mono print fades in on hover only */
+.dz-invert.has-dither > img,
+.dz-invert.has-dither > picture img { opacity: 1; }
+.dz-invert > .dz-mono { opacity: 0; transition: opacity 0.3s ease; }
+@media (hover: hover) {
+  .dz-hover-invert:hover .dz-invert > .dz-mono { opacity: 1; }
+}
+body:not(.home-template) .ds-photocard-img { filter: none; }   /* no grey pre-filter: the photo shows as it is */
+
+
+/* one-ink layer over the baked colour print (dither.js › inkLayers): same rules as the old canvases */
+.dz-ink {
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+    margin: 0 !important;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.3s ease-out;
+}
+/* the photo and its ink twin each sit on their own GPU layer: the SVG duotone is drawn once,
+   the hover zoom and fade just move the layers (otherwise the filter redraws every frame and snaps) */
+.dz-ink,
+:has(> .dz-ink) > img:not(.dz-ink),
+:has(> .pp > .dz-ink) > .pp > img:not(.dz-ink) {       /* photos in a <picture class="pp"> (AVIF): one level down */
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+@media (hover: hover) {
+  .dz-hover:hover .dz-ink { opacity: 0; }
+}
+.dz-hover:focus-visible .dz-ink { opacity: 0; }
+.dz-scroll .dz-ink { opacity: var(--dz-p, 0); transition: none; }
+.dz-invert > .dz-ink, .dz-invert > .pp > .dz-ink { opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease-out; }
+@media (hover: hover) {
+  .dz-hover-invert:hover .dz-invert > .dz-ink, .dz-hover-invert:hover .dz-invert > .pp > .dz-ink { opacity: 1; }
+}
+
+/* the print already is the treatment: don't stack the old image filters on it */
+.has-dither > .dz { filter: none !important; }
+
+
+/* hero → next section: halftone knockout in the page colour (dither.js › heroDissolve) */
+.dz-dissolve {
+    position: absolute;
+    z-index: 5;          /* over every hero layer: the page eats the bottom of the hill */
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: 100%;
+    height: var(--hp-fade, 18%);
+    pointer-events: none;
+}
+
+/* book covers are shown as they are */
+.no-print img { filter: none !important; }

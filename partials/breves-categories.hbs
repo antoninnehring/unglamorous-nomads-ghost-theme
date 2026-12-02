@@ -1,0 +1,14 @@
+{{!-- Brève categories as colour-coded filters. Pass current="<tag slug>" to mark the active one. --}}
+<nav class="br-cats" aria-label="Catégories de brèves">
+  <a href="/breves/" class="br-cat br-cat-all{{#unless current}} is-active{{/unless}}">
+    <span class="br-cat-name">Toutes</span>
+  </a>
+  {{#get "tags" filter="slug:[dangoisse,de-rencontres,de-toilettes,de-coeur]" include="count.posts" limit="4" order="count.posts desc"}}
+    {{#foreach tags}}
+      <a href="/breves/{{slug}}/" class="br-cat{{#match slug ../../current}} is-active{{/match}}" data-cat="{{slug}}">
+        <span class="br-cat-name">{{name}}</span>
+        <span class="br-cat-count">{{count.posts}}</span>
+      </a>
+    {{/foreach}}
+  {{/get}}
+</nav>

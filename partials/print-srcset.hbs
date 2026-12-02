@@ -1,0 +1,5 @@
+{{!-- The srcset of a printed photo: the same ladder of baked sizes, same URLs (?v=<print version>), as
+     dither.js › fitSizes, so the browser downloads each photo once — the file the page asks for is
+     already the print it keeps. Usage: srcset="{{> "print-srcset" src=feature_image}}"
+     Since 2026-10-02 this is the JPEG fallback only (print-bake keeps JPEG at 300/600/1200); the full
+     ladder is the AVIF in partials/print-srcset-avif.hbs, offered first. --}}{{img_url src size="s"}}?v={{> "print-v"}} 300w, {{img_url src size="m"}}?v={{> "print-v"}} 600w, {{img_url src size="l"}}?v={{> "print-v"}} 1200w

@@ -1,0 +1,12 @@
+{{!-- The push to a book (a post tagged livres), under a brève, essai or guide (post.hbs). Context: the book post. --}}
+<aside class="book-push">
+    {{#if feature_image}}
+        <a href="{{url}}" class="book-push-cover" data-track="book_push_click" data-book3d="/content/images/size/w1000/format/webp/covers/{{slug}}.jpg"><span class="book-push-shadow" aria-hidden="true"></span>{{#if primary_author.profile_image}}<picture class="pp"><source type="image/avif" srcset="{{> "print-srcset-avif" src=primary_author.profile_image}}" sizes="(max-width: 740px) 96px, 150px"><img class="book-push-author" srcset="{{> "print-srcset" src=primary_author.profile_image}}" sizes="(max-width: 740px) 96px, 150px" src="{{img_url primary_author.profile_image size='s'}}?v={{> "print-v"}}" alt="{{primary_author.name}}" loading="lazy"></picture>{{/if}}<img class="book-push-img" src="/content/images/size/w600/format/webp/covers/{{slug}}-book.png" srcset="/content/images/size/w300/format/webp/covers/{{slug}}-book.png 300w, /content/images/size/w600/format/webp/covers/{{slug}}-book.png 600w" sizes="(max-width: 740px) 60vw, 280px" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/content/images/size/w600/format/webp/covers/{{slug}}.jpg'" alt="{{title}}" loading="lazy"></a>
+    {{/if}}
+    <div class="book-push-body">
+        <span class="ds-eyebrow">Le livre de {{primary_author.name}}</span>
+        <h2 class="ds-h3">{{title}}</h2>
+        {{#if custom_excerpt}}<p class="ds-body">{{custom_excerpt}}</p>{{/if}}
+        <a href="{{url}}" class="btn btn-secondary" data-track="book_push_click">Découvrir le livre <span aria-hidden="true">→</span></a>
+    </div>
+</aside>

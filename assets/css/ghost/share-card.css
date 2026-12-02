@@ -1,0 +1,42 @@
+/* End-of-story share card (partials/share-card.hbs, 18/10/2026): the story's share picture, big and bare, alone —
+   no frame, no tilt, no shadow, no words around it; the design system's primary button centred on it. */
+.share-card {
+    position: relative; margin: var(--space-8) 0 0;
+}
+.gh-article .gh-canvas > .share-card { grid-column: wide-start / wide-end; }   /* the size of a wide photo in the story (reading.css) */
+.shc-postcard {
+    display: block; width: 100%; padding: 0; border: 0; background: var(--theme-bg2); cursor: pointer;
+    border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 1200 / 630;
+}
+.shc-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shc-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }   /* the design system's primary button (ds.css), centred on the picture */
+.shc-btn:hover { transform: translate(-50%, calc(-50% - 2px)); }
+.shc-btn:active { transform: translate(-50%, -50%); }
+.shc-btn .shc-done { display: none; }
+.shc-btn.is-done .shc-idle { display: none; }
+.shc-btn.is-done .shc-done { display: inline; }
+@media (max-width: 740px) {                               /* like a wide photo on a phone: edge to edge, square corners */
+    .gh-article .gh-canvas > .share-card { grid-column: full-start / full-end; }
+    .shc-postcard { border-radius: 0; }
+}
+/* a very faint cast shadow in halftone dots under the card, so a pale card never melts into the page */
+.share-card { isolation: isolate; }
+.share-card::before {
+    content: ''; position: absolute; z-index: -1; pointer-events: none;
+    left: 6%; right: 6%; bottom: -22px; height: 70px;
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--theme-text) 30%, transparent) 0.9px, transparent 1.4px);
+    background-size: 4px 4px;
+    -webkit-mask-image: radial-gradient(50% 50% at 50% 50%, #000 0%, transparent 100%);
+            mask-image: radial-gradient(50% 50% at 50% 50%, #000 0%, transparent 100%);
+}
+
+/* End of a brève, for a visitor: the brèves-by-email card in the share card's place, as big as it (post.hbs) */
+.gh-article .nl-inpost-wrap { margin-top: var(--space-8); }
+.gh-article .gh-canvas > .nl-cta.nl-cta-inpost { grid-column: wide-start / wide-end; width: auto; margin: 0; max-width: none; }   /* width: the cards' own set width (ctas.css) left it 32px short on phones */
+@media (min-width: 900px) { .gh-article .nl-cta.nl-cta-inpost { aspect-ratio: 1200 / 630; align-content: center; } }
+.nl-cta-signin { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: rgba(245, 240, 235, 0.7); }
+.nl-cta-signin a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.nl-cta-form.success .nl-cta-signin { display: none; }
+@media (max-width: 740px) {                               /* like the share card on a phone: edge to edge */
+    .gh-article .gh-canvas > .nl-cta.nl-cta-inpost { grid-column: full-start / full-end; width: auto; margin: 0; border-radius: 0; }
+}

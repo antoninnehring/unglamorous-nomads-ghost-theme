@@ -1,0 +1,36 @@
+{{!< default}}
+{{!-- book covers: flat cover files at /content/images/covers/<post-slug>.jpg (feature_image holds the mockup) --}}
+{{!-- /tag/livres/ — one book per row, big real cover (2:3), title + pitch + CTA --}}
+
+<div class="lv">
+  {{#tag}}
+  {{!-- same hero as Essais / Guides (partials/longform-page.hbs): text only --}}
+  <header class="lf-hero">
+    <div class="lf-hero-text">
+      <span class="lf-kicker">La librairie</span>
+      <h1 class="lf-title">{{name}}</h1>
+      {{!-- the section's description, edited in Ghost › Tags › Livres (the editor's, 22/10/2026); the old line if it's empty --}}
+      <p class="lf-lead">{{#if description}}{{description}}{{else}}Des livres entiers, écrits sur la route et publiés en auto-édition. Lis-les ici, ou télécharge-les pour ta liseuse.{{/if}}</p>
+      {{> "club-note" id="livres"}}
+    </div>
+  </header>
+  {{/tag}}
+
+  <div class="lv-list">
+    {{#foreach posts}}
+    <article class="lv-book">
+      <a href="{{url}}" class="lv-cover no-print" aria-label="{{title}}" data-book3d="/content/images/size/w1000/format/webp/covers/{{slug}}.jpg">
+        <img src="/content/images/size/w600/format/webp/covers/{{slug}}.jpg" srcset="/content/images/size/w300/format/webp/covers/{{slug}}.jpg 300w, /content/images/size/w600/format/webp/covers/{{slug}}.jpg 600w, /content/images/size/w1200/format/webp/covers/{{slug}}.jpg 1200w" sizes="(max-width: 740px) 80vw, 360px" alt="Couverture : {{title}}"{{#if @first}} fetchpriority="high"{{else}} loading="lazy"{{/if}}>
+      </a>
+      <div class="lv-body">
+        <span class="ds-eyebrow lv-author">{{#primary_author}}{{name}}{{/primary_author}}</span>
+        <h2 class="lv-title"><a href="{{url}}">{{title}}</a></h2>
+        <p class="ds-lead lv-pitch">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{excerpt words="40"}}…{{/if}}</p>
+        <a href="{{url}}" class="btn btn-secondary lv-go">Découvrir le livre →</a>
+      </div>
+    </article>
+    {{/foreach}}
+  </div>
+</div>
+
+{{> "explorateur-cta"}}

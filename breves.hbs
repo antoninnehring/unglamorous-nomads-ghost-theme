@@ -1,0 +1,31 @@
+{{!< default}}
+<div class="br">
+
+  <header class="br-head">
+    <div class="br-head-text">
+      <span class="br-kicker">Les brèves</span>
+      <h1 class="ds-h1 br-title">Une brève par semaine.</h1>
+      {{#tag}}{{#if description}}<p class="ds-lead br-sub">{{description}}</p>{{/if}}{{/tag}}
+      {{!-- counting down to Tuesday morning's brève (assets/js/delights.js); hidden until the script fills it --}}
+      <p class="next-breve" data-next-breve hidden><span class="nb-dot" aria-hidden="true"></span>Prochaine brève <span class="nb-when"></span></p>
+      {{!-- the promise is in the title: take it by email, right here (native Ghost signup) --}}
+      {{#unless @member}}
+      <form class="br-sub-form" data-members-form="signup">
+        <label class="sr-only" for="br-sub-email">Adresse email</label>
+        <input id="br-sub-email" class="br-sub-input" data-members-email type="email" autocomplete="email" placeholder="adresse@email.com" required>
+        <button class="br-sub-btn" type="submit"><span class="br-sub-idle">Reçois-les par mail</span><span class="br-sub-busy">Envoi…</span></button>
+        <p class="br-sub-msg br-sub-ok">C'est parti ! Un email de confirmation file vers ta boîte.</p>
+        <p class="br-sub-msg br-sub-err">Oups, ton adresse est peut-être mal tapée.</p>
+        {{!-- the editor's line, 22/10/2026: under this form only (the designer) --}}
+        <p class="br-sub-fine">Pas d'embrouilles&nbsp;! (Gratuit, pas de spam, pas de pubs, le bouton « se désabonner » est bien visible 😉)</p>
+      </form>
+      {{/unless}}
+    </div>
+    {{> "breves-categories"}}
+  </header>
+
+  {{> "breves-feed"}}
+
+  {{> "newsletter-cta"}}
+  {{> "contributor-cta"}}
+</div>

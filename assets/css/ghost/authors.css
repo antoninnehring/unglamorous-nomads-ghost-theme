@@ -1,0 +1,118 @@
+/* === /authors/ — cards === */
+.au { padding: 0 var(--space-6) var(--space-section); }   /* narrower margins: bigger cards */
+
+.au-head { padding: var(--space-section) calc(var(--space-page) - var(--space-6)) var(--space-7); }
+.au-head > * { max-width: 844px; }   /* the cap is on the text, not the padded box: the gutter can grow without squeezing it */
+.au-head .ds-h1 { margin: var(--space-3) 0 var(--space-4); }
+.au-head-sub { max-width: 56ch; }
+
+.au-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));   /* big cards: 2 across on laptops, 3 on wide screens */
+  gap: var(--space-5);
+}
+
+.au-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--theme-bg2);
+  color: var(--theme-text);
+  text-decoration: none;
+  transition: box-shadow 0.35s ease;
+}
+/* hover: the card lifts off the page (shadow), the photo pushes in, the text sharpens.
+   The background never changes, so the halftone fade always matches it. */
+.au-img, .au-pic .dz { transition: transform 0.6s ease; }
+.au-card:hover .au-img,
+.au-card:hover .au-pic .dz { transform: scale(1.05); }
+.au-where, .au-bio, .au-go { transition: color 0.2s ease; }
+.au-card:hover .au-bio,
+.au-card:hover .au-where,
+.au-card:hover .au-go { color: var(--theme-text); }
+
+/* portrait: printed photo, its lower part breaking up into the card colour */
+.au-pic {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;          /* square photo → the whole card lands near 3:4 */
+  overflow: hidden;
+}
+.au-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.au-img-empty { display: flex; align-items: center; justify-content: center; background: var(--theme-bg); }
+.au-img-empty svg { width: 40%; height: 40%; }
+.au-img-empty svg path { fill: var(--theme-text-muted); }
+.au-pic .dz { z-index: 1; }
+.au-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 2;
+  width: 100%;
+  height: 44%;
+  pointer-events: none;
+}
+.au-count {                       /* look: .ds-count (ds.css); placement only here */
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 3;
+}
+.au-pic:has(.pp) .au-count { color: #F5F0EB; }   /* on a portrait: the stamp in paper white */
+
+.au-body {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: calc(var(--space-7) * -1);   /* the name sits in the dissolve */
+  padding: 0 var(--space-5) var(--space-5);
+  flex: 1;
+  gap: var(--space-1);
+}
+.au-name {
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+}
+.au-where {
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-xs);
+  color: var(--theme-text-muted);
+}
+.au-bio {
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--theme-text-sub);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.au-go {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+@media (max-width: 980px) { .au { padding: 0 var(--space-6) var(--space-8); } }
+@media (max-width: 740px) {
+  .au { padding: 0 var(--space-4) var(--space-8); }
+  .au-grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .au-name { font-size: var(--text-lg); }
+  .au-body { padding: 0 var(--space-3) var(--space-4); margin-top: calc(var(--space-6) * -1); }
+  .au-bio { display: none; }
+}
+/* stays left-aligned on purpose: the long statement title reads better ragged-right than centred */
+/* wide screens: past 1720 the page gutter grows (vars.css) — the cards take it too, so they line up with the nav */
+@media (min-width: 1721px) {
+  .au { padding-inline: var(--space-page); }
+  .au-head { padding-inline: 0; }
+}

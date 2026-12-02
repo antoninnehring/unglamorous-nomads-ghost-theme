@@ -1,0 +1,12 @@
+{{!-- The line that opens a welcome page: a sentence from one of the stories, linked to it.
+      Its text is the page's Excerpt (page settings in Ghost); the story it comes from is the post
+      carrying the internal tag passed as filter= (#citation-bienvenue / #citation-club).
+      No excerpt: nothing shows. --}}
+{{#if custom_excerpt}}
+<figure class="wb-quote">
+  <blockquote>{{custom_excerpt}}</blockquote>
+  {{#get "posts" filter=filter limit="1" include="authors"}}{{#foreach posts}}
+  <figcaption>{{primary_author.name}}, dans <a href="{{url}}">{{title}}</a></figcaption>
+  {{/foreach}}{{/get}}
+</figure>
+{{/if}}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}" data-print-v="{{> "print-v"}}"{{#if @custom.readlist_sync}} data-readlist-sync{{/if}}>
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F5F0EB">
+    {{!-- installable app + push notifications (assets/js/pwa.js, assets/sw.js) --}}
+    <link rel="manifest" href="{{asset "manifest.json"}}">
+    <link rel="apple-touch-icon" href="{{asset "images/icon-192.png"}}">
+    <link rel="stylesheet" href="{{asset "built/index.css"}}" />
+    <script src="{{asset "built/index.js"}}" defer></script>
+
+    <title>{{meta_title}}</title>
+
+    {{!-- fonts are self-hosted (assets/fonts, assets/css/fonts.css): no request to Google (GDPR).
+          The body face is preloaded so the first paint doesn't wait for the stylesheet to find it. --}}
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    {{!-- SEO: who publishes the site, on the homepage. Ghost's own {{ghost_head}} already describes the
+         WebSite and each Article; this adds the brand's accounts (sameAs), so search engines and AI
+         assistants tie the site, the Instagram, the YouTube… to one publisher. Links: theme settings. --}}
+    {{#is "home"}}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "{{@site.title}}",
+        "alternateName": "La librairie du voyage",
+        "url": "{{@site.url}}/",
+        {{#if @site.logo}}"logo": "{{@site.logo}}",{{/if}}
+        "description": "{{@site.meta_description}}",
+        "inLanguage": "fr",
+        "sameAs": [{{#if @custom.instagram_url}}"{{@custom.instagram_url}}", {{/if}}{{#if @custom.youtube_url}}"{{@custom.youtube_url}}", {{/if}}{{#if @custom.tiktok_url}}"{{@custom.tiktok_url}}", {{/if}}{{#if @site.facebook}}"https://www.facebook.com/{{@site.facebook}}", {{/if}}"{{@site.url}}/"]
+    }
+    </script>
+    {{/is}}
+
+    {{!-- Theme, before first paint: follows the visitor's clock (dark 20:00–07:00);
+         a manual toggle wins until the next switch time (assets/js/themeToggle.js) --}}
+    <script>
+    (function() {
+        var t = null;
+        try {
+            if (+localStorage.getItem('themeUntil') > Date.now()) t = localStorage.getItem('theme');
+        } catch (e) {}
+        if (!t) { var h = new Date().getHours(); t = (h >= 20 || h < 7) ? 'dark' : 'light'; }
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+    </script>
+
+    {{!-- page-specific share tags, before Ghost's own so crawlers take them first (author.hbs) --}}
+    {{{block "share-meta"}}}
+
+    {{!-- the audio posts behind "Écouter" (<brève>-podcast / -podcast-extrait) are just a player under
+         the brève's own title: kept out of search results so the brève itself is the page that ranks --}}
+    {{!-- every audio post (full reading or extract) shares its brève's title: only the brève is for search engines.
+          The older full readings are named <slug>-2, not -podcast (18/10/2026: 30 of them were indexed twice) --}}
+    {{!-- {{#has tag}} matches tag NAMES: the podcast tag is named « Écouter » since the relaunch (slug podcast) --}}
+    {{#is "post"}}{{#post}}{{#has tag="Écouter,#extrait"}}<meta name="robots" content="noindex, follow">{{else}}{{#match slug "~$" "-podcast"}}<meta name="robots" content="noindex, follow">{{else}}{{#match slug "~$" "-podcast-extrait"}}<meta name="robots" content="noindex, follow">{{/match}}{{/match}}{{/has}}{{/post}}{{/is}}
+    {{!-- posts and author pages write all their share tags themselves (share-meta above, with the designed
+          card): Ghost's would add a second og:image (the plain photo) that link previews pick instead --}}
+    {{!-- search: our own (assets/js/search.js), so Ghost's sodo-search is not loaded --}}
+    {{#is "post, author"}}{{ghost_head exclude="social_data,search"}}{{else}}{{ghost_head exclude="search"}}{{/is}}
+</head>
+<body class="{{body_class}}" {{#if @member}}data-member="{{@member.uuid}}"{{/if}}>
+<div class="gh-viewport">
+
+{{!-- Grain texture overlay --}}
+<div class="gh-grain" aria-hidden="true"></div>
+
+<header id="gh-head" class="gh-head">
+    <nav class="gh-head-inner gh-container">
+
+        <div class="gh-head-brand">
+            <a class="gh-head-logo" href="{{@site.url}}" aria-label="{{@site.title}}, accueil">
+                {{> "un-stamp" id="nav" class="gh-head-stamp"}}
+            </a>
+            <button class="gh-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="gh-head-menu">
+                <span class="gh-burger-box" aria-hidden="true">
+                    <span class="gh-burger-inner"></span>
+                </span>
+            </button>
+        </div>
+
+        <div class="gh-head-menu" id="gh-head-menu">
+            {{navigation}}
+        </div>
+
+        <div class="gh-head-right">
+            <div class="gh-head-actions">
+                <div class="gh-head-actions-list">
+                    <div class="gh-head-search">{{search}}</div>
+                    {{#if @site.members_enabled}}
+                        {{#if @member}}
+                        <a class="gh-readlist-link" href="/liste-de-lecture/" title="Ma liste de lecture">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        </a>
+                        {{/if}}
+                    {{/if}}
+                    <button class="gh-theme-toggle" id="theme-toggle" aria-label="Changer de thème" title="Changer de thème">
+                        <svg class="gh-theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="gh-theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                    {{#if @site.members_enabled}}
+                        {{^if @member}}
+                        <a class="btn btn-secondary btn-sm gh-button-cta" href="{{@site.signup_url}}">S'inscrire</a>
+                        {{else}}
+                        <a class="btn btn-secondary btn-sm gh-button-cta" href="#/portal/account">Compte</a>
+                        {{/if}}
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+
+    </nav>
+</header>
+
+<main class="gh-main">
+
+    {{{body}}}
+
+</main>
+
+{{> "footsies"}}
+
+</div>
+
+{{!-- Back from the signup email on a story (Ghost: ?action=signup&success=true): our welcome card instead of Portal's
+      toast — rewritten here, before Portal's deferred script reads the address (assets/js/signupReturn.js) --}}
+<script>(function(){var p=new URLSearchParams(location.search);if(p.get('action')!=='signup'||p.get('success')!=='true'||!document.body.classList.contains('post-template'))return;p.delete('action');p.delete('success');p.set('bienvenue','1');history.replaceState(null,'',location.pathname+'?'+p.toString()+location.hash);})();</script>
+{{ghost_foot}}
+
+</body>
+</html>

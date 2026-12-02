@@ -1,0 +1,195 @@
+/* === /tag/livres/ — books get the room they deserve === */
+/* The one exception to « no shadows » (see the design system page), on the books only (this page and a book's own page):
+   a real object on the table. Layered, warm-tinted, light from the top left: a tight contact shadow under the
+   edge, a soft one further out, a wide ambient one. Lifted on hover: the contact fades, the spread grows. */
+:root {
+    --book-shadow:
+        1px 2px 2px rgba(43, 7, 11, 0.22),
+        4px 8px 10px rgba(43, 7, 11, 0.16),
+        12px 22px 28px rgba(43, 7, 11, 0.14),
+        26px 46px 60px rgba(43, 7, 11, 0.12);
+    --book-shadow-lift:
+        2px 4px 4px rgba(43, 7, 11, 0.12),
+        8px 16px 20px rgba(43, 7, 11, 0.14),
+        20px 38px 50px rgba(43, 7, 11, 0.14),
+        40px 70px 90px rgba(43, 7, 11, 0.12);
+}
+[data-theme="dark"] {
+    --book-shadow:
+        1px 2px 2px rgba(0, 0, 0, 0.5),
+        4px 8px 10px rgba(0, 0, 0, 0.36),
+        12px 22px 28px rgba(0, 0, 0, 0.3),
+        26px 46px 60px rgba(0, 0, 0, 0.26);
+    --book-shadow-lift:
+        2px 4px 4px rgba(0, 0, 0, 0.3),
+        8px 16px 20px rgba(0, 0, 0, 0.3),
+        20px 38px 50px rgba(0, 0, 0, 0.3),
+        40px 70px 90px rgba(0, 0, 0, 0.26);
+}
+.lv { padding: 0 var(--space-page) var(--space-section); }
+
+.lv-book {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-9, 6rem);
+    align-items: center;
+    padding: var(--space-section) 0;
+}
+/* alternate sides so the page reads like a shelf, not a list */
+.lv-book:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.lv-book:nth-child(even) .lv-cover { order: 2; }
+
+/* the cover: real 2:3 book, hard corners, spine shading, sitting on the page */
+.lv-cover {
+    position: relative;
+    display: block;
+    width: min(100%, 420px);
+    justify-self: center;
+    aspect-ratio: 2 / 3;
+    border-radius: 2px 6px 6px 2px;
+    overflow: hidden;
+    background: var(--theme-bg2);
+    box-shadow: var(--book-shadow);
+    transform: rotate(-1.5deg);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.lv-book:nth-child(even) .lv-cover { transform: rotate(1.5deg); }
+
+.lv-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lv-cover::after {                 /* spine crease */
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+        rgba(0, 0, 0, 0.28) 0%, rgba(255, 255, 255, 0.14) 2.5%,
+        rgba(0, 0, 0, 0.06) 5%, rgba(0, 0, 0, 0) 9%);
+}
+
+.lv-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.lv-author { color: var(--theme-text-sub); }   /* orange belongs to the Explorateur tier */
+.lv-title {
+    margin: 0;
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-5xl);
+    font-weight: var(--weight-bold);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+.lv-title a { color: var(--theme-text); text-decoration: none; }
+.lv-pitch { max-width: 46ch; color: var(--theme-text-sub); }
+.lv-go { margin-top: var(--space-3); }
+
+/* Tablet: cover beside the text, like desktop, on a 5:7 shelf with a tighter gap */
+@media (min-width: 741px) and (max-width: 1099px) {
+    .lv-book,
+    .lv-book:nth-child(even) { gap: var(--space-7); }
+    .lv-title { font-size: var(--text-4xl); }
+}
+@media (max-width: 740px) {
+    .lv-book,
+    .lv-book:nth-child(even) { grid-template-columns: 1fr; gap: var(--space-7); }
+    .lv-book:nth-child(even) .lv-cover { order: 0; }
+    .lv-cover { width: min(70%, 360px); }
+    .lv { padding: 0 var(--space-4) var(--space-8); }
+    .lv-title { font-size: var(--text-3xl); }
+}
+
+/* === A book's own page (post.hbs, posts tagged Livres): the cover as an object, not a photo under text === */
+.bk-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-9, 6rem);
+    align-items: center;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: calc(var(--head-h, 72px) + var(--space-8)) var(--space-page) var(--space-8);
+}
+.bk-cover-wrap { display: flex; justify-content: center; }
+.bk-cover {                               /* same object as on /tag/livres/: 2:3, spine, shadow on the page */
+    position: relative;
+    display: block;
+    width: min(100%, 400px);
+    aspect-ratio: 2 / 3;
+    border-radius: 2px 6px 6px 2px;
+    overflow: hidden;
+    background: var(--theme-bg2);
+    box-shadow: var(--book-shadow);
+    transform: rotate(-2deg);
+}
+.bk-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bk-cover::after {                        /* spine crease */
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+        rgba(0, 0, 0, 0.28) 0%, rgba(255, 255, 255, 0.14) 2.5%,
+        rgba(0, 0, 0, 0.06) 5%, rgba(0, 0, 0, 0) 9%);
+}
+
+.bk-info { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-4); }
+.post-template .bk-title {                /* ink on paper: none of the photo-hero's white + hard shadow */
+    margin: 0;
+    color: var(--theme-text);
+    text-shadow: none;
+    text-transform: none;                 /* a book title, as printed on its cover */
+    letter-spacing: -0.02em;
+    text-align: left;
+    font-size: clamp(4rem, 5.6vw, 7.2rem);
+    line-height: 1.02;
+}
+.bk-author { margin: 0; font-size: var(--text-lg); color: var(--theme-text-sub); }
+.bk-author a { color: var(--theme-text); font-weight: 700; text-decoration: none; }
+.bk-author a:hover { color: var(--color-accent); }
+.bk-excerpt { margin: 0; max-width: 52ch; font-size: var(--text-md); line-height: 1.6; color: var(--theme-text-sub); }
+.bk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin-top: var(--space-3); }
+.bk-choice [hidden], .bk-actions [hidden], .pw-actions [hidden] { display: none !important; }
+.bk-choice {                      /* one light card: the club, or the book alone, or the opening */
+    display: grid; gap: var(--space-3);
+    width: 100%;                      /* the whole column, beside the cover or under it */
+    margin: var(--space-5) 0 0;
+    padding: var(--space-6);
+    border: 1px solid var(--theme-border); border-radius: var(--radius);
+    background: color-mix(in srgb, var(--theme-text) 3%, transparent);
+}
+.bk-included { margin: 0 0 var(--space-1); font-family: var(--font-sans-serif); font-weight: var(--weight-bold); font-size: var(--text-base); line-height: 1.35; color: var(--theme-text); text-align: center; text-wrap: balance; }
+.bk-buy { flex-direction: column; gap: 2px; }
+.bk-buy-meta { font-family: var(--font-sans-serif); font-weight: 400; font-size: var(--text-xs); color: var(--theme-text-muted); }
+.bk-choice .btn { width: 100%; justify-content: center; margin: 0; white-space: normal; text-align: center; }
+.bk-choice-note, .bk-penny { margin: 0; font-family: var(--font-sans-serif); font-size: var(--text-xs); line-height: 1.45; color: var(--theme-text-muted); text-align: center; }
+.bk-penny { font-family: var(--font-serif); font-style: italic; font-size: var(--text-sm); color: var(--theme-text-sub); }
+.bk-or {                            /* hairline — ou — hairline */
+    display: flex; align-items: center; gap: var(--space-3); margin: var(--space-1) 0;
+    font-family: var(--font-serif); font-style: italic; font-size: var(--text-sm); color: var(--theme-text-muted);
+}
+.bk-or::before, .bk-or::after { content: ""; flex: 1; border-top: 1px solid var(--theme-border); }
+@media (max-width: 860px) {
+    .bk-hero { grid-template-columns: 1fr; gap: var(--space-7); padding-top: calc(var(--head-h, 72px) + var(--space-6)); }
+    .bk-cover { width: min(64vw, 300px); }
+    .post-template .bk-title { font-size: clamp(3.4rem, 9vw, 5rem); }
+}
+
+/* Books in 3D (assets/js/book3d.js): the canvas sits over the flat cover, which stays in the layout
+   (it gives the size) but is hidden once the 3D book has drawn its first frame */
+.lv-cover.has-book3d, .book-push-cover.has-book3d { position: relative; }   /* the home's tossed books stay absolute */
+.book3d-canvas { position: absolute; z-index: 2; pointer-events: none; transform-origin: center; }
+.book3d-hidden { visibility: hidden; }
+.lv-cover.has-book3d,
+.lv-book:nth-child(even) .lv-cover.has-book3d { overflow: visible; background: none; box-shadow: none; transform: none; transition: none; }
+.lv-cover.has-book3d::after { display: none; }   /* the 3D book has its own spine crease */
+/* in the book push the writer's portrait stays in front of the book */
+.book-push-cover .book3d-canvas { z-index: 1; }
+.book-push-cover .book-push-author { z-index: 3; }
+
+/* no jump on arrival: while three.js loads, the flat covers are hidden (index.js adds .book3d-loading,
+   4 s at most) and the 3D book fades in on its first frame */
+.book3d-loading [data-book3d] > img, .book3d-loading [data-book3d] picture img { opacity: 0; }
+.book3d-canvas { opacity: 0; transition: opacity 0.45s ease; }
+.book3d-canvas.is-ready { opacity: 1; }
+
+/* Guides as booklets (the editor's mockups, 09/10/2026): same hero as a book, the booklet's own proportions */
+.bk-guide .bk-cover { aspect-ratio: 906 / 1272; }
+.bk-inc-guide, .bk-guide .bk-inc-book { display: none; }
+.bk-guide .bk-inc-guide { display: inline; }

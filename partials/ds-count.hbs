@@ -1,0 +1,5 @@
+{{!-- The count stamp (design system › .ds-count): « 6 textes », « 2 livres », « 128 textes ».
+      A light rubber stamp — hairline outline, regular weight, faded, a little tilted — in the colour of
+      whatever it sits on (currentColor). Used on the home's long-format tiles and the authors' cards.
+      Pass n=, one= ("% texte"), many= ("% textes"), and optionally class= for placement. --}}
+<span class="ds-count{{#if class}} {{class}}{{/if}}">{{plural n empty="Bientôt" singular=one plural=many}}</span>

@@ -1,0 +1,31 @@
+{{!< default}}
+
+<div class="gh-readlist-page">
+    <header class="gh-readlist-header">
+        <span class="ds-eyebrow">Pour plus tard</span>
+        <h1 class="ds-h1">Ma liste de lecture</h1>
+        <p class="ds-lead">Les histoires que tu as gardées de côté.</p>
+        {{#if @member}}
+        {{!-- readlist.js shows it once the list has something to export --}}
+        <div class="gh-readlist-actions" hidden>
+            {{#if @member.paid}}
+            <button id="ereader-readlist-btn" class="btn btn-outline btn-sm ereader-readlist-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+                <span class="ereader-label">Tout exporter en EPUB</span>
+            </button>
+            {{else}}
+            <a href="#/portal/account/plans" class="btn btn-outline btn-sm ereader-readlist-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+                <span class="ereader-label">Tout exporter en EPUB</span>
+            </a>
+            {{/if}}
+        </div>
+        {{/if}}
+    </header>
+
+    <div id="readlist-container" class="gh-readlist-grid">
+        <noscript>
+            <p class="readlist-empty">Ta liste de lecture a besoin de JavaScript pour s'afficher.</p>
+        </noscript>
+    </div>
+</div>

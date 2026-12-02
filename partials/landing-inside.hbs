@@ -1,0 +1,41 @@
+{{!-- Campaign pages: « Ce qu'il y a dedans » — three brèves as on the site, the brèves' own lines (#embarque-N), the
+      travellers' faces, the real counts. Automatic (custom-embarquement; custom-campagne unless the page has #sans-extras). --}}
+  {{!-- what's inside: three brèves as they appear on the site, and the real counts --}}
+  <section class="lp-sec lp-inside">
+    <span class="ds-eyebrow lp-eyebrow">Ce qu'il y a dedans</span>
+    <h2 class="lp-h2">Des histoires comme celles-ci.</h2>
+    <ul class="lp-cards">
+      {{#get "posts" filter="tag:breves+tag:-hash-hidden+tag:-hash-offerte+visibility:public" limit="3"}}{{#foreach posts}}
+      <li class="lp-card" data-parallax="{{#if @first}}0.06{{else if @last}}0.1{{else}}0.03{{/if}}">
+        <div class="ds-photocard lp-card-photo no-print">
+          {{#if feature_image}}<img class="ds-photocard-img" srcset="{{> "print-srcset" src=feature_image}}" sizes="(min-width: 700px) 300px, 80vw" src="{{img_url feature_image size="m"}}" alt="" loading="lazy">{{/if}}
+          {{!-- the publication date, as a rubber date stamp (landing.js inks it) --}}
+          <span class="lp-datestamp" data-datestamp aria-label="Publiée le {{date published_at format="D MMMM YYYY"}}">{{date published_at format="DD MMM YY"}}</span>
+          <span class="ds-photocard-cap"><span class="ds-photocard-title">{{title}}</span></span>
+        </div>
+      </li>
+      {{/foreach}}{{/get}}
+    </ul>
+    {{!-- lines from the brèves, one at a time (landing.js shuffles them): each is the description of an internal
+         tag #embarque-1, #embarque-2… put on the brève it comes from (Ghost › Tags). Add a tag, add a quote --}}
+    <div class="lp-quotes" data-quotes>
+      {{!-- Ghost hands the theme no internal tags and can't select by a name prefix: the brèves are fetched by the
+           twenty possible names (#embarque-1 to #embarque-20), each quote read from its brève's own tag --}}
+      {{#get "posts" filter="tag:[hash-embarque-1,hash-embarque-2,hash-embarque-3,hash-embarque-4,hash-embarque-5,hash-embarque-6,hash-embarque-7,hash-embarque-8,hash-embarque-9,hash-embarque-10,hash-embarque-11,hash-embarque-12,hash-embarque-13,hash-embarque-14,hash-embarque-15,hash-embarque-16,hash-embarque-17,hash-embarque-18,hash-embarque-19,hash-embarque-20]" limit="20" include="tags,authors"}}{{#foreach posts}}
+      {{#foreach tags visibility="internal"}}{{#match slug "~^" "hash-embarque-"}}{{#if description}}
+      <figure class="lp-quote">
+        <blockquote>{{description}}</blockquote>
+        <figcaption>— {{../primary_author.name}}, dans <a href="{{../url}}">{{../title}}</a></figcaption>
+      </figure>
+      {{/if}}{{/match}}{{/foreach}}
+      {{/foreach}}{{/get}}
+    </div>
+    {{!-- the travellers who write them: their portraits, square, floating at their own depths --}}
+    <div class="lp-crew" aria-hidden="true">
+      {{#get "authors" filter="profile_image:-null" limit="100" order="name asc"}}{{#foreach authors}}
+      <figure class="lp-face" data-parallax="{{#match @number 1}}0.14{{else match @number 2}}0.2{{else match @number 3}}0.1{{else match @number 4}}0.24{{else match @number 5}}0.16{{else match @number 6}}0.22{{else match @number 7}}0.12{{else}}0.18{{/match}}"><img srcset="{{> "print-srcset" src=profile_image}}" sizes="140px" src="{{img_url profile_image size="s"}}" alt="" loading="lazy"></figure>
+      {{/foreach}}{{/get}}
+    </div>
+    <p class="lp-count">{{#get "posts" filter="tag:breves" limit="1"}}{{pagination.total}}{{/get}} histoires vraies, racontées par {{#get "authors" limit="1"}}{{pagination.total}}{{/get}} voyageurs.</p>
+  </section>
+

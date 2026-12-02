@@ -1,0 +1,470 @@
+/* === Long formats, Livres, Podcast, À propos === */
+
+/* ---- shared: hero kicker/title/lead, the discreet club note ---- */
+.lf-kicker { color: var(--theme-text-muted); }   /* type: .ds-eyebrow (ds.css) */
+.lf-title {
+  margin: 0;
+  font-family: var(--font-sans-serif);
+  font-size: clamp(6.4rem, 11vw, 16rem);
+  font-weight: var(--weight-bold);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  color: var(--theme-text);
+  text-wrap: balance;
+}
+.lf-lead { margin: 0; max-width: 46ch; font-family: var(--font-sans-serif); font-size: var(--text-lg); line-height: 1.55; color: var(--theme-text-sub); }
+
+.club-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 0;
+  max-width: 44ch;
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--theme-text-muted);
+}
+.club-note strong { color: var(--theme-text-sub); font-weight: var(--weight-bold); }
+.club-mini { flex-shrink: 0; width: 64px; height: 64px; color: var(--theme-text-sub); transform: rotate(-10deg); }
+.club-mini svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* photos (printed on upload): nothing raw, the print fades in (4s safety net) */
+.lf-media, .lf-hero-print, .ab-hero-photo, .ab-break { position: relative; overflow: hidden; background: var(--theme-bg2); }
+.lf-img, .ab-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- Essais / Guides ---- */
+.lf { padding: 0 var(--space-page) var(--space-section); }
+.lf-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* text only: the cover print added nothing */
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0 calc(var(--space-page) * -1);
+  padding: var(--space-section) var(--space-page);
+  background: transparent;              /* same paper as the rest of the page */
+}
+.lf-hero-text { max-width: 820px; display: flex; flex-direction: column; gap: var(--space-4); }
+.lf-hero-print {
+  aspect-ratio: 4 / 5;
+  max-height: 72vh;
+  border-radius: var(--radius-card);
+  transform: rotate(2.5deg);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.5s ease;
+}
+.lf-hero-print:hover { transform: rotate(0deg) scale(1.01); }
+
+.lf-list { display: flex; flex-direction: column; gap: var(--space-section); padding-top: var(--space-section); max-width: 1320px; margin: 0 auto; }
+.lf-item { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); align-items: center; }
+.lf-item:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.lf-item:nth-child(even) .lf-media { order: 2; }
+.lf-media { display: block; aspect-ratio: 4 / 3; border-radius: var(--radius-card); box-shadow: var(--shadow-lg); }
+.lf-media .dz, .lf-media .lf-img { transition: transform 0.7s ease; }
+.lf-item:hover .lf-media .dz, .lf-item:hover .lf-media .lf-img { transform: scale(1.03); }
+/* Parallax inside the frame (Essais, Guides): the frame scrolls with the page, the photo inside runs
+   ahead of it, from a bit low as the frame comes in to a bit high as it leaves. Both layers (the print
+   and its one-ink twin) follow the frame's own timeline, so they stay in register. Scaled up first to
+   keep edges out of sight; scale/translate stack with the hover zoom's transform. Longhands only: the
+   minifier reorders declarations, and a late animation shorthand would wipe the timeline. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lf-media { view-timeline-name: --lf-frame; }
+    .lf-media .lf-img {
+      scale: 1.3;                          /* 15% of room above and below: the drift (12%) never shows an edge */
+      animation-name: lf-drift;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --lf-frame;
+      animation-range: cover;
+    }
+  }
+}
+@keyframes lf-drift { from { translate: 0 12%; } to { translate: 0 -12%; } }
+
+/* Depth (dither.js › depthLayers, a companion tool outside this repo): three printed plates of the same photo, back / middle /
+   subject, each drifting at its own speed as the frame crosses the screen — the subject slides over a
+   background that is really there. All drawn 1.4x the frame: 20% of room above and below, so no plate
+   behind it ever uncovers a frame edge (the back plate drifts 10% at most; the others are cut-outs). The
+   range is the frame's whole passage across the screen, so the plates are never parked: halfway in or out
+   they're halfway through the move. The flat photo steps aside once they're in. */
+.lf-depth {
+  position: absolute; inset: 0; overflow: hidden;
+  opacity: 0; transition: opacity 0.6s ease, transform 0.7s ease;
+}
+.lf-depth.is-ready { opacity: 1; }
+.lf-media.has-depth .lf-media-box > .pp > img { visibility: hidden; }
+.lf-item:hover .lf-depth { transform: scale(1.03); }
+.lf-depth img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  scale: 1.4;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-timeline: --lf-frame;
+  animation-range: cover;            /* from the moment the frame enters to the moment it leaves: always tied to the scroll, never parked */
+}
+.lf-depth .lf-depth-back { animation-name: lf-d-back; }
+.lf-depth .lf-depth-mid  { animation-name: lf-d-mid; }
+.lf-depth .lf-depth-fore { animation-name: lf-d-fore; }
+@keyframes lf-d-back { from { translate: 0 10%; } to { translate: 0 -10%; } }
+@keyframes lf-d-mid  { from { translate: 0 16%; } to { translate: 0 -16%; } }
+@keyframes lf-d-fore { from { translate: 0 24%; } to { translate: 0 -24%; } }   /* same scale as the others: centred, the plates line up exactly */
+.lf-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.lf-num {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--theme-text-muted);
+  transform: rotate(-4deg);
+  font-variant-numeric: tabular-nums;
+}
+.lf-item:nth-child(even) .lf-num { transform: rotate(3deg); }
+.lf-item-title { margin: 0; font-family: var(--font-sans-serif); font-size: clamp(3.6rem, 4.2vw, 6.4rem); font-weight: var(--weight-bold); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+.lf-item-title a { color: var(--theme-text); text-decoration: none; }
+.lf-excerpt { margin: 0; max-width: 48ch; font-family: var(--font-sans-serif); font-size: var(--text-md); line-height: 1.6; color: var(--theme-text-sub); }
+.lf-by { margin: 0; font-family: var(--font-sans-serif); font-size: var(--text-sm); color: var(--theme-text-muted); }
+.lf-go { margin-top: var(--space-2); }
+
+/* ---- Livres hero ---- */
+
+/* ---- Podcast ---- */
+.pc { padding: 0 var(--space-page) var(--space-section); }
+.pc-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+  margin: 0 calc(var(--space-page) * -1);
+  padding: var(--space-section) var(--space-page);
+  background: var(--theme-bg2);
+}
+.pc-hero-text { display: flex; flex-direction: column; gap: var(--space-4); }
+.pc-hero-text .lf-title { font-size: clamp(5.6rem, 7.5vw, 11rem); }
+.pc-sub { margin: 0 0 var(--space-4); font-family: var(--font-sans-serif); font-size: var(--text-lg); font-weight: var(--weight-bold); color: var(--theme-text); }
+.pc-hero-list { padding: var(--space-6); border-radius: var(--radius-card); background: var(--theme-bg); }
+
+/* ---- À propos ---- */
+.ab { overflow-x: clip; }
+.ab-hero { position: relative; padding: calc(var(--space-section) * 1.2) var(--space-page) 0; }
+.ab-kicker { margin: 0 0 var(--space-5); color: var(--theme-text-muted); }   /* type: .ds-eyebrow */
+.ab-title { position: relative; z-index: 2; margin: 0; font-family: var(--font-sans-serif); font-size: clamp(6.4rem, 13vw, 20rem); font-weight: var(--weight-bold); line-height: 0.86; letter-spacing: -0.04em; color: var(--theme-text); }
+.ab-line { display: block; }
+.ab-line-accent { color: var(--color-accent); padding-left: 12vw; }
+.ab-hero-photo { margin: calc(var(--space-8) * -1) calc(var(--space-page) * -1) 0 30%; aspect-ratio: 16 / 9; border-radius: var(--radius-card) 0 0 var(--radius-card); }
+.ab-hero-photo figcaption, .ab-break figcaption {
+  position: absolute; left: var(--space-5); bottom: var(--space-4); z-index: 3;
+  padding: 3px 8px; border-radius: var(--radius);
+  background: var(--theme-bg); color: var(--theme-text-sub);
+  font-family: var(--font-sans-serif); font-size: var(--text-xs);
+}
+
+.ab-manifesto { padding: calc(var(--space-section) * 1.4) var(--space-page); }
+.ab-big { margin: 0 auto; max-width: 22em; font-family: var(--font-sans-serif); font-size: clamp(3.2rem, 4.4vw, 6.4rem); font-weight: var(--weight-bold); line-height: 1.12; letter-spacing: -0.015em; color: var(--theme-text); }
+.ab-anim .ab-w { color: var(--theme-border); transition: color 0.35s ease; }
+.ab-anim .ab-w.is-lit { color: var(--theme-text); }
+
+.ab-road { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-8); row-gap: var(--space-7); padding: var(--space-8) var(--space-page) var(--space-section); max-width: 1400px; margin: 0 auto; }
+.ab-road-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--theme-line-subtle); }
+.ab-road-fill { position: absolute; inset: 0; background: var(--color-accent); transform-origin: top; transform: scaleY(0); }
+.ab-stop { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: 0 var(--space-6); }
+.ab-stop:nth-of-type(odd) { grid-column: 1; text-align: right; align-items: flex-end; }
+.ab-stop:nth-of-type(even) { grid-column: 2; }
+.ab-stop::before { content: ''; position: absolute; top: 10px; width: 14px; height: 14px; border-radius: 50%; background: var(--theme-bg); border: 2px solid var(--color-accent); }
+.ab-stop:nth-of-type(odd)::before { right: calc(var(--space-8) / -2 - 8px); }
+.ab-stop:nth-of-type(even)::before { left: calc(var(--space-8) / -2 - 8px); }
+.ab-when { font-family: var(--font-sans-serif); font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--color-accent); }
+.ab-stop-title { margin: 0; font-family: var(--font-sans-serif); font-size: clamp(3.2rem, 3.6vw, 5.2rem); font-weight: var(--weight-bold); line-height: 1; letter-spacing: -0.02em; color: var(--theme-text); }
+.ab-stop p { margin: 0; max-width: 44ch; font-family: var(--font-sans-serif); font-size: var(--text-md); line-height: 1.6; color: var(--theme-text-sub); }
+.ab-stop em { font-style: normal; font-weight: var(--weight-bold); color: var(--theme-text); }
+.ab-stop-now .ab-stop-title { color: var(--color-accent); }
+
+/* photo breaks: they leave the column and push to the page edges */
+.ab-break { grid-column: 1 / -1; position: relative; z-index: 1; border-radius: var(--radius-card); aspect-ratio: 16 / 9; }
+.ab-break-left { margin-left: calc(var(--space-page) * -1); margin-right: 20%; border-radius: 0 var(--radius-card) var(--radius-card) 0; transform: rotate(-1deg); }
+.ab-break-right { margin-right: calc(var(--space-page) * -1); margin-left: 24%; border-radius: var(--radius-card) 0 0 var(--radius-card); transform: rotate(1deg); aspect-ratio: 3 / 2; }
+.ab-break-wide { margin: var(--space-6) calc(50% - 50vw); border-radius: 0; aspect-ratio: 21 / 9; }
+.ab-break-wide figcaption { left: 50%; transform: translateX(-50%); bottom: var(--space-6); font-size: var(--text-lg); font-weight: var(--weight-bold); padding: 6px 14px; color: var(--theme-text); }
+
+.ab-formats { padding: var(--space-section) var(--space-page); background: var(--theme-bg2); }
+.ab-h2 { margin: 0 0 var(--space-7); font-family: var(--font-sans-serif); font-size: var(--text-4xl); font-weight: var(--weight-bold); color: var(--theme-text); }
+.ab-formats-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--theme-border); }
+.ab-formats-list a {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: var(--space-6);
+  padding: var(--space-5) 0; border-bottom: 1px solid var(--theme-border);
+  color: var(--theme-text); text-decoration: none; transition: padding-left 0.35s ease, color 0.2s ease;
+}
+.ab-f-name { font-family: var(--font-sans-serif); font-size: clamp(4rem, 6vw, 8.8rem); font-weight: var(--weight-bold); line-height: 1; letter-spacing: -0.03em; }
+.ab-f-desc { font-family: var(--font-sans-serif); font-size: var(--text-md); color: var(--theme-text-sub); }
+.ab-formats-list a:hover { padding-left: var(--space-5); color: var(--color-accent); }
+
+/* the invitation: the timeline's next stop. A card across both columns; the orange line runs into its
+   top edge and stops there (the road has no bottom padding once the card closes it, so the line ends under it) */
+.ab-road:has(.ab-invite) { padding-bottom: 0; }
+.ab-road:has(.ab-invite) + .ab-formats { padding-top: var(--space-section); }
+.ab-invite {
+  position: relative; z-index: 1;
+  grid-column: 1 / -1; justify-self: center;
+  width: 100%; max-width: 1040px;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding: var(--space-8) var(--space-7) var(--space-7);
+  border: 2px solid var(--color-accent); border-radius: 24px;
+  background: var(--theme-bg2);
+  box-shadow: 0 6px 0 var(--color-accent);
+  text-align: center;
+}
+/* where the line meets the card: the stop's dot, bigger, sitting on the top edge */
+.ab-invite::before {
+  content: ''; position: absolute; top: -13px; left: 50%; margin-left: -12px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--color-accent); box-shadow: 0 0 0 6px var(--theme-bg);
+}
+.ab-invite-stamp { position: absolute; top: -44px; right: 28px; width: 120px; height: 120px; color: var(--color-accent); transform: rotate(12deg); pointer-events: none; }
+.ab-invite-stamp > svg:first-child { display: block; width: 100%; height: 100%; overflow: visible; }
+.ab-invite-stamp .diesel-waves { display: none; }
+.ab-invite-kicker { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 2.2rem; color: var(--theme-text-sub); }
+.ab-invite-title { margin: 0; font-family: var(--font-sans-serif); font-size: clamp(3.6rem, 5.4vw, 7.6rem); font-weight: var(--weight-bold); line-height: .98; letter-spacing: -0.03em; color: var(--theme-text); text-wrap: balance; }
+.ab-invite-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); width: 100%; margin: var(--space-4) 0 0; padding: 0; list-style: none; text-align: left; }
+.ab-invite-ways li {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: 16px; background: var(--theme-bg);
+  font-family: var(--font-sans-serif); font-size: var(--text-base); line-height: 1.55; color: var(--theme-text-sub);
+  transition: transform .25s cubic-bezier(.2,.7,.2,1);
+}
+.ab-invite-ways li:nth-child(1) { transform: rotate(-1.2deg); }
+.ab-invite-ways li:nth-child(3) { transform: rotate(1.2deg); }
+.ab-invite-ways li:hover { transform: translateY(-4px) rotate(0); }
+.ab-invite-n { font-family: var(--font-cond); font-size: 3.2rem; font-weight: 600; line-height: 1; color: var(--color-accent); }
+.ab-invite-ways strong { font-size: var(--text-lg); line-height: 1.2; color: var(--theme-text); }
+.ab-invite .ab-invite-go { margin-top: var(--space-4); min-height: 60px; padding: 0 var(--space-6); font-size: 1.9rem; }
+
+/* reveal on scroll (about.js) */
+.ab-anim .ab-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); }
+.ab-anim .ab-reveal.is-in { opacity: 1; transform: none; }
+.ab-anim .ab-break-left.ab-reveal { transform: translateX(-40px) rotate(-1deg); }
+.ab-anim .ab-break-right.ab-reveal { transform: translateX(40px) rotate(1deg); }
+.ab-anim .ab-break-left.ab-reveal.is-in { transform: rotate(-1deg); }
+.ab-anim .ab-break-right.ab-reveal.is-in { transform: rotate(1deg); }
+.ab-anim .ab-line:nth-child(2) { transition-delay: 0.12s; }
+.ab-anim .ab-line:nth-child(3) { transition-delay: 0.24s; }
+
+/* Tablet: the essay list keeps the desktop's photo | text rows, balanced 1:1, on the shared gutter */
+@media (min-width: 741px) and (max-width: 1099px) {
+  .lf, .pc { padding: 0 var(--space-page) var(--space-section); }
+  .lf-hero, .pc-hero { margin: 0 calc(var(--space-page) * -1); padding: var(--space-section) var(--space-page); }
+  .lf-item, .lf-item:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); }
+  .lf-item-title { font-size: var(--text-2xl); }
+  .lf-excerpt { font-size: var(--text-base); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .lf-list { gap: var(--space-8); }
+}
+@media (max-width: 980px) {
+  .lf-hero, .pc-hero { grid-template-columns: 1fr; }
+  .lf-hero-print { max-height: none; }
+  
+  .ab-road { grid-template-columns: minmax(0, 1fr); padding-left: calc(var(--space-6) + 24px); }
+  .ab-road-line { left: var(--space-6); }
+  .ab-stop, .ab-stop:nth-of-type(odd), .ab-stop:nth-of-type(even) { grid-column: 1; text-align: left; align-items: flex-start; padding: 0; }
+  .ab-stop:nth-of-type(odd)::before, .ab-stop:nth-of-type(even)::before { left: -31px; right: auto; }
+  .ab-break-left, .ab-break-right { margin-left: 0; margin-right: 0; border-radius: var(--radius-card); }
+  .ab-invite-ways { grid-template-columns: 1fr; }
+  .ab-invite-ways li:nth-child(n) { transform: none; }
+  /* one column: the line runs down the left, the card is the last stop, its dot on the line like the others */
+  .ab-road:has(.ab-invite) { padding-bottom: var(--space-section); }
+  .ab-invite { align-items: flex-start; text-align: left; padding: var(--space-7) var(--space-5) var(--space-5); }
+  .ab-invite::before { top: 26px; left: -33px; margin-left: 0; width: 18px; height: 18px; }
+  .ab-invite-stamp { width: 92px; height: 92px; top: -34px; right: 12px; }
+  .ab-invite .ab-invite-go { width: 100%; }
+  .ab-formats-list a { grid-template-columns: 1fr; gap: var(--space-2); }
+}
+@media (max-width: 740px) {
+  .lf-item, .lf-item:nth-child(even) { grid-template-columns: 1fr; gap: var(--space-5); }
+  .lf-item:nth-child(even) .lf-media { order: 0; }
+  .lf, .pc { padding: 0 var(--space-4) var(--space-8); }
+  .lf-hero, .pc-hero { margin: 0 calc(var(--space-4) * -1); padding: var(--space-8) var(--space-4); }
+  .ab-hero, .ab-manifesto, .ab-formats { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .ab-hero-photo { margin: var(--space-5) calc(var(--space-4) * -1) 0 0; }
+  .ab-line-accent { padding-left: 0; }
+  
+}
+
+/* À propos: every photo drifts slightly inside its frame as it crosses the screen.
+   Scroll-driven (compositor); longhands only so the minifier can't drop the timeline. */
+@keyframes ab-drift {
+  from { transform: translate3d(0, -7%, 0) scale(1.16); }
+  to   { transform: translate3d(0, 7%, 0) scale(1.16); }
+}
+.ab-hero-photo, .ab-break { will-change: translate; }   /* the frame itself drifts (about.js), the photo stays put inside */
+
+/* the mini seal next to "Réservé aux abonnés": scalloped rim, hat and waves, nothing else */
+.club-note .club-stamp .club-ring,
+.club-note .club-stamp circle { display: none; }
+.club-note .club-stamp .club-core { transform: translate(60px, 60px) scale(1.4) translate(-60px, -60px); }
+.club-note .club-stamp path,
+.club-note .club-stamp .club-core .club-wave { vector-effect: non-scaling-stroke; stroke-width: var(--stamp-line-sm); }
+
+/* À propos › 2025: the other writers, one pile of square prints on the road — all the same size,
+   overlapping a little, each at its own tilt. Offsets (--dx, --dy) are in print widths from the centre. */
+.ab-plumes {
+  --s: clamp(190px, 21vw, 320px);
+  grid-column: 1 / -1;
+  position: relative;
+  height: calc(var(--s) * 2.3);
+  margin: 0 calc(var(--space-page) * -1);
+}
+.ab-plume {
+  position: absolute;
+  left: calc(50% + var(--dx, 0) * var(--s));
+  top: calc(50% + var(--dy, 0) * var(--s));
+  translate: -50% -50%;
+  width: var(--s);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--theme-bg2);
+  rotate: var(--r, 0deg);
+  z-index: var(--z, 1);
+}
+.ab-plume .ab-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ab-plume:nth-child(6n+1) { --dx: -1.23; --dy: -0.5;  --r: -6deg; --z: 1; }
+.ab-plume:nth-child(6n+2) { --dx: -0.28; --dy: -0.58; --r: 3deg;  --z: 3; }
+.ab-plume:nth-child(6n+3) { --dx: 0.7;   --dy: -0.46; --r: -3deg; --z: 2; }
+.ab-plume:nth-child(6n+4) { --dx: -0.76; --dy: 0.4;   --r: 4deg;  --z: 4; }
+.ab-plume:nth-child(6n+5) { --dx: 0.24;  --dy: 0.46;  --r: -5deg; --z: 5; }
+.ab-plume:nth-child(6n)   { --dx: 1.22;  --dy: 0.38;  --r: 6deg;  --z: 3; }
+@media (max-width: 740px) {
+  .ab-plumes { height: auto; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); padding: var(--space-4) 0; }
+  .ab-plume { position: relative; left: auto; top: auto; translate: none; width: 100%; }
+  .ab-plume:nth-child(even) { translate: 0 var(--space-6); }
+}
+/* "Ce qu'on lit ici": a quieter heading over the list, centred, in the serif italic like the chapo */
+.ab-formats .ab-h2 { text-align: center; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: clamp(2.8rem, 3.2vw, 3.8rem); letter-spacing: 0; line-height: 1.15; }
+
+/* Single-column page heroes are centred, like the brèves header. The podcast hero has two columns
+   (text + extracts list): its text stays left-aligned against the list. */
+.lf-hero { justify-items: center; text-align: center; }
+.lf-hero-text { align-items: center; margin-inline: auto; }
+.lf-hero .lf-lead { margin-inline: auto; }
+.lf-hero .club-note { margin-inline: auto; text-align: left; }
+
+/* Rough paper on the page heroes: a few ink speckles and fibres here and there, never a pattern.
+   The SVG is a mask, so the specks take the text colour — ink on paper, paper on ink. */
+.lf-hero, .br-head, .gh-readlist-header, .wb-head { position: relative; isolation: isolate; }
+.lf-hero::before, .br-head::before, .gh-readlist-header::before, .wb-head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--theme-text);
+  opacity: 0.55;
+  /* speckles, faded out over the last quarter so the hero melts into the page instead of stopping */
+  -webkit-mask: url('../images/speckles.svg') 0 0 / 480px 480px repeat, linear-gradient(#000 75%, transparent);
+  -webkit-mask-composite: source-in;
+          mask: url('../images/speckles.svg') 0 0 / 480px 480px repeat, linear-gradient(#000 75%, transparent);
+          mask-composite: intersect;
+}
+.br-head-cat::before { background: var(--cat-fg); }
+
+/* Phones: the essay's number sits on its photo, as a stamp on the print, instead of taking a row */
+@media (max-width: 740px) {
+  .lf-item { position: relative; }
+  .lf-item .lf-num {
+    position: absolute;
+    z-index: 3;
+    top: var(--space-4);
+    left: var(--space-4);
+    background: var(--theme-bg);
+    border-color: var(--theme-bg);
+    color: var(--theme-text);
+  }
+}
+
+/* ---- Écouter, members: the player (hero, right) and every episode below ---- */
+.pc-hero:has(.pc-player) { position: relative; }
+.pc-player { display: flex; flex-direction: column; gap: var(--space-4); }
+.pc-player .pc-sub { margin: 0; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: var(--text-lg); color: var(--theme-text-muted); }
+.pc-player-title { margin: 0; min-height: 2.4em; font-family: var(--font-sans-serif); font-size: var(--text-2xl); font-weight: var(--weight-bold); line-height: 1.2; color: var(--theme-text); text-wrap: balance; }
+.pc-player[data-state="idle"] .pc-player-title { font-size: var(--text-lg); font-weight: var(--weight-medium); color: var(--theme-text-sub); }
+.pc-player-controls { display: flex; align-items: center; gap: var(--space-4); }
+.pc-player-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--theme-text); cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.pc-player-btn svg { width: 18px; height: 18px; }
+.pc-player-btn:hover:not(:disabled) { background: var(--theme-bg2); }
+.pc-player-btn:disabled { opacity: 0.3; cursor: default; }
+.pc-player-toggle { width: 60px; height: 60px; background: var(--theme-text); color: var(--theme-bg); }
+.pc-player-toggle:hover:not(:disabled) { background: var(--theme-text-sub); }
+.pc-player-toggle svg { width: 20px; height: 20px; }
+.pc-player .hp-icon-pause, .pc-player[data-state="playing"] .hp-icon-play { display: none; }
+.pc-player[data-state="playing"] .hp-icon-pause { display: block; }
+.pc-player-btn:focus-visible { outline: 2px solid var(--theme-text); outline-offset: 2px; }
+.pc-player-seek { display: flex; align-items: center; gap: var(--space-4); }
+.pc-player-time { flex: none; font-family: var(--font-sans-serif); font-size: var(--text-xs); color: var(--theme-text-muted); font-variant-numeric: tabular-nums; }
+/* the seek bar: a hairline track filled in ink up to the playhead, a solid round thumb */
+.pc-player-range {
+  --progress: 0%;
+  flex: 1; min-width: 0; height: 20px; margin: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.pc-player-range::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(to right, var(--theme-text) var(--progress), var(--theme-border) var(--progress)); }
+.pc-player-range::-moz-range-track { height: 3px; border-radius: 2px; background: var(--theme-border); }
+.pc-player-range::-moz-range-progress { height: 3px; border-radius: 2px; background: var(--theme-text); }
+.pc-player-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5.5px; border: 0; border-radius: 50%; background: var(--theme-text); }
+.pc-player-range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--theme-text); }
+.pc-player-range:focus-visible { outline: 2px solid var(--theme-text); outline-offset: 2px; }
+
+.pc-episodes { max-width: 1320px; margin: 0 auto; padding-top: var(--space-section); }
+.pc-episodes-title { margin: 0 0 var(--space-6); font-family: var(--font-sans-serif); font-size: var(--text-3xl); font-weight: var(--weight-bold); letter-spacing: -0.02em; color: var(--theme-text); }
+.pc-episode-list { columns: 2; column-gap: var(--space-8); }
+.pc-episode-list .hp-extrait { break-inside: avoid; padding-top: var(--space-4); padding-bottom: var(--space-4); }
+.pc-episode-list .hp-extrait:first-child { padding-top: var(--space-4); }
+.pc-episode-list .hp-extrait.is-playing .hp-extrait-title { color: var(--theme-text); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; }
+@media (max-width: 980px) { .pc-episode-list { columns: 1; } }
+
+/* the member stamp (club-stamp check=true): the hat alone, big and centred, a check on its crown —
+   every line at the stamps' one weight, like the rim */
+.club-stamp .club-hat-member path { vector-effect: non-scaling-stroke; stroke-width: var(--stamp-line-sm); }
+
+/* Three brèves to start with (partials/welcome-next.hbs, on the welcome templates). The grid shows
+   once welcome.js has kept its three. */
+.wl { padding: var(--space-section) var(--space-page); max-width: calc(1600px + 2 * var(--space-page)); margin: 0 auto; }
+.wl-head { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-6); }
+.wl-title { margin: 0; }
+.wl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); visibility: hidden; }
+.wl-grid.is-ready { visibility: visible; }
+.wl-grid .bc { aspect-ratio: 4 / 5; }
+.wl-foot { margin: var(--space-6) 0 0; }
+@media (max-width: 980px) { .wl-grid { grid-template-columns: 1fr 1fr; } .wl-grid > :nth-child(3) { display: none; } }
+@media (max-width: 740px) { .wl-grid { grid-template-columns: 1fr; } .wl-grid > :nth-child(3) { display: block; } }
+
+/* ---- page.hbs without a photo (Confidentialité…): a compact head, the title on the type scale ---- */
+.gh-article .gh-header.gh-header-plain {   /* .gh-article: past reading.css's grid on .gh-canvas */
+  height: auto !important; aspect-ratio: auto !important;   /* responsive.css squares .gh-header on tablets */
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-4);
+  padding: var(--space-section) max(var(--space-page), 16px) 0;
+  text-align: center;
+}
+.gh-header-plain .gh-title { margin: 0; font-size: min(var(--text-4xl), 10vw); line-height: var(--leading-tight); letter-spacing: -0.01em; text-wrap: balance; }
+.gh-header-plain .gh-excerpt { max-width: 52ch; margin: 0; padding: 0 !important; font-size: var(--text-md) !important; color: var(--theme-text-sub); text-wrap: balance; }
+.gh-article .gh-header-plain + .gh-content { margin-top: var(--space-6); }
+
+/* /tag/guides/: the printed booklet on the table instead of the photo (longform-page.hbs › .lf-booklet) */
+.lf-media:has(.lf-booklet) { background: none; box-shadow: none; overflow: visible; }
+.lf-booklet { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.lf-cover {
+    display: block; height: 90%; width: auto; aspect-ratio: 906 / 1272;
+    border-radius: 2px 6px 6px 2px; box-shadow: var(--book-shadow);
+    transform: rotate(-2deg); transition: transform 0.5s ease;
+}
+.lf-item:nth-child(even) .lf-cover { transform: rotate(2deg); }
+.lf-item:hover .lf-cover { transform: rotate(-1deg) translateY(-6px); }
+.lf-item:nth-child(even):hover .lf-cover { transform: rotate(1deg) translateY(-6px); }
+@media (prefers-reduced-motion: reduce) { .lf-cover { transition: none; } }

@@ -1,0 +1,24 @@
+{{!-- Reactions + copy-link, as one split pill (assets/js/social.js, assets/css/ghost/social.css).
+     A press ripples a halftone wave out of the button and rolls the count.
+     params: key (unique id for the counts), url, title, react (label of the clap), vertical --}}
+<div class="sb{{#if vertical}} sb-vertical{{/if}}" data-key="{{key}}" data-url="{{url}}" data-title="{{title}}">
+    <button type="button" class="sb-btn sb-react" aria-label="{{react}}">
+        <span class="sb-ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8.6 12.6 5.3 9.3a1.35 1.35 0 0 1 1.9-1.9l3.4 3.4"/>
+                <path d="M10.6 10.8 6.9 7.1a1.35 1.35 0 0 1 1.9-1.9l4.4 4.4"/>
+                <path d="M13.3 9.6 10.2 6.5a1.35 1.35 0 0 1 1.9-1.9l5 5c2.3 2.3 2.3 6 0 8.3a5.9 5.9 0 0 1-8.3 0l-4.3-4.3a1.35 1.35 0 0 1 1.9-1.9l2.2 2.2"/>
+                <path d="M14.6 2.2l.4 1.7M18.4 3.4l-1.1 1.3M20.9 6.9l-1.7.4"/>
+            </svg>
+        </span>
+        <span class="sb-count" data-count="react"></span>
+    </button>
+    <span class="sb-toast" role="status" aria-live="polite"></span>
+    <button type="button" class="sb-btn sb-copy" aria-label="Copier le lien">
+        <span class="sb-ic">
+            <svg class="sb-ic-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="sb-ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </span>
+        <span class="sb-count" data-count="copy"></span>
+    </button>
+</div>

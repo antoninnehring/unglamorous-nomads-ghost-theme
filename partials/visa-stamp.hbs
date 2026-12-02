@@ -1,0 +1,15 @@
+{{!-- A visa stamp, the diesel stamp's frame: a plane, a word on top, today's date at the bottom
+      (assets/js/welcome.js fills [data-today]). Pass class= and label= --}}
+<span class="club-stamp diesel-stamp visa-stamp {{class}}" role="img" aria-label="{{label}}">
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <path class="club-line" d="M22 22 L36 8 H84 L98 22 V98 L84 112 H36 L22 98 Z"/>
+    <g transform="translate(60 58) scale(1.3) translate(-12 -12)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+    </g>
+    <text class="diesel-label" x="60" y="36" text-anchor="middle">{{label}}</text>
+    <text class="diesel-price" x="60" y="95" text-anchor="middle" data-today></text>
+  </svg>
+  <svg class="diesel-waves" viewBox="0 0 48 30" aria-hidden="true">
+    <path d="M2 6 C8 1 14 1 20 6 S32 11 38 6 C41 3.5 44 2.25 47 2.25 M2 15 C8 10 14 10 20 15 S32 20 38 15 C41 12.5 44 11.25 47 11.25 M2 24 C8 19 14 19 20 24 S32 29 38 24 C41 21.5 44 20.25 47 20.25"/>
+  </svg>
+</span>

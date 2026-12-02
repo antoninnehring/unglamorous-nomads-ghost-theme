@@ -1,0 +1,46 @@
+<article class="gh-card {{#unless access}}locked{{/unless}} {{#has tag="Livres"}}no-print{{/has}} {{class}}" data-published="{{date format='YYYY-MM-DD'}}">
+    {{#unless access}}{{#has visibility="paid"}}{{> "club-seal"}}{{/has}}{{/unless}}   {{!-- the hat only on what the club unlocks: a free account opens the rest (18/10/2026) --}}
+    <a class="gh-card-link" href="{{url}}">
+        {{#if feature_image}}
+            {{!-- the baked print, like every photo (partials/print-srcset.hbs); every card, the first one too, gets its
+                 file from dither.js › lazyPrints, which picks the size for the dots (17/10/2026: the eager first
+                 card took a file for half the screen, dots 1.5x too fine and twice the weight) --}}
+            <picture class="gh-card-picture">
+                {{!-- books: their mockups (images/covers) are never printed, so no AVIF and no versioned
+                     (?v=) sizes — Ghost makes those sizes itself, from the plain URLs --}}
+                {{#has tag="Livres"}}{{else}}<source type="image/avif" data-srcset="{{> "print-srcset-avif" src=feature_image}}" sizes="(max-width: 740px) 100vw, 50vw">{{/has}}
+                <img class="gh-card-image"
+                    {{#has tag="Livres"}}{{else}}data-lazy-print data-{{/has}}srcset="{{#has tag="Livres"}}{{img_url feature_image size='s'}} 300w, {{img_url feature_image size='m'}} 600w, {{img_url feature_image size='l'}} 1200w{{else}}{{> "print-srcset" src=feature_image}}{{/has}}"
+                    sizes="(max-width: 740px) 100vw, 50vw"
+                    {{#has tag="Livres"}}{{else}}data-{{/has}}src="{{img_url feature_image size='m'}}"
+                    alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}">
+            </picture>
+        {{/if}}
+        {{#if primary_tag}} 
+            <span class="gh-card-tag">
+                {{#foreach tags}}
+                    <span>{{name}}{{#unless @last}} {{/unless}}</span> 
+                {{/foreach}}
+            </span>
+        {{/if}}
+
+        <div class="gh-card-content">
+            <div>
+                {{!-- date and author: not on a book (the book's own page and card say who wrote it) --}}
+                {{#has tag="livres"}}{{else}}
+                <span class="gh-card-meta">
+                    <span>
+                        <time class="smallcaps gh-date" datetime="{{date format='YYYY-MM-DD'}}">{{date format="D MMM YYYY"}} — </time>
+                        <span class="smallcaps">par </span>
+                        {{#foreach authors}}
+                            <span class="smallcaps">{{name}}</span>{{#unless @last}}, {{/unless}}
+                        {{/foreach}}
+                    </span>
+                </span>
+                {{/has}}
+                <h3 class="gh-card-title">{{title}}</h3>
+                <p>{{excerpt}}</p>
+            </div>
+        </div>
+    </a>
+</article>

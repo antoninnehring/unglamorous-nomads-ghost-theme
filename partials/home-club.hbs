@@ -1,0 +1,21 @@
+{{!-- Home, under the long formats: the club, in a few words (the designer, 18/10/2026: simple, little text, a hairline frame).
+      Price and trial come from Ghost (Tiers, Design › Site-wide), never written here. Not shown to an explorer. --}}
+{{#unless @member.paid}}
+{{#get "tiers" filter="type:paid+active:true" include="monthly_price" limit="1"}}{{#foreach tiers}}
+<div class="hp-club">
+  <div class="hp-club-text">
+    <p class="hp-club-kicker">le club des explorateurs</p>
+    <h3 class="hp-club-title">Tout lire, tout écouter.</h3>
+    <p class="hp-club-lead">Les formats longs en entier. {{price monthly_price currency=currency numberFormat="short" currencyFormat="narrowSymbol"}} par mois.</p>
+  </div>
+  {{#if @custom.trial_code}}
+  <div class="hp-club-cta">
+    <a href="{{@site.url}}/{{@custom.trial_code}}/" class="btn btn-explorateur hp-club-go" data-track="trial_open" data-placement="home">{{@custom.trial_label}}</a>
+    <p class="hp-club-reassure">Sans engagement, résiliable à tout moment.</p>
+  </div>
+  {{else}}
+  <a href="#/portal/{{#if @member}}account/plans{{else}}signup{{/if}}" data-portal="{{#if @member}}account/plans{{else}}signup{{/if}}" class="btn btn-explorateur hp-club-go">Deviens explorateur</a>
+  {{/if}}
+</div>
+{{/foreach}}{{/get}}
+{{/unless}}

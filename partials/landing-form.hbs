@@ -1,0 +1,28 @@
+{{!-- The landing page's signup form (custom-embarquement.hbs): Ghost's own free signup, email only.
+      Signups carry the page's slug as a member label (Members › filter by label).
+      Members are already on board: they get the gift story instead (the campaign one, #campagne, else #offerte).
+      Pass id= (unique per form) and button= --}}
+{{#if @member}}
+<div class="lp-form lp-onboard">
+  <p class="lp-form-msg">Tu es déjà à bord.</p>
+  {{> "gift-story-link"}}
+</div>
+{{else}}
+<form class="lp-form" data-members-form="signup">
+  <input data-members-label type="hidden" value="{{slug}}">
+  {{!-- for bots only (assets/js/signupReturn.js sends it; a filled one means a bot): hidden from people and screen readers --}}
+  <input class="lp-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="lp-form-row">
+    <label class="lp-sr" for="{{id}}-email">Adresse email</label>
+    <input id="{{id}}-email" class="lp-input" data-members-email type="email" inputmode="email" autocomplete="email" placeholder="adresse@email.com" required>
+    <button class="btn btn-primary lp-btn" type="submit">
+      <span class="lp-idle">{{button}}</span>
+      <span class="lp-busy">Envoi…</span>
+    </button>
+  </div>
+  <p class="lp-form-msg lp-ok" role="status">C'est parti : un email vient de partir, file voir ta boîte.</p>
+  <p class="lp-form-msg lp-ko" role="alert">Raté : ton adresse est peut-être mal tapée.</p>
+  {{!-- the editor's line, 06/10/2026 (tutoiement allowed on the signup forms) --}}
+  <p class="lp-form-fine">Gratuit · Pas de spam · Pas de pub pour agrandir ton 🍆 · Le bouton « Se désabonner » n'est pas planqué 😉 · <a href="{{@site.url}}/privacy/">Confidentialité</a></p>
+</form>
+{{/if}}

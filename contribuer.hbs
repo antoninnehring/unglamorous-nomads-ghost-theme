@@ -1,0 +1,146 @@
+{{!< default}}
+{{!-- /contribuer/ — the contributor wizard, five screens. It talks to the reader in "tu" (the one
+      place the site does, allowed 2026-10-01). Every answer is stamped into a draft brève that builds
+      up on screen; nothing is sent by the page — the last step opens the reader's own mail app.
+      Real titles and counts come from Ghost, so the examples are always the site's own stories. --}}
+
+<div class="cw" data-email="{{@custom.contact}}">
+  <div class="cw-progress" aria-hidden="true"><span class="cw-progress-bar"></span></div>
+  <div class="cw-top">
+    <button type="button" class="cw-back" hidden>← Retour</button>
+    <span class="cw-count" aria-hidden="true"><span class="cw-count-n">1</span>/5</span>
+  </div>
+  <p class="cw-live sr-only" aria-live="polite"></p>
+
+  {{!-- 1 — L'accroche --}}
+  <section class="cw-step is-active" data-step="1">
+    <div class="cw-sub is-active" data-sub="main">
+      <span class="cw-kicker">Appel à plumes</span>
+      <h1 class="cw-title">T'as déjà vécu un truc <em>improbable</em> en voyage&nbsp;?</h1>
+      <div class="cw-choices">
+        <button type="button" class="btn btn-secondary cw-choice" data-go="2">Oui, j'en ai une</button>
+        <button type="button" class="btn btn-outline cw-choice" data-sub-go="non">Pas vraiment</button>
+        <button type="button" class="btn btn-outline cw-choice" data-sub-go="exemples">C'est-à-dire&nbsp;?</button>
+      </div>
+    </div>
+    <div class="cw-sub" data-sub="non">
+      <p class="cw-say">Pas grave. Tout le monde a une histoire, la tienne n'est juste pas encore remontée. Lis quelques brèves, elle reviendra d'un coup.</p>
+      <a href="/breves/" class="btn btn-secondary">Lire les brèves</a>
+      <button type="button" class="cw-link" data-sub-go="main">← Au fond, peut-être que si</button>
+    </div>
+    <div class="cw-sub" data-sub="exemples">
+      <p class="cw-say">Improbable, ici, ça ressemble à ça&nbsp;:</p>
+      <ul class="cw-titles">
+        {{#get "posts" filter="tag:breves" limit="4"}}{{#foreach posts}}<li><a href="{{url}}" target="_blank" rel="noopener">{{title}}</a></li>{{/foreach}}{{/get}}
+      </ul>
+      <p class="cw-say cw-small">Pas besoin d'un crash d'avion. Il faut juste que ça se raconte au bar.</p>
+      <button type="button" class="btn btn-secondary" data-go="2">Ah ok, j'en ai une</button>
+      <button type="button" class="cw-link" data-sub-go="main">← Retour</button>
+    </div>
+  </section>
+
+  {{!-- 2 — Le genre: the four brève categories (their latest title), then the longer formats. One click
+        picks and moves on: no reply in between (the designer, 17/10/2026) --}}
+  <section class="cw-step" data-step="2">
+    <h2 class="cw-title">C'était plutôt…</h2>
+    <div class="cw-genres">
+      {{#get "tags" filter="slug:[dangoisse,de-coeur,de-rencontres,de-toilettes]" include="count.posts" limit="4"}}{{#foreach tags}}
+      <button type="button" class="cw-genre" data-cat="{{slug}}" data-label="brève {{name}}">
+        <span class="cw-genre-name">Brèves {{name}}</span>
+        <span class="cw-genre-hint">{{#match slug "dangoisse"}}Ça a fait peur{{/match}}{{#match slug "de-coeur"}}Ça a serré le cœur{{/match}}{{#match slug "de-rencontres"}}Quelqu'un a tout changé{{/match}}{{#match slug "de-toilettes"}}Ça s'est passé aux toilettes{{/match}}</span>
+        <span class="cw-genre-latest">{{#get "posts" filter="tag:{{slug}}" limit="1"}}{{#foreach posts}}La dernière&nbsp;: « {{title}} »{{/foreach}}{{/get}}</span>
+      </button>
+      {{/foreach}}{{/get}}
+    </div>
+    <p class="cw-say cw-small cw-or">Ou plutôt&nbsp;:</p>
+    <div class="cw-genres cw-formats">
+      <button type="button" class="cw-genre" data-cat="histoire" data-label="histoire de voyage"><span class="cw-genre-name">Une histoire de voyage</span><span class="cw-genre-hint">Pas de case, juste une histoire</span></button>
+      <button type="button" class="cw-genre" data-cat="long" data-label="histoire longue"><span class="cw-genre-name">Une histoire plus longue</span><span class="cw-genre-hint">Ça mérite plus qu'une brève</span></button>
+      <button type="button" class="cw-genre" data-cat="guide" data-label="guide"><span class="cw-genre-name">Un guide</span><span class="cw-genre-hint">Ce que tu sais d'un pays, d'un coin, d'une galère</span></button>
+      <button type="button" class="cw-genre" data-cat="essai" data-label="essai"><span class="cw-genre-name">Un essai</span><span class="cw-genre-hint">Une idée sur le voyage, à creuser</span></button>
+      <button type="button" class="cw-genre" data-cat="livre" data-label="livre"><span class="cw-genre-name">Un livre</span><span class="cw-genre-hint">Un manuscrit, ou presque</span></button>
+    </div>
+  </section>
+
+  {{!-- 3 — La jauge --}}
+  <section class="cw-step" data-step="3">
+    <h2 class="cw-title">Si tu la racontais à un inconnu au bar, ça prendrait combien de temps&nbsp;?</h2>
+    <div class="cw-gauge">
+      <strong class="cw-words">~5 min</strong>
+      <input type="range" class="cw-range" min="1" max="60" step="1" value="5" aria-label="Durée en minutes" aria-describedby="cw-verdict">
+      <div class="cw-gauge-row" aria-hidden="true"><span>1 minute</span><span>une heure</span></div>
+      <p class="cw-say cw-verdict" id="cw-verdict"></p>
+    </div>
+    <button type="button" class="btn btn-secondary" data-go="4">C'est à peu près ça</button>
+  </section>
+
+  {{!-- 4 — Le test: one sentence, then the draft brève appears --}}
+  <section class="cw-step" data-step="4">
+    <div class="cw-sub is-active" data-sub="ask">
+      <h2 class="cw-title">Et maintenant, en une phrase.</h2>
+      <label class="sr-only" for="cw-text">Ton histoire en une phrase</label>
+      <textarea id="cw-text" class="ds-input cw-text" rows="3" maxlength="400" placeholder="La pire, la meilleure, peu importe. Juste une phrase."></textarea>
+      <button type="button" class="btn btn-secondary cw-send">Voir ce que ça donne</button>
+    </div>
+    <div class="cw-sub" data-sub="sent">
+      <p class="cw-say cw-react-4"></p>
+      {{!-- the reader's brève, as the site would print it: category colours, their sentence as the title --}}
+      <figure class="cw-card" data-cat="">
+        <span class="cw-card-chip"></span>
+        <span class="cw-card-title"></span>
+        <span class="cw-card-meta"></span>
+        <span class="cw-card-stamp" aria-hidden="true">
+          <svg viewBox="0 0 120 108" fill="none">
+            <path d="M71.8 28.9 L100.2 79.1 Q112 100 88 100 L32 100 Q8 100 19.8 79.1 L48.2 28.9 Q60 8 71.8 28.9 Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+            <g transform="translate(60 49) rotate(-45) scale(0.95) translate(-12 -12)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>
+            </g>
+            <text class="plume-text" x="60" y="75" text-anchor="middle" fill="currentColor">APPEL</text>
+            <text class="plume-text" x="60" y="88.5" text-anchor="middle" fill="currentColor">À PLUMES</text>
+          </svg>
+        </span>
+      </figure>
+      <div class="cw-choices">
+        <button type="button" class="btn btn-secondary" data-go="5">On la publie comment&nbsp;?</button>
+        <button type="button" class="cw-link" data-sub-go="ask">← Réécrire la phrase</button>
+      </div>
+    </div>
+  </section>
+
+  {{!-- 5 — La soumission --}}
+  <section class="cw-step" data-step="5">
+    <h2 class="cw-title">Tu racontes, on écrit.</h2>
+    {{!-- the editor, 06/10/2026: nobody is asked to write any more, only to tell. Voice first, the coffee
+          becomes the follow-up call rather than a way in. --}}
+    <p class="cw-say cw-small">Une seule histoire suffit, pas besoin de savoir écrire&nbsp;: Margaux la met en forme, tu relis avant publication. Pseudo possible, noms changés si besoin.</p>
+    <div class="cw-ways">
+      {{!-- the WhatsApp number is a theme setting (Design › Site-wide): the voice option only shows once it's set up --}}
+      {{#if @custom.whatsapp_number}}
+      <details class="cw-way" open>
+        <summary>En vocal, 2 minutes</summary>
+        <p>Envoie un vocal sur WhatsApp, même mal raconté, avec les digressions. On s'occupe de mettre ton histoire en mots.</p>
+        <a class="btn btn-secondary cw-whatsapp" href="https://wa.me/{{@custom.whatsapp_number}}" data-number="{{@custom.whatsapp_number}}" target="_blank" rel="noopener">Envoyer un vocal</a>
+      </details>
+      {{/if}}
+      <details class="cw-way"{{#unless @custom.whatsapp_number}} open{{/unless}}>
+        <summary>Par écrit</summary>
+        <p>Un mail déjà rempli&nbsp;: le genre, la longueur et ta phrase y sont. Il ne manque que l'histoire. Brouillon, fautes, tout est bienvenu, on retravaille ensemble.</p>
+        <a class="btn {{#if @custom.whatsapp_number}}btn-outline{{else}}btn-secondary{{/if}} cw-mail" href="#">Écrire le mail</a>
+      </details>
+      <details class="cw-way">
+        <summary>Et ensuite, un appel</summary>
+        <p>Quinze minutes avec Margaux pour creuser ton histoire, une fois le premier contact fait.</p>
+        {{!-- the editor, 06/10/2026: no booking page, the coffee is set up together on WhatsApp --}}
+        {{#if @custom.whatsapp_number}}
+        <a class="btn btn-outline cw-wa-call" href="https://wa.me/{{@custom.whatsapp_number}}" data-number="{{@custom.whatsapp_number}}" target="_blank" rel="noopener">Demander un appel</a>
+        {{else}}
+        <a class="btn btn-outline cw-mail-call" href="#">Demander un créneau</a>
+        {{/if}}
+      </details>
+    </div>
+    <div class="cw-later">
+      <p>Pas le moment&nbsp;? Le lien garde tes réponses le temps de revenir.</p>
+      <button type="button" class="btn btn-outline btn-sm cw-copy">Copier le lien</button>
+    </div>
+  </section>
+</div>

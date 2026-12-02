@@ -1,0 +1,346 @@
+/* === Brèves listing: colour-coded filters, bento of the latest six, then a grid === */
+
+.br { --br-gutter: var(--space-page); }
+
+.br-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-section) var(--br-gutter) var(--space-7);
+}
+.br-head-text { display: flex; flex-direction: column; gap: var(--space-3); max-width: 760px; }
+/* centred and louder: the title is the page's statement, the filters sit right under it */
+.br-head { align-items: center; text-align: center; gap: var(--space-7); }
+.br-head-text { align-items: center; max-width: 1040px; gap: var(--space-4); }
+.br-head .br-title { font-size: clamp(5.6rem, 9.4vw, 13.6rem); line-height: 0.94; letter-spacing: -0.02em; text-wrap: balance; }
+.br-head .br-sub { max-width: 52ch; margin-inline: auto; font-size: clamp(1.8rem, 1.6vw, 2.2rem); }
+.br-head .br-cats { justify-content: center; margin-top: var(--space-7); }
+/* quieter than the title block: smaller stamps, thinner line, a step back until hovered or chosen */
+.br-head .br-cat { padding: 2px 8px; border-width: 1px; font-size: var(--text-xs); opacity: 0.72; transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease; }
+.br-head .br-cat:hover, .br-head .br-cat.is-active { opacity: 1; }
+.br-kicker { text-decoration: none; }   /* type comes from .ds-eyebrow (ds.css) */
+.br-back:hover { color: var(--theme-text); }
+.br-title { margin: 0; }
+.br-sub { margin: 0; max-width: 56ch; }
+
+/* Category colour per tag slug */
+[data-cat="dangoisse"]     { --cat-fg: var(--color-dangoisse);     --cat-bg: var(--color-dangoisse-bg);     --cat-tint: var(--tint-angoisse); }
+[data-cat="de-rencontres"] { --cat-fg: var(--color-de-rencontres); --cat-bg: var(--color-de-rencontres-bg); --cat-tint: var(--tint-rencontres); }
+[data-cat="de-toilettes"]  { --cat-fg: var(--color-de-toilettes);  --cat-bg: var(--color-de-toilettes-bg);  --cat-tint: var(--tint-toilettes); }
+[data-cat="de-coeur"]      { --cat-fg: var(--color-de-coeur);      --cat-bg: var(--color-de-coeur-bg);      --cat-tint: var(--tint-coeur); }
+
+/* Category page: the whole page wears the category, not just the header. Redefining the theme
+   tokens from the category pair is enough — every component already reads them, so the feed,
+   the CTAs and the footer follow without a rule each. */
+.br-page-cat {
+  --theme-bg: var(--cat-bg);
+  --theme-bg2: color-mix(in srgb, var(--cat-bg) 88%, var(--cat-fg));
+  --theme-border: color-mix(in srgb, var(--cat-bg) 72%, var(--cat-fg));
+  --theme-line-subtle: color-mix(in srgb, var(--cat-bg) 84%, var(--cat-fg));
+  --theme-text: var(--cat-fg);
+  --theme-text-sub: color-mix(in srgb, var(--cat-fg) 82%, var(--cat-bg));
+  --theme-text-muted: color-mix(in srgb, var(--cat-fg) 62%, var(--cat-bg));
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  min-height: 100%;          /* the colour runs to the bottom of the main area, not just the feed */
+}
+
+/* category page: the header wears the category */
+.br-head-cat { background: var(--cat-bg); color: var(--cat-fg); }
+.br-head-cat .br-title { color: var(--cat-fg); }
+.br-head-cat .br-sub, .br-head-cat .br-kicker { color: var(--cat-fg); opacity: 0.8; }
+.br-head-cat .br-back:hover { opacity: 1; }
+
+/* filters — the same rubber stamp the cards wear for their category (.ds-photocard-chip):
+   outline only, in the category's own ink, filled in once it is the one being read */
+.br-cats { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.br-cat {
+  /* on the cream page the category's dark is the ink; its bright side is far too pale to read */
+  --chip-ink: var(--cat-bg, var(--theme-text));
+  --chip-paper: var(--cat-fg, var(--theme-bg));
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 3px 10px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--chip-ink);
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+/* on a dark page the pair flips: the bright side is the one that reads */
+[data-theme="dark"] .br-cat,
+.br-head-cat .br-cat {
+  --chip-ink: var(--cat-fg, var(--theme-text));
+  --chip-paper: var(--cat-bg, var(--theme-bg));
+}
+.br-cat-count { font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; opacity: 0.55; }
+.br-cat:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.br-cat.is-active {
+  background: var(--chip-ink);
+  color: var(--chip-paper);
+  border-color: transparent;
+}
+.br-cat.is-active .br-cat-count { opacity: 0.65; }
+
+/* brève card (partials/breve-card.hbs) — printed in one ink: the category's (ds.css --print-ink),
+   the photo never shows raw: the print fades in when ready (4s safety net) */
+.bc { background: var(--cat-bg, var(--color-ink)); }
+/* every card prints in the same brown ink: the category only shows on its tag (which keeps its own data-cat colours) */
+.bc.ds-photocard[data-cat] { --cat-bg: var(--color-ink); --print-ink: initial; }
+@keyframes bc-in { from { opacity: 0.01; } to { opacity: 1; } }   /* 0.01, not 0: counts as painted (LCP) from the first frame */
+
+.bc { color: #F5F0EB; text-decoration: none; }
+.bc::after {                      /* untagged: caption shade in the ink */
+  inset: 30% 0 0;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-ink) 85%, transparent) 78%);
+}
+.bc[data-cat]::after {           /* the caption shade takes the category's own dark */
+  inset: 30% 0 0;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--cat-bg) 88%, transparent) 78%);
+}
+.bc-cap { gap: var(--space-2); }
+.bc-tags { display: flex; gap: var(--space-2); align-items: center; }
+.hat { stroke: var(--color-hat); stroke-width: 1.5; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bc .ds-photocard-chip { text-transform: none; letter-spacing: 0; font-size: var(--text-xs); padding: 2px 7px; }
+/* category tag = a rubber stamp in the category colour: outline only, tilted a little differently on each card */
+/* same stamp as the article hero wears: a plain block in the category's colour, no outline */
+.bc .ds-photocard-chip[data-cat] {
+  background: var(--cat-fg);
+  color: var(--cat-bg);
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-weight: var(--weight-bold);
+  transform: rotate(var(--tilt, -4deg));
+  transform-origin: left center;
+}
+.bc:nth-child(2n) .ds-photocard-chip { --tilt: 3deg; }
+.bc:nth-child(3n) .ds-photocard-chip { --tilt: -7deg; }
+.bc:nth-child(5n) .ds-photocard-chip { --tilt: 5deg; }
+.bc:nth-child(7n) .ds-photocard-chip { --tilt: -2deg; }
+.bc-tags { min-height: 1.6em; padding: 8px 0 10px; }   /* room for the tilt, clear of the title */
+.bc-title { text-wrap: balance; }
+/* legibility on the prints: a soft shadow in the card's own dark (category or ink) */
+.bc-cap { --shade: var(--cat-bg, var(--color-ink)); }
+.bc-title { text-shadow: 1px 1px 0 color-mix(in srgb, var(--shade) 70%, transparent); }
+.bc-excerpt, .bc-meta { text-shadow: 1px 1px 0 color-mix(in srgb, var(--shade) 80%, transparent); }
+.bc .ds-photocard-chip[data-cat] { filter: none; }
+.bc[data-cat] .bc-title { color: #F5F0EB; }
+.bc-excerpt {
+  max-width: 46ch;
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-base);
+  line-height: 1.45;
+  color: rgba(245, 240, 235, 0.85);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bc-meta { font-family: var(--font-sans-serif); font-size: var(--text-xs); color: rgba(245, 240, 235, 0.7); }
+/* the excerpt (20/10/2026): always on the lead and in the bento; in the grid, it rises on hover; hidden elsewhere */
+.bc:not(.bc-big) .bc-excerpt { display: none; }
+.br-bento .bc .bc-excerpt { display: -webkit-box; -webkit-line-clamp: 2; font-size: var(--text-sm); }
+.br-bento .bc:nth-child(1) .bc-excerpt { -webkit-line-clamp: 3; font-size: var(--text-base); }
+@media (hover: hover) {
+  .br-grid .bc .bc-excerpt {
+    display: -webkit-box; -webkit-line-clamp: 3; font-size: var(--text-sm);
+    max-height: 0; opacity: 0; transition: max-height 0.35s ease, opacity 0.25s ease;
+  }
+  .br-grid .bc:hover .bc-excerpt, .br-grid .bc:focus-visible .bc-excerpt { max-height: 4.6em; opacity: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) { .br-grid .bc .bc-excerpt { transition: none; } }
+.bc .ds-photocard-img { transition: transform 0.6s ease; }
+.bc .dz { transition: opacity 0.3s ease, transform 0.6s ease; }
+.bc:hover .ds-photocard-img,
+.bc:hover .dz { transform: scale(1.04); }
+
+/* lead: the latest brève, full width */
+.br-lead { padding: 0 var(--br-gutter) var(--space-4); }
+.br-lead .bc { max-width: 1320px; margin-inline: auto; }   /* big screens: capped and centred, like the long-form grid */
+.br-lead .bc { aspect-ratio: auto; height: min(68vh, 640px); min-height: 420px; }
+.br-lead .bc-cap { padding: var(--space-8); gap: var(--space-3); }
+.br-lead .bc-title { font-size: var(--text-5xl); line-height: 1.1; max-width: 16em; -webkit-line-clamp: 3; padding-bottom: 0.06em; }   /* 1.1: the clamp's box cut the descenders (g, p) */
+.br-lead .bc-excerpt { font-size: var(--text-md); max-width: 56ch; }
+
+/* bento: the six after it */
+.br-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 250px;
+  gap: var(--space-4);
+  padding: 0 var(--br-gutter);
+}
+.br-bento .bc { aspect-ratio: auto; height: 100%; grid-column: span 4; }
+.br-bento .bc:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+.br-bento .bc:nth-child(2),
+.br-bento .bc:nth-child(3) { grid-column: span 7; }
+.br-bento .bc:nth-child(1) .bc-title { font-size: var(--text-3xl); line-height: 1.05; }
+.br-bento .bc:nth-child(n+2) .bc-title { font-size: var(--text-xl); }
+
+/* grid: everything after */
+.br-grid-wrap { padding: var(--space-section) var(--br-gutter) 0; }
+.br-grid-title {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--theme-text);
+}
+.br-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); container-type: inline-size; }
+.br-grid .bc { aspect-ratio: 4 / 5; }
+.br-grid .bc-title { font-size: var(--text-lg); }
+/* never an empty cell at the end: the last card stretches over what's left of its row, at the
+   same height as the other rows' cards (100cqw = the grid's width) */
+@media (min-width: 981px) {
+  .br-grid .bc:last-child:nth-child(3n+2) { grid-column: span 2; aspect-ratio: auto; }   /* takes its neighbour's height */
+  .br-grid .bc:last-child:nth-child(3n+1):not(:first-child) { grid-column: span 3; aspect-ratio: auto; height: calc((100cqw - 2 * var(--space-4)) / 3 * 5 / 4); }   /* one normal 4:5 card's height */
+}
+@media (min-width: 741px) and (max-width: 980px) {
+  .br-grid .bc:last-child:nth-child(odd):not(:first-child) { grid-column: span 2; aspect-ratio: auto; height: calc((100cqw - var(--space-4)) / 2 * 5 / 4); }
+}
+.br > .br-grid-wrap:first-of-type { padding-top: 0; }
+
+.br-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-8) var(--br-gutter) 0;
+  font-family: var(--font-sans-serif);
+  font-size: var(--text-sm);
+  color: var(--theme-text-muted);
+}
+
+@media (max-width: 980px) {
+  .br { --br-gutter: var(--space-6); }
+  .br-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 220px; }
+  .br-bento .bc,
+  .br-bento .bc:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+  .br-bento .bc:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .br-lead .bc-title { font-size: var(--text-4xl); }
+  .br-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .br { --br-gutter: var(--space-4); }
+  .br-bento { grid-template-columns: 1fr; grid-auto-rows: 200px; gap: var(--space-3); }
+  .br-bento .bc:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+  .br-bento .bc:nth-child(1) { grid-row: span 1; }
+  .br-bento .bc:nth-child(1) .bc-title { font-size: var(--text-xl); }
+  .br-lead .bc { height: 70vh; min-height: 380px; }
+  .br-lead .bc-cap { padding: var(--space-5); }
+  .br-lead .bc-title { font-size: var(--text-3xl); }
+  .br-grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .br-grid .bc-title { font-size: var(--text-base); }
+  .br-grid .bc-meta { display: none; }
+}
+
+@media (max-width: 980px) {
+
+  .br-head { padding: 72px 32px 32px; }
+  .br-head-cat + .br-cats { padding: 24px 32px 0; }
+}
+
+/* On a wide screen the bento used fixed 250px rows, so the wide cards stretched to 4:1 and more.
+   Rows now follow the cards: the two wide ones hold 16:9 (the widest a card may get), the lead
+   takes both rows, the small ones hold 4:3. The lead above the bento is capped the same way. */
+@media (min-width: 981px) {
+  .br-bento { grid-auto-rows: auto; }
+  .br-bento .bc { height: auto; aspect-ratio: 4 / 3; }
+  .br-bento .bc:nth-child(1) { height: 100%; aspect-ratio: auto; }
+  .br-bento .bc:nth-child(2),
+  .br-bento .bc:nth-child(3) { aspect-ratio: 16 / 9; }
+  .br-lead .bc { height: auto; min-height: 0; aspect-ratio: 16 / 9; max-height: 80vh; }
+}
+
+/* hero signup: one line, quiet, under the promise — Ghost adds .loading / .success / .error */
+.br-sub-form { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); width: min(540px, 100%); margin: var(--space-5) auto 0; }
+/* a subtle card: no fill, a 1px line; the field is bare inside it, the button sits at its end */
+.br-sub-form { padding: var(--space-2); border: 1px solid var(--theme-border); border-radius: var(--radius-card); }
+.br-sub-input {
+  flex: 1 1 220px; min-width: 0; height: 48px; padding: 0 16px;
+  border: 1.5px solid transparent; border-radius: var(--radius);
+  background: transparent; color: var(--theme-text); font: inherit; font-size: var(--text-sm);
+}
+.br-sub-input::placeholder { color: var(--theme-text-muted); }
+.br-sub-input:focus { outline: none; border-color: var(--color-hat); }
+.br-sub-btn {
+  height: 48px; padding: 0 20px; border: 0; border-radius: var(--radius);
+  background: var(--theme-text); color: var(--theme-bg);
+  font-family: var(--font-sans-serif); font-size: var(--text-sm); font-weight: var(--weight-bold); cursor: pointer;
+}
+.br-sub-btn:hover { background: var(--color-hat-btn); color: #FFFFFF; }
+/* once the button drops under the field (narrow card), it takes the card's full width */
+.br-sub-form { container-type: inline-size; }
+@container (max-width: 440px) { .br-sub-btn { flex: 1 1 100%; } }
+.br-sub-busy, .br-sub-msg { display: none; }
+.br-sub-msg { width: 100%; margin: 0; font-size: var(--text-sm); color: var(--theme-text-muted); }
+.br-sub-form.loading .br-sub-idle { display: none; }
+.br-sub-form.loading .br-sub-busy { display: inline; }
+.br-sub-form.success .br-sub-input, .br-sub-form.success .br-sub-btn { display: none; }
+.br-sub-form.success .br-sub-ok, .br-sub-form.error .br-sub-err { display: block; }
+
+/* On very wide screens the feed stops at 1600px: the shared page gutter grows past 1720 (vars.css),
+   so the lead keeps its ratio without swallowing the screen. */
+.br-lead .bc-title { font-size: clamp(3.6rem, 4.6vw, 7.2rem); }   /* big, not shouting over the photo */
+
+/* Phones: "Plus de brèves" becomes a list of titles, like the author page's "Toutes les histoires" —
+   a small print on the left, the title in the page's ink, hairlines between rows. The lead and the
+   bento above keep their photo cards. */
+@media (max-width: 740px) {
+  .br-grid { grid-template-columns: 1fr; gap: 0; }
+  .br-grid .bc,
+  .br-grid .bc.ds-photocard {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+    aspect-ratio: auto;
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--theme-line-subtle);
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+    color: var(--theme-text);
+  }
+  .br-grid .bc:last-child { border-bottom: 1px solid var(--theme-line-subtle); }
+  .br-grid .bc::after { display: none; }
+  .br-grid .bc .bc-media {
+    position: relative;
+    inset: auto;
+    width: 88px;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--color-ink);
+  }
+  .br-grid .bc:has(.club-seal) .bc-media { border-radius: 8px; }   /* locked cards: the seal rule sets radius: inherit, and the row has none */
+  .br-grid .bc .bc-cap { position: static; padding: 0; gap: 4px; background: none; }
+  .br-grid .bc .bc-tags { min-height: 0; padding: 0 0 2px; }
+  .br-grid .bc .ds-photocard-chip[data-cat] { transform: none; padding: 1px 6px; font-size: 1.1rem; line-height: 1.4; }
+  .br-grid .bc .bc-title,
+  .br-grid .bc[data-cat] .bc-title {
+    color: var(--theme-text);
+    text-shadow: none;
+    font-size: var(--text-md);
+    line-height: 1.3;
+    -webkit-line-clamp: 3;
+  }
+  .br-grid .bc .bc-meta { display: block; color: var(--theme-text-muted); text-shadow: none; }
+  .br-grid .bc .club-seal { top: calc(var(--space-4) - 8px); left: 62px; right: auto; width: 32px; height: 32px; }
+  .br-grid .bc:hover .ds-photocard-img, .br-grid .bc:hover .dz { transform: none; }
+  @media (hover: hover) { .br-grid .bc:hover .bc-title { color: var(--color-accent); } }
+}
+/* the editor's reassurance line under the brèves page form (22/10/2026): small, quiet, inside the frame */
+.br-sub-fine { width: 100%; margin: var(--space-1) 0 0; padding: 0 var(--space-2) var(--space-1); font-size: var(--text-xs); line-height: 1.45; text-align: center; color: var(--theme-text-muted); }
+.br-sub-form.success .br-sub-fine { display: none; }
+/* bottom of a book page: the author's brèves (partials/book-author-breves.hbs, 18/10/2026) */
+.gh-article .gh-canvas.book-author-breves, .book-author-breves { margin-top: var(--space-section, 6rem); }
+.gh-article .book-author-breves > * { grid-column: wide-start / wide-end; }
+.bab-title { margin: 0 0 var(--space-5); font-size: var(--text-2xl); font-weight: 800; line-height: 1.15; }

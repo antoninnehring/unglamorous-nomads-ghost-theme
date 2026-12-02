@@ -1,0 +1,10 @@
+{{!-- End of story: the story's own share card (the picture a link to it shows on WhatsApp, Telegram…), big and bare,
+      with one button centred on it (the designer, 18/10/2026 — a test). Pressing the card or the button does what the bar's link
+      button does (assets/js/social.js › shareCard): the share sheet on a phone, the link copied elsewhere, counted
+      the same way. The card is made by a companion tool outside this repo; same address and version as the og:image in post.hbs. --}}
+<figure class="share-card no-print" data-share-card>
+    <button type="button" class="shc-postcard" aria-label="Partager cette histoire" tabindex="-1">
+        <img class="shc-img" src="{{@site.url}}/content/images/og/posts/{{slug}}{{#has tag="livres"}}{{else}}-fine{{/has}}.jpg?v=25-{{date updated_at format="X"}}" width="1200" height="630" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace('-fine.jpg','.jpg')">
+    </button>
+    <button type="button" class="btn btn-primary shc-btn"><span class="shc-idle">Partager</span><span class="shc-done" aria-hidden="true">Lien copié</span></button>
+</figure>

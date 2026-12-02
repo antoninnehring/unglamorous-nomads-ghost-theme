@@ -1,0 +1,674 @@
+/* === Imports === */
+@import "fonts.css";
+@import "vars.css";
+@import "components/global.css";
+@import "components/forms.css";
+@import "components/buttons.css";
+@import "components/ds.css";
+@import "components/texture.css";
+@import "ghost/header.css";
+@import "ghost/content.css";
+@import "ghost/readmore.css";
+@import "ghost/members.css";
+@import "ghost/errors.css";
+@import "ghost/footer.css";
+@import "ghost/homepage.css";
+@import "ghost/breves.css";
+@import "ghost/design-system.css";
+@import "ghost/badge.css";
+@import "ghost/pagination.css";
+@import "ghost/comments.css";
+@import "ghost/readlist.css";
+@import "ghost/readmarks.css";
+@import "ghost/ereader.css";
+@import "ghost/post-hero.css";
+@import "ghost/livres.css";
+@import "ghost/authors.css";
+@import "ghost/contribuer.css";
+@import "ghost/explorateur.css";
+@import "ghost/pages.css";
+@import "ghost/reading.css";
+@import "ghost/search.css";
+@import "ghost/delights.css";
+@import "ghost/cards.css";
+@import "ghost/author.css";
+@import "ghost/social.css";
+@import "ghost/share-card.css";
+@import "ghost/welcome-aboard.css";
+@import "ghost/ecouter.css";
+@import "ghost/episode.css";
+@import "ghost/ctas.css";
+@import "ghost/welcome.css";
+@import "ghost/landing.css";
+@import "ghost/follow.css";
+@import "responsive.css";
+
+/* === Base Layout === */
+html {
+    scroll-behavior: smooth;
+    background: var(--theme-bg);
+    color: var(--theme-text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.gh-viewport {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--theme-bg);
+    padding-top: var(--head-h); /* header height */
+}
+
+.gh-main {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.gh-page {
+    padding: 0;
+}
+
+.gh-article {
+    padding: 0;
+}
+
+/* Home template: hero bleeds under fixed header */
+.home-template .gh-viewport {
+    padding-top: 0;
+}
+
+.gh-container {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* === Typography === */
+
+.titre {
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-4xl);
+    font-weight: var(--weight-bold);
+}
+
+.texte {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+}
+
+.orange {
+    color: var(--color-primary);
+}
+
+.smallcaps {
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-xs);
+    letter-spacing: 10%;
+    text-transform: uppercase;
+    font-weight: var(--weight-bold);
+}
+
+.lien {
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.lien:hover {
+    text-decoration: underline;
+}
+
+/* === Ghost Display Adjustments === */
+
+/* === Card Styles === */
+.gh-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.gh-card-link {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-dark);
+    height: 100%;
+    text-decoration: none;
+}
+
+.gh-card-picture {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    object-fit: cover;
+    object-position: center;
+    border-radius: var(--radius-card);   /* same rounding as every other photo card */
+}
+
+.gh-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s ease-out;
+}
+@media (hover: hover) {
+    .gh-card:hover .gh-card-title, .gh-card:hover p {
+        color: var(--color-darkest) !important;
+    }
+    .gh-card:hover .gh-card-image {
+        transform: scale(1.05);
+    }
+}
+
+.gh-card-tag {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    margin: var(--gap);
+    background: var(--color-blanc);
+    padding: 0 8px;
+    color: var(--color-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: var(--font-bold);
+    font-size: var(--font-smallest);
+    border-radius: var(--radius);   /* small corners, not a pill */
+}
+
+.gh-card-tags-row {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    margin: var(--gap);
+    gap: 4px;
+    z-index: 5;
+}
+
+.gh-card-tags-row .gh-card-tag {
+    position: static;
+    margin: 0;
+}
+
+.gh-card-new {
+    display: flex;
+    align-items: center;
+    background: var(--color-primary);
+    color: var(--color-blanc);
+    padding: 0 8px;
+    font-size: var(--font-smallest);
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: var(--radius);
+}
+
+.gh-card-tag img {
+    height: 22px;
+    width: 22px;
+    padding-right: 8px;
+}
+
+.gh-card-meta {                          /* light: date · author, muted, no capitals */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--theme-text-muted);
+    letter-spacing: 0;
+    text-transform: none;
+}
+.gh-card-meta .smallcaps { text-transform: none; font-variant: normal; letter-spacing: 0; }
+
+.gh-card-content {
+    flex: 1;
+    padding: var(--gap) 0;
+    text-align: left;
+    font-size: var(--text-base);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.gh-card-content p {                     /* excerpt: two quiet lines */
+    font-family: var(--font-sans-serif);
+    margin: 6px 0 0;
+    padding: 0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--theme-text-sub);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.gh-card-title {
+    margin-top: 6px;
+    color: var(--theme-text);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+}
+
+.gh-card .orange {
+    background-color: var(--color-darkest);
+    padding: 0 8px;
+    border-radius: var(--radius);
+    margin-left: auto;
+    font-size: var(--text-2xs) !important;
+}
+
+/* === Explorateur mark on locked cards: a rubber stamp pressed on the photo (partials/club-seal.hbs).
+      Some of them hang over the card's corner, some sit inside — index.js draws the offset.
+      The clipping lives on the media box inside each card, never on the card itself, or the
+      zoom-on-hover would spill past the rounded corners. === */
+.club-seal {
+    position: absolute;
+    z-index: 6;
+    top: var(--seal-y, 12px);
+    right: var(--seal-x, 12px);
+    width: 57px;                       /* +10% */
+    height: 57px;
+    /* the brightest ink available: the category's own on a brève, paper white anywhere else.
+       Both read on the tinted photo in either theme, and neither needs a shadow to hold. */
+    color: var(--cat-fg, #F5F0EB);
+    transform: rotate(var(--seal-tilt, -12deg));
+    pointer-events: none;
+}
+.club-seal svg { display: block; width: 100%; height: 100%; }
+/* inked like a real rubber stamp: the hat orange pressed into the photo (multiply), and on the
+   dark theme lifted off it (screen) so it never sinks into a dark picture */
+.club-seal { color: var(--color-hat); mix-blend-mode: multiply; filter: none; }
+[data-theme="dark"] .club-seal { mix-blend-mode: screen; }
+.club-seal path { vector-effect: non-scaling-stroke; stroke-width: var(--stamp-line-sm); }   /* rim and hat: one weight */
+
+/* the cards that carry a seal stop clipping themselves and hand the job to their media box */
+.gh-card:has(.club-seal), .bc:has(.club-seal), .lf-media:has(.club-seal) { overflow: visible; }
+/* the radius has to be handed down the whole chain: the picture's parent is the link, not the card */
+.gh-card:has(.club-seal) .gh-card-link { border-radius: inherit; }
+.gh-card:has(.club-seal) .gh-card-picture { display: block; overflow: hidden; border-radius: var(--radius-card); }   /* same 14px as the cards without a seal */
+.bc:has(.club-seal) .bc-media,
+.lf-media:has(.club-seal) .lf-media-box { display: block; overflow: hidden; border-radius: inherit; }
+.bc-media, .lf-media-box { position: absolute; inset: 0; z-index: 0; }
+/* the caption shade used to be clipped by the card, so it needs its own bottom corners now */
+.bc:has(.club-seal)::after { border-radius: 0 0 var(--radius-card) var(--radius-card); }
+/* a story this reader can't open (the seal is only rendered when access is false): the photo steps
+   back, the seal and the title stay sharp. Hover brings it fully back, so it still invites */
+.gh-card:has(.club-seal) .gh-card-picture,
+.bc:has(.club-seal) .bc-media,
+.lf-media:has(.club-seal) .lf-media-box { opacity: 0.2; transition: opacity 0.35s ease; }
+@media (hover: hover) {
+    .gh-card:has(.club-seal):hover .gh-card-picture,
+    .bc:has(.club-seal):hover .bc-media,
+    .lf-media:has(.club-seal):hover .lf-media-box { opacity: 1; }
+}
+
+/* === Postfeed Layouts === */
+
+/* === Featured === */
+
+/* === Dark Theme === */
+.gh-dark {
+    background-color: var(--color-darkest);
+    color: var(--color-light);
+    padding: var(--margin);
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    gap: var(--margin);
+    max-width: 100vw;
+}
+
+.gh-dark .gh-postfeed-header {
+    margin: var(--margin) 0;
+    border-color: var(--color-dark) !important;
+    color: var(--color-dark);
+}
+.gh-dark h2 {
+    hyphens: auto !important;
+    -webkit-hyphens: auto !important;
+    -ms-hyphens: auto !important;
+    font-size: var(--font-massive);
+    color: var(--color-dark);
+    margin-top: var(--font-biggest);
+    word-break: break-all;
+    word-wrap: break-word;
+    width: auto;
+    display: inline;
+    overflow-wrap: break-word;
+}
+
+.gh-dark .gh-card-tag {
+    border: none;
+    color: var(--color-darkest);
+    background-color: var(--color-dark);
+    position: absolute;
+    top: var(--margin);
+    left: var(--gap);
+}
+
+/* === Editions Upsell === */
+.gh-editions {
+    height: 90vh;
+    min-height: 800px;
+    overflow: hidden;
+    position: relative;
+    color: var(--color-blanc);
+}
+
+.gh-editions .gh-card-tag {
+    position: inherit;
+    margin: 0;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    flex-basis: auto !important;
+    display: inline-flex;
+    max-width: fit-content;
+    background-color: var(--color-blanc);
+    color: var(--color-dark);
+}
+
+.gh-upsell-details {
+    padding: var(--margin);
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    max-width: 1200px;
+    height: 100%;
+    justify-content: center;
+}
+
+.gh-upsell-details h3 {
+    margin-top: var(--margin);
+    font-size: var(--font-massive);
+}
+
+.gh-upsell-image {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    position: absolute;
+    z-index: 1;
+}
+.gh-upsell-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+}
+
+.gh-editions p {
+    max-width: 640px;
+    font-family: var(--font-sans-serif);
+    font-size: var(--font-body);
+    text-align: justify;
+}
+
+/* === Page Headers === */
+.gh-page-head {
+    margin: 0 var(--margin);
+    padding: var(--font-massive) 0;
+    text-align: left;
+    color: var(--color-dark);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--gap);
+}
+
+.gh-page-image {
+    margin: 4vmin 0 0;
+    max-width: 100%;
+    height: auto;
+}
+@media (max-width: 740px) {
+    .gh-page-head { flex-direction: column; align-items: flex-start; }
+    .gh-page-head > span { max-width: 100%; }
+}
+
+/* === Hero Section (see ghost/homepage.css for V7 styles) === */
+
+/* === Submenu === */
+
+.gh-article-info {
+    justify-content: space-between;
+    max-width: 100vw;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* === Marquee === */
+.gh-marquee {
+    --gap: 1rem;
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    gap: var(--gap);
+    background-color: var(--color-darkest);
+    padding: 1rem 0;
+    border: 0.5px solid var(--color-darkest);
+}
+
+.gh-marquee-content {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-around;
+    min-width: 100%;
+    gap: var(--gap);
+    animation: gh-marquee 200s linear infinite;
+}
+
+.gh-marquee-tag {
+    padding: 0 2.4rem;
+    letter-spacing: 0.5px;
+    font-size: var(--font-smallest);
+    text-transform: uppercase;
+    font-weight: var(--font-medium);
+    color: var(--color-light);
+}
+
+@keyframes gh-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(calc(-100% - var(--gap)));
+    }
+}
+
+/* === See All === */
+
+/* === Postfeed Header === */
+.gh-postfeed-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin: var(--margin) var(--margin) 0;
+    padding: var(--margin) 0 var(--gap);
+    border-bottom: 8px solid var(--color-dark);
+    color: var(--color-dark);
+}
+
+.gh-postfeed-header p {
+    color: var(--color-light);
+}
+
+.gh-postfeed-header .gh-card-tag {
+    border: none;
+    color: var(--color-blanc);
+    background-color: var(--color-dark);
+    position: absolute;
+    top: var(--margin);
+    left: var(--gap);
+}
+
+.gh-postfeed-header a {
+    opacity: .5;
+}
+.gh-postfeed-header a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    color: var(--color-primary);
+}
+
+.gh-progress-bar {
+    z-index: 9999;
+}
+
+/* === Post === */
+.gh-header {
+    position: relative;
+    overflow: hidden;
+    height: 90vh;
+}
+
+.gh-title {
+    font-size: var(--font-massive);
+    text-align: center;
+}
+
+.gh-article-info {
+    display: flex;
+    justify-content: space-around;
+    padding: var(--gap) var(--margin);
+    white-space: nowrap;
+    gap: var(--gap);
+    border-top: 1px solid var(--color-light);
+    position: relative;
+    z-index: 10;
+}
+
+.gh-post-metacont {
+    display: flex;
+    gap: var(--margin);
+}
+
+.gh-post-meta {
+    display: flex;
+    gap: var(--margin);
+    font-size: var(--font-small);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: var(--font-bold);
+    color: var(--color-dark);
+}
+
+.gh-post-meta a {
+    color: var(--color-dark);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+
+.gh-post-meta a:hover {
+    color: var(--color-primary);
+    border-bottom: 1px solid var(--color-primary);
+}
+
+.gh-excerpt {
+    margin: var(--margin) 0 0;
+    font-family: var(--font-sans-serif);
+    font-size: var(--font-bigger);
+    line-height: 150%;
+    max-width: 1200px;
+    text-align: center;
+    margin: auto;
+    padding-top: 2%;
+}
+
+.gh-feature-image {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.gh-feature-image img {
+    min-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.gh-article h2 {
+    font-size: var(--font-bigger);
+}
+
+/* === Author Archive === */
+
+.gh-extracted {
+    font-size: var(--font-body);
+    font-weight: var(--font-medium);
+}
+
+.gh-extracted svg {
+    margin-right: 8px;
+    margin-bottom: -2px;
+}
+
+.gh-extracted a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+
+.gh-extracted a:hover {
+    border-bottom: 1px solid var(--color-primary);
+}
+
+/* === Sharing === */
+.gh-sharing {
+    padding: 0;
+    margin: 4rem 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* === Premium Notice === */
+
+/* === Pushabo === */
+
+/* === Premium Section === */
+
+/* === Megamood/z-index === */
+.gh-dark {
+    position: relative;
+    z-index: 2 !important;
+    max-width: 100vw;
+}
+
+/* === Divider === */
+
+.gh-feedall {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 3fr));
+    padding: var(--margin);
+    gap: var(--gap);
+}
+.gh-feedall .gh-card-title {
+    font-size: var(--text-lg);
+}
+
+/* === Authors Section === */
+
+/* === Authors Feed === */
+
+.author-template  .gh-feedall {
+   grid-template-columns: repeat(2, 1fr);
+}
+
+.author-template .gh-page-image {
+    margin-top: 0;
+}
+
+/* tip button: the design system's outline button, small corners, no capitals */
+

@@ -1,0 +1,261 @@
+
+
+/* Content grid
+/* ---------------------------------------------------------- */
+
+.gh-canvas, .kg-width-full.kg-content-wide {
+    --gap: 4vw;
+    --main: min(var(--content-width, 800px), 100% - var(--gap) * 2);
+    --wide: minmax(0, calc((var(--container-width, 100%) - var(--content-width, 720px)) / 2));
+    --full: 0;
+
+    display: grid;
+    grid-template-columns:
+        [full-start] var(--full)
+        [wide-start] var(--wide)
+        [main-start] var(--main) [main-end]
+        var(--wide) [wide-end]
+        var(--full) [full-end];
+
+    gap: 0 var(--margin);
+}
+
+.gh-canvas > * {
+    grid-column: main-start / main-end;
+}
+.gh-canvas {
+    margin-top: var(--margin);
+}
+
+.kg-width-wide, .kg-content-wide > div {
+    grid-column: wide-start / wide-end;
+}
+
+.kg-width-full {
+    grid-column: full-start / full-end;
+}
+
+.kg-width-full img {
+    width: 100%;
+}
+
+/* Content & Typography
+/* ---------------------------------------------------------- */
+
+.gh-content > * + * {
+    margin-top: var(--margin);
+}
+
+.gh-content > [id] + * {
+    margin-top: 1.5rem;
+}
+
+.gh-content [id] + .kg-card, .gh-content blockquote + .kg-card {
+    margin-top: 6vmin;
+}
+
+.gh-canvas > blockquote, .gh-canvas > ol, .gh-canvas > ul, .gh-canvas > dl, .gh-canvas > p {
+    font-family: var(--font-serif);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-lg);
+    line-height: 1.6em;
+}
+
+.gh-content > ul, .gh-content > ol, .gh-content > dl {
+    padding-left: 1.9em;
+}
+
+.gh-content hr {
+    margin-top: 6vmin;
+}
+
+.gh-content hr + * {
+    margin-top: 6vmin !important;
+}
+
+.gh-content blockquote {
+    position: relative;
+    font-style: italic;
+}
+
+.gh-content blockquote::before {
+    content: "";
+    position: absolute;
+    left: -1.5em;
+    top: 0;
+    bottom: 0;
+    width: 0.3rem;
+    background: var(--color-primary);
+}
+
+@media (max-width: 650px) {
+    .gh-canvas blockquote, .gh-canvas ol, .gh-canvas ul, .gh-canvas dl, .gh-canvas p {
+        font-size: var(--text-lg);
+    }
+
+    .gh-content blockquote::before {
+        left: -4vmin;
+    }
+}
+
+/* Cards
+/* ---------------------------------------------------------- */
+
+.gh-content :not(.kg-card):not([id]) + .kg-card {
+    margin-top: 6vmin;
+}
+
+.gh-content .kg-card + :not(.kg-card) {
+    margin-top: 6vmin;
+}
+
+figcaption {
+    padding: .8rem 0;
+    text-align: left;
+    color: var(--color-dark);
+    font-weight: var(--font-bold);
+    font-size: var(--font-small);
+    line-height: 1.4em;
+}
+
+figcaption strong {
+    color: rgba(0,0,0,0.8);
+}
+
+.kg-embed-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.kg-embed-card > :where(iframe[src*="youtube.com"], iframe[src*="vimeo.com"]) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.kg-image-card img {
+    margin: auto;
+}
+
+/* Card captions
+/* ---------------------------------------------------------- */
+
+.kg-width-full.kg-card-hascaption {
+    display: grid;
+    grid-template-columns: inherit;
+}
+
+.kg-width-wide.kg-card-hascaption img {
+    grid-column: wide-start / wide-end;
+}
+.kg-width-full.kg-card-hascaption img {
+    grid-column: 1 / -1;
+}
+
+.kg-width-full.kg-card-hascaption figcaption {
+    grid-column: main-start / main-end;
+}
+
+/* Tables: see ghost/cards.css */
+
+/* Custom */
+.gh-content h2 {
+    font-family: var(--font-sans-serif);
+    font-weight: var(--font-bold)!important;
+    font-size: var(--text-xl);
+    padding-top: 1.8rem;
+    padding-bottom: .5rem;
+}
+
+.gh-content h3 {
+    font-family: var(--font-sans-serif);
+    font-weight: var(--font-bold)!important;
+    font-size: var(--text-md);
+    padding-top: 1.6rem;
+    padding-bottom: .5rem;
+}
+.gh-content h4 {
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+}
+.gh-content h5 {
+    font-family: var(--font-serif);
+    font-size: var(--text-base);
+}
+
+/* Bookmark card
+/* ---------------------------------------------------------- */
+/* A printed reference slip rather than Ghost's default: thin rule, paper, square corners, no
+   shadow, the thumbnail flush on the right. Its caption introduces the link instead of
+   trailing it, and on a wide screen the slip runs past the text column. */
+
+.gh-content .kg-bookmark-card {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-3);
+    margin: var(--space-7) 0;
+}
+.gh-content .kg-bookmark-card figcaption {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    color: var(--theme-text-muted);
+}
+/* Ghost's own card CSS paints this white and rounds it hard; every rule below has to outrank it,
+   hence the figure. in the selector. */
+.gh-content figure.kg-bookmark-card .kg-bookmark-container {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--theme-border);
+    border-radius: 8px;                  /* a little softer than buttons (4px), below photo cards (14px) */
+    background: var(--theme-bg2);
+    box-shadow: none;
+    color: var(--theme-text);
+    text-decoration: none;
+    overflow: hidden;
+    min-height: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.gh-content figure.kg-bookmark-card .kg-bookmark-container:hover {
+    background: var(--theme-bg);
+    border-color: var(--theme-text);
+}
+.gh-content figure.kg-bookmark-card .kg-bookmark-content {
+    padding: var(--space-5);
+    gap: var(--space-2);
+    color: var(--theme-text);
+}
+.gh-content figure.kg-bookmark-card .kg-bookmark-title {
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+    color: var(--theme-text);
+}
+.gh-content figure.kg-bookmark-card .kg-bookmark-description {
+    color: var(--theme-text-sub);
+    font-size: var(--text-sm);
+    font-family: var(--font-sans-serif);
+}
+.gh-content figure.kg-bookmark-card .kg-bookmark-metadata {
+    margin-top: var(--space-3);
+    font-size: var(--text-xs);
+    font-family: var(--font-sans-serif);
+    color: var(--theme-text-muted);
+}
+.gh-content figure.kg-bookmark-card .kg-bookmark-icon { display: none; }   /* the favicon never resolves, and it is noise here */
+.gh-content figure.kg-bookmark-card .kg-bookmark-publisher { color: var(--theme-text-sub); opacity: 1; }   /* muted fell under AA on the card */
+.gh-content .kg-bookmark-thumbnail { flex: 0 0 34%; border-radius: 0; }
+.gh-content .kg-bookmark-thumbnail img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+
+@media (min-width: 1100px) {
+    .gh-content .kg-bookmark-card { grid-column: wide-start / wide-end; }
+}
+@media (max-width: 640px) {
+    .gh-content .kg-bookmark-container { flex-direction: column-reverse; }
+    .gh-content .kg-bookmark-thumbnail { flex: 0 0 auto; aspect-ratio: 16 / 9; }
+}

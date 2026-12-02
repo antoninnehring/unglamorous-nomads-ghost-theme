@@ -1,0 +1,10 @@
+{{!-- one story in an author's full list (author.hbs) --}}
+<li class="ap-row{{#unless access}} is-locked{{/unless}}">
+    <a class="ap-row-link" href="{{url}}">
+        {{#if feature_image}}<span class="ap-row-thumb"><picture class="pp"><source type="image/avif" data-srcset="{{> "print-srcset-avif" src=feature_image}}" sizes="120px"><img data-srcset="{{> "print-srcset" src=feature_image}}" sizes="120px" data-src="{{img_url feature_image size='s'}}" alt="" data-lazy-print></picture></span>{{/if}}
+        <span class="ap-row-text">
+            <span class="ap-row-title">{{title}}</span>
+            <span class="ap-row-meta"><time datetime="{{date format='YYYY-MM-DD'}}">{{date format="D MMM YYYY"}}</time>{{#foreach tags from="2" limit="1"}} · {{name}}{{/foreach}}{{#unless access}} · explorateurs{{/unless}}</span>
+        </span>
+    </a>
+</li>

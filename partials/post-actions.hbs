@@ -1,0 +1,32 @@
+{{!-- Lire plus tard / Liseuse: one paper pill (post.hbs puts it in the hero, under the author line) --}}
+<div class="gh-post-metacont">
+            {{#if @member}}
+            <button id="readlist-btn" class="btn btn-outline btn-sm readlist-btn"
+                data-slug="{{slug}}"
+                data-title="{{title}}"
+                data-url="{{url}}"
+                data-excerpt="{{excerpt words="25"}}"
+                data-image="{{img_url feature_image size='m' format='webp'}}"
+                data-authors="{{#foreach authors}}{{name}}{{#unless @last}}, {{/unless}}{{/foreach}}"
+                data-date="{{date format='D MMM YYYY'}}">
+                <svg class="readlist-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                <span class="readlist-label">Lire plus tard</span>
+            </button>
+            {{else}}
+            <a href="#/portal/signup" class="btn btn-outline btn-sm readlist-btn">
+                <svg class="readlist-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                <span class="readlist-label">Lire plus tard</span>
+            </a>
+            {{/if}}
+            {{#if @member.paid}}
+            <button id="ereader-btn" class="btn btn-outline btn-sm ereader-btn" data-slug="{{slug}}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+                <span class="ereader-label">Liseuse</span>
+            </button>
+            {{else}}
+            <a href="#/portal/account/plans" class="btn btn-outline btn-sm ereader-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+                <span class="ereader-label">Liseuse</span>
+            </a>
+            {{/if}}
+        </div>

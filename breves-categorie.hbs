@@ -1,0 +1,21 @@
+{{!< default}}
+{{!-- the whole page wears the category, not just its header: data-cat on the wrapper redefines
+      the theme tokens (breves.css › .br-page-cat) and every component follows --}}
+<div class="br{{#tag}} br-page-cat{{/tag}}"{{#tag}} data-cat="{{slug}}"{{/tag}}>
+
+  {{#tag}}
+  <header class="br-head br-head-cat">
+    <div class="br-head-text">
+      <a href="/breves/" class="br-kicker br-back">Les brèves</a>
+      <h1 class="ds-h1 br-title">Brèves {{name}}.</h1>
+      {{#if description}}<p class="ds-lead br-sub">{{description}}</p>{{/if}}
+    </div>
+    {{> "breves-categories" current=slug}}
+  </header>
+  {{/tag}}
+
+  {{> "breves-feed"}}
+
+  {{> "newsletter-cta"}}
+  {{> "contributor-cta"}}
+</div>

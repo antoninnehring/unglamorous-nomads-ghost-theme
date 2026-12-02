@@ -1,0 +1,17 @@
+{{!-- "Écouter": the brève read aloud, found automatically, whenever the audio was published (before or after
+     the brève: it is looked up on every page view). The audio posts are tagged podcast; the full reading
+     follows the brève's own access (whoever can read the whole brève hears it whole; anyone else gets the
+     extract, tag #extrait or "-extrait" in the slug).
+     Found, in order:
+       1. by slug: an audio post whose slug starts with the brève's — <slug>-podcast, <slug>-podcast-extrait,
+          and the strays Ghost makes (<slug>-2, <slug>-podcast-2…). ecouter.js keeps only those shapes, so
+          "le-somnambule" never takes the audio of "le-somnambule-du-bout-du-monde";
+       2. else by title: an audio post titled exactly like the brève (a brève renamed after, or the brève
+          that got the "-2").
+     assets/js/ecouter.js builds the player. --}}
+{{!-- Both ways at once (14/10/2026): an extract named after the brève (<slug>-podcast-extrait) must not hide a full
+      reading that only shares its title (the old « -2 » audio posts). ecouter-player renders the candidates of both,
+      ecouter.js keeps the valid ones and prefers the full reading. --}}
+{{#get "posts" filter="tag:podcast+slug:~^'{{slug}}-'" limit="6" include="authors,tags" as |audio|}}{{#get "posts" filter="tag:podcast" limit="100" include="authors,tags" as |all|}}
+{{> "ecouter-player" audio=audio more=all want=@root.post.title canread=access}}
+{{/get}}{{/get}}

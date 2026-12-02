@@ -1,0 +1,207 @@
+{
+  "name": "globule-ultimate",
+  "description": "Le thème globule ultimate des unglamorous nomads",
+  "demo": "https://unglamorousnomads.com",
+  "version": "3.0.0",
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "locales": [
+    "fr"
+  ],
+  "license": "MIT",
+  "screenshots": {
+    "desktop": "assets/screenshot-desktop.jpg"
+  },
+  "scripts": {
+    "dev": "rollup -c --environment BUILD:development -w",
+    "build": "rollup -c --environment BUILD:production",
+    "zip": "npm run build && bestzip $npm_package_name.zip assets/* partials/* locales/* *.hbs package.json robots.txt",
+    "test": "npx gscan .",
+    "pretest": "npm run build"
+  },
+  "author": {
+    "name": "Antonin Nehring",
+    "email": "hi@nehring.work",
+    "url": "https://nehring.work"
+  },
+  "gpm": {
+    "type": "theme",
+    "categories": [
+      "Minimal",
+      "Magazine"
+    ]
+  },
+  "keywords": [
+    "ghost",
+    "theme",
+    "ghost-theme"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TryGhost/Starter.git"
+  },
+  "bugs": "https://github.com/TryGhost/Starter/issues",
+  "contributors": "https://github.com/TryGhost/Starter/graphs/contributors",
+  "devDependencies": {
+    "@babel/core": "^7.21.0",
+    "@babel/preset-env": "^7.20.2",
+    "@rollup/plugin-babel": "^6.0.4",
+    "@rollup/plugin-commonjs": "^25.0.8",
+    "@rollup/plugin-node-resolve": "^15.3.0",
+    "@rollup/plugin-terser": "^0.4.4",
+    "bestzip": "^2.2.1",
+    "postcss": "^8.4.24",
+    "postcss-import": "^15.1.0",
+    "postcss-preset-env": "^8.0.1",
+    "rollup": "^3.29.5",
+    "rollup-plugin-livereload": "^2.0.5",
+    "rollup-plugin-postcss": "^4.0.2"
+  },
+  "browserslist": [
+    "defaults"
+  ],
+  "config": {
+    "card_assets": true,
+    "posts_per_page": 15,
+    "image_sizes": {
+      "xxs": {
+        "width": 30
+      },
+      "xs": {
+        "width": 100
+      },
+      "s": {
+        "width": 300
+      },
+      "m": {
+        "width": 600
+      },
+      "l": {
+        "width": 1200
+      },
+      "xl": {
+        "width": 2000
+      },
+      "w2400": {
+        "width": 2400
+      },
+      "hero-phone": {
+        "width": 720,
+        "height": 1600
+      },
+      "w2560": {
+        "width": 2560
+      },
+      "w400": {
+        "width": 400
+      },
+      "w500": {
+        "width": 500
+      },
+      "w800": {
+        "width": 800
+      },
+      "w1000": {
+        "width": 1000
+      },
+      "w1600": {
+        "width": 1600
+      }
+    },
+    "custom": {
+      "upsell_sell": {
+        "type": "boolean",
+        "default": false,
+        "description": "Activer la section Upsell"
+      },
+      "upsell_section": {
+        "type": "text",
+        "description": "tag"
+      },
+      "upsell_headline": {
+        "type": "text",
+        "description": "Gros texte"
+      },
+      "upsell_description": {
+        "type": "text",
+        "description": "petit texte"
+      },
+      "upsell_link": {
+        "type": "text",
+        "description": "lien http://…"
+      },
+      "upsell_link_text": {
+        "type": "text",
+        "description": "Texte du bouton"
+      },
+      "upsell_cover": {
+        "type": "image",
+        "description": "photo de fond"
+      },
+      "upsell_background": {
+        "type": "color",
+        "default": "#EAE6E6",
+        "description": "Couleur de fond"
+      },
+      "contact": {
+        "type": "text",
+        "description": "Email des contributions (assistant /contribuer/)",
+        "group": "homepage"
+      },
+      "instagram_url": {
+        "type": "text",
+        "description": "Lien complet du compte Instagram (vide = pas de lien dans le pied de page)"
+      },
+      "youtube_url": {
+        "type": "text",
+        "description": "Lien complet du compte YouTube (vide = pas de lien dans le pied de page)"
+      },
+      "tiktok_url": {
+        "type": "text",
+        "description": "Lien complet du compte TikTok (vide = pas de lien dans le pied de page)"
+      },
+      "home_intro": {
+        "type": "text",
+        "group": "homepage",
+        "default": "La librairie du voyage.",
+        "description": "Grande phrase sous le hero de l'accueil (vide = pas de bloc)"
+      },
+      "home_intro_sub": {
+        "type": "text",
+        "group": "homepage",
+        "default": "Formats courts, longs, audio.",
+        "description": "Petite ligne en italique sous la grande phrase"
+      },
+      "trial_code": {
+        "type": "text",
+        "description": "Code de l'offre d'essai (Ghost › Offres), ex. unglam. Vide = l'essai n'est proposé nulle part"
+      },
+      "trial_label": {
+        "type": "text",
+        "default": "Essaie 31 jours gratuitement",
+        "description": "Texte du bouton d'essai (en tu)"
+      },
+      "trial_note": {
+        "type": "text",
+        "default": "On te demande ta carte, mais rien n'est prélevé avant 31 jours, et tu résilies en un clic.",
+        "description": "Ligne sous le bouton d'essai : ce qui se passe avec la carte (doit rester vraie)"
+      },
+      "whatsapp_number": {
+        "type": "text",
+        "description": "WhatsApp pour les vocaux (chiffres seuls, ex. 33612345678). Vide = pas de vocal sur /contribuer/"
+      },
+
+      "readlist_sync": {
+        "type": "boolean",
+        "default": false,
+        "description": "Synchroniser la liste de lecture entre appareils (une fois le service readlist-sync en ligne)"
+      }
+    }
+  },
+  "type": "module",
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "three": "^0.186.1"
+  }
+}

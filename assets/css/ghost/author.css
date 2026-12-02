@@ -1,0 +1,166 @@
+/* === Author page: a massive full-bleed printed cover, the portrait standing on it with a hard ink shadow === */
+.ap .ap-hero { position: relative; margin-bottom: var(--space-8); }
+.ap-cover {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    height: min(78vh, 760px);
+    overflow: hidden;
+}
+/* the photo itself fades out, so the page's own paper grain shows through — no seam at the bottom */
+.ap-cover-img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+}
+
+.ap-id {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: auto minmax(0, 620px);
+    justify-content: center;             /* portrait + text sit as one block in the middle of the page */
+    align-items: start;                  /* portrait top lines up with the name */
+    gap: var(--space-8);
+    margin: -170px auto 0;
+    padding: 0 var(--space-page);
+    max-width: 1320px;
+}
+.ap-pic {
+    display: block;
+    width: 220px;
+    height: 220px;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    transform: rotate(-2deg);
+}
+.ap-pic-wrap { position: relative; display: block; }
+/* story count, stamped over the portrait's corner */
+.ap-count-stamp {
+    position: absolute;
+    z-index: 2;
+    left: -86px;
+    top: -62px;
+    width: 138px;
+    height: 90px;
+    color: var(--theme-text-sub);          /* neutral ink, not orange */
+    transform: rotate(-14deg);
+    pointer-events: none;
+}
+/* dark: a level brighter, with a faint ink halo — the stamp sits where the cover photo (often pale sky)
+   fades into the dark page, and light ink alone vanished on the photo half */
+[data-theme="dark"] .ap-count-stamp { color: #E6DDD5; filter: drop-shadow(0 0 1.5px rgba(20, 12, 10, 0.75)) drop-shadow(0 1px 3px rgba(20, 12, 10, 0.45)); }
+.ap-count-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ap-count-stamp .club-line { fill: none; stroke: currentColor; stroke-width: 2.2; }
+.ap-count-stamp .club-text { fill: currentColor; stroke: currentColor; stroke-width: 0.35; font-family: var(--font-sans-serif); font-size: 9px; font-weight: 800; letter-spacing: 0.1em; }
+.ap-count-stamp .club-fill { fill: currentColor; }
+.ap-count-num { fill: currentColor; font-family: var(--font-sans-serif); font-size: 32px; font-weight: 400; letter-spacing: -0.01em; }   /* thin stems, close to the small word under it */
+.ap-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ap-text { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-2); }
+.ap-where:empty { display: none; }
+.ap-where { font-family: var(--font-sans-serif); font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--theme-text-sub); }
+.ap-name {
+    margin: 0;
+    font-family: var(--font-sans-serif);
+    font-size: clamp(5.6rem, 9vw, 13rem);
+    font-weight: var(--weight-bold);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--theme-text);
+}
+.ap-bio { margin: var(--space-5) 0 var(--space-2); max-width: 52ch; font-family: var(--font-sans-serif); font-size: var(--text-base); line-height: 1.75; color: var(--theme-text-sub); white-space: pre-line; }
+
+.ap .gh-author-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }   /* the clap/share pill first, then the links */
+.ap .gh-postfeed { padding-top: var(--space-6); }
+
+/* Tablet: the portrait sits on the gutter, so the stamp tucks in over its corner instead of hanging off-screen */
+@media (min-width: 741px) and (max-width: 1099px) {
+    .ap-cover { height: min(64vh, 620px); }
+    .ap-id { gap: var(--space-6); margin-top: -140px; }
+    .ap-pic { width: 190px; height: 190px; }
+    .ap-count-stamp { left: -18px; top: -58px; width: 124px; height: 81px; }
+}
+@media (max-width: 740px) {
+    .ap-cover { height: 52vh; }
+    .ap-id { grid-template-columns: 1fr; gap: var(--space-5); margin-top: -110px; padding: 0 var(--space-4); }
+    .ap-pic { width: 140px; height: 140px; }
+    .ap-count-stamp { width: 104px; height: 68px; left: -8px; top: -52px; }
+}
+
+/* === The author's stories: a bento. Per group of six: one big tile, two stacked beside it, three in a row === */
+.author-template .gh-feedall.ap-bento {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: var(--space-7) var(--space-5);
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 var(--space-page) var(--space-section);
+}
+.ap-bento > .gh-card { grid-column: span 2; }
+.ap-bento > .gh-card:nth-child(6n + 1) { grid-column: span 4; grid-row: span 2; }
+.ap-bento > .gh-card:nth-child(6n + 1) .gh-card-link { height: 100%; }
+.ap-bento > .gh-card:nth-child(6n + 1) .gh-card-picture { aspect-ratio: auto; flex: 1; min-height: 380px; }
+.ap-bento > .gh-card:nth-child(6n + 1) .gh-card-title { font-size: clamp(2.4rem, 2.4vw, 3.2rem); }
+@media (max-width: 1000px) {
+    .author-template .gh-feedall.ap-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
+    .ap-bento > .gh-card { grid-column: span 1; }
+    .ap-bento > .gh-card:nth-child(6n + 1) { grid-column: span 2; grid-row: auto; }
+    .ap-bento > .gh-card:nth-child(6n + 1) .gh-card-picture { aspect-ratio: 16 / 9; min-height: 0; }
+}
+@media (max-width: 600px) {
+    .author-template .gh-feedall.ap-bento { grid-template-columns: 1fr; }
+    .ap-bento > .gh-card, .ap-bento > .gh-card:nth-child(6n + 1) { grid-column: auto; }
+}
+.ap-bento .gh-card-content { justify-content: flex-start; }
+
+/* === Stories: the latest in big, "Les plus lues" (bento), then the list of all the rest === */
+.ap-popular, .ap-all-title, .ap-list { max-width: 1320px; margin-left: auto; margin-right: auto; padding-left: var(--space-page); padding-right: var(--space-page); }
+
+.ap-sec-title {
+    margin: 0 auto var(--space-6);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--theme-text);
+}
+.ap-popular .ap-sec-title { padding: 0; }
+.ap-popular { margin-bottom: var(--space-section); }
+.ap-popular .ap-bento { padding-left: 0; padding-right: 0; padding-bottom: 0; }
+
+ol.ap-list { list-style: none; margin-top: 0; margin-bottom: var(--space-section); padding-left: var(--space-page); padding-right: var(--space-page); }
+.ap-row { border-top: 1px solid var(--theme-line-subtle, rgba(43, 7, 11, 0.1)); }
+.ap-row:last-child { border-bottom: 1px solid var(--theme-line-subtle, rgba(43, 7, 11, 0.1)); }
+.ap-row-link { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-4) 0; color: inherit; text-decoration: none; }
+.ap-row-thumb { position: relative; flex: none; width: 120px; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--theme-bg2); }
+.ap-row-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ap-row-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ap-row-title { font-size: var(--text-md); font-weight: 700; line-height: 1.3; color: var(--theme-text); transition: color 0.2s ease; }
+.ap-row-meta { font-size: var(--text-xs); color: var(--theme-text-muted); }
+@media (hover: hover) { .ap-row-link:hover .ap-row-title { color: var(--color-accent); } }
+
+@media (max-width: 860px) {
+    
+    .ap-row-thumb { width: 88px; }
+}
+/* "Les plus lues": the three most read as brève photo cards (caption over the print), one big on the
+   left, two stacked on the right, all ending on the same line. Phones: stacked. */
+.ap-popular .ap-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(260px, 1fr));
+    gap: var(--space-4);
+    height: clamp(560px, 52vw, 720px);
+}
+.ap-popular .ap-bento > .bc { aspect-ratio: auto; height: auto; min-height: 0; }
+.ap-popular .ap-bento > .bc:nth-child(1) { grid-row: span 2; }
+.ap-popular .ap-bento > .bc:nth-child(1) .bc-title { font-size: clamp(2.8rem, 3vw, 4.4rem); line-height: 1.05; }
+.ap-popular .ap-bento > .bc:nth-child(1) .bc-cap { padding: var(--space-7); }
+.ap-popular .ap-bento > .bc:nth-child(n+2) .bc-title { font-size: var(--text-lg); }
+.ap-popular .ap-bento > .bc:nth-child(n+2) .bc-excerpt { display: none; }   /* the excerpt only on the big one */
+@media (max-width: 740px) {
+    .ap-popular .ap-bento { grid-template-columns: 1fr; grid-template-rows: none; height: auto; }
+    .ap-popular .ap-bento > .bc { aspect-ratio: 4 / 5; }
+    .ap-popular .ap-bento > .bc:nth-child(1) { grid-row: auto; aspect-ratio: 4 / 5; }
+    .ap-popular .ap-bento > .bc:nth-child(1) .bc-cap { padding: var(--space-5); }
+}

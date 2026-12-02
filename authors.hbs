@@ -1,0 +1,37 @@
+{{!< default}}
+{{!-- /authors/ — one card per writer: printed portrait breaking up into the card (dither.js › cardFades) --}}
+
+<div class="au">
+  <header class="au-head">
+    <span class="ds-eyebrow">Les plumes</span>
+    <h1 class="ds-h1">Des aventuriers qui écrivent, pas l'inverse.</h1>
+    <p class="ds-lead au-head-sub">Chacun a vécu ce qu'il raconte. Voici qui tient la plume.</p>
+  </header>
+
+  <div class="au-grid">
+    {{#get "authors" limit="100" include="count.posts" order="count.posts desc"}}
+      {{#foreach authors}}
+        <a href="{{url}}" class="au-card">
+          <span class="au-pic">
+            {{#if profile_image}}
+              <picture class="pp"><source type="image/avif" data-srcset="{{> "print-srcset-avif" src=profile_image}}" sizes="(max-width: 740px) 100vw, 600px"><img class="au-img" data-srcset="{{> "print-srcset" src=profile_image}}" sizes="(max-width: 740px) 100vw, 600px" data-src="{{img_url profile_image size='m'}}" alt="" data-lazy-print></picture>
+            {{else}}
+              <span class="au-img au-img-empty">{{> "icons/avatar"}}</span>
+            {{/if}}
+            <canvas class="au-fade" aria-hidden="true"></canvas>
+            {{#if count.posts}}{{> "ds-count" n=count.posts one="% texte" many="% textes" class="au-count"}}{{/if}}
+          </span>
+          <span class="au-body">
+            {{#if location}}<span class="au-where">{{location}}</span>{{/if}}
+            <span class="au-name">{{name}}</span>
+            {{#if bio}}<span class="au-bio">{{bio}}</span>{{/if}}
+            <span class="au-go">Lire ses histoires</span>
+          </span>
+        </a>
+      {{/foreach}}
+    {{/get}}
+  </div>
+</div>
+
+  {{> "explorateur-cta"}}
+{{> "contributor-cta"}}

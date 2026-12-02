@@ -1,0 +1,57 @@
+{{!-- An audio episode: the posts tagged podcast (« Écouter »), <brève>-podcast (the full reading) and
+      <brève>-podcast-extrait (the extract). Not an article: the page is the player. Behind it, faint, the
+      hero photo of the brève it reads (assets/js/episode.js finds the brève from the slug and borrows its
+      photo, title and link). Ghost only puts the audio in {{content}} for readers who have access;
+      without it, the page says how to get it and points to the free extract. --}}
+<article class="ep {{post_class}}" data-episode data-slug="{{slug}}"{{#has tag="#extrait"}} data-extrait{{/has}}>
+    <div class="ep-bg" aria-hidden="true"></div>
+
+    <div class="ep-main">
+        <span class="ep-kicker">Écouter{{#has tag="#extrait"}} · Extrait{{/has}}</span>
+        <h1 class="ep-title">{{title}}</h1>
+        <p class="ep-by">Lu par {{primary_author.name}}</p>
+
+        <section class="ep-player" aria-label="Lecteur audio">
+            <div class="ep-track" role="slider" tabindex="0" aria-label="Position de lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="ep-fill"></span><span class="ep-knob"></span>
+            </div>
+            <div class="ep-times"><span class="ep-now">0:00</span><button type="button" class="ep-speed" aria-label="Vitesse de lecture">1×</button><span class="ep-left"></span></div>
+            <div class="ep-controls">
+                {{#next_post in="primary_tag"}}<a class="ep-step" href="{{url}}" rel="prev" aria-label="Épisode précédent : {{title}}" title="Épisode précédent : {{title}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.5" y="5.5" width="2" height="13" rx="1"/><path d="M13 6.2v11.6L5.6 12zM21.5 6.2v11.6L14.1 12z"/></svg></a>{{else}}<span class="ep-step is-off" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="5.5" width="2" height="13" rx="1"/><path d="M13 6.2v11.6L5.6 12zM21.5 6.2v11.6L14.1 12z"/></svg></span>{{/next_post}}
+                <button type="button" class="ep-skip" data-skip="-15" aria-label="Reculer de 15 secondes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>15</span>
+                </button>
+                <button type="button" class="ep-play" aria-label="Écouter">
+                    <svg class="ep-ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                    <svg class="ep-ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
+                    <svg class="ep-ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>
+                </button>
+                <button type="button" class="ep-skip" data-skip="30" aria-label="Avancer de 30 secondes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span>30</span>
+                </button>
+                {{#prev_post in="primary_tag"}}<a class="ep-step" href="{{url}}" rel="next" aria-label="Épisode suivant : {{title}}" title="Épisode suivant : {{title}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="19.5" y="5.5" width="2" height="13" rx="1"/><path d="M11 6.2v11.6L18.4 12zM2.5 6.2v11.6L9.9 12z"/></svg></a>{{else}}<span class="ep-step is-off" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="19.5" y="5.5" width="2" height="13" rx="1"/><path d="M11 6.2v11.6L18.4 12zM2.5 6.2v11.6L9.9 12z"/></svg></span>{{/prev_post}}
+            </div>
+        </section>
+
+        {{#if access}}
+            {{#has tag="#extrait"}}
+            <p class="ep-note">Ceci est un extrait. {{#if @member.paid}}{{else if @member}}Pour écouter l'histoire en entier, il te faut l'<a href="#/portal/account/plans" data-portal="account/plans">abonnement explorateur</a>.{{else}}Pour écouter l'histoire en entier, il te suffit d'un <a href="#/portal/signup/free" data-portal="signup/free">compte touriste</a>, gratuit.{{/if}}</p>
+            {{/has}}
+        {{else}}
+            <div class="ep-locked">
+                {{#has visibility="paid"}}
+                <p>L'épisode complet est réservé aux explorateurs.</p>
+                {{#if @custom.trial_code}}<a class="btn btn-secondary" href="{{@site.url}}/{{@custom.trial_code}}/" data-track="trial_open">{{@custom.trial_label}}</a>{{else}}<a class="btn btn-secondary" href="#/portal/account/plans" data-portal="account/plans">Deviens explorateur</a>{{/if}}
+                {{else}}
+                <p>Pour écouter l'épisode complet, il te suffit d'un compte touriste, gratuit.</p>
+                <a class="btn btn-secondary" href="#/portal/signup/free" data-portal="signup/free">Créer mon compte</a>
+                {{/has}}
+                <a class="ep-extrait-link" href="#" hidden>Écouter l'extrait</a>
+            </div>
+        {{/if}}
+
+        <a class="ep-read" href="#" hidden>Lire l'histoire <span aria-hidden="true">→</span></a>
+    </div>
+
+    <template class="ep-src">{{content}}</template>
+</article>

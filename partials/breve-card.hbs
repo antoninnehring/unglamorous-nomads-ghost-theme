@@ -1,0 +1,16 @@
+{{!-- One brève as a photo card, dressed in its category's colours (ds.css [data-cat]).
+      big=true: the bento lead, with its written excerpt. The other cards carry one too (written, else the first words):
+      breves.css shows it in the bento, on hover in the grid, nowhere else (the designer, 20/10/2026). --}}
+<a href="{{url}}" class="bc ds-photocard{{#if big}} bc-big{{/if}}"{{#foreach tags from="2" limit="1"}} data-cat="{{slug}}"{{/foreach}}>
+  {{!-- the photo is clipped here, not by the card, so the seal can hang over the corner --}}
+  <span class="bc-media">{{#if feature_image}}<picture class="pp"><source type="image/avif" data-srcset="{{> "print-srcset-avif" src=feature_image}}" sizes="(max-width: 740px) 100vw, 60vw"><img class="ds-photocard-img" data-srcset="{{> "print-srcset" src=feature_image}}" sizes="(max-width: 740px) 100vw, 60vw" data-src="{{img_url feature_image size='l'}}" alt="" data-lazy-print></picture>{{/if}}</span>
+  {{#unless access}}{{#has visibility="paid"}}{{> "club-seal"}}{{/has}}{{/unless}}   {{!-- the hat only on what the club unlocks: a free account opens the rest (18/10/2026) --}}
+  <span class="ds-photocard-cap bc-cap">
+    <span class="bc-tags">
+      {{#foreach tags from="2" limit="1"}}<span class="ds-photocard-chip" data-cat="{{slug}}">{{name}}</span>{{/foreach}}
+    </span>
+    <span class="ds-photocard-title bc-title">{{title}}</span>
+    {{#if big}}{{#if custom_excerpt}}<span class="bc-excerpt">{{custom_excerpt}}</span>{{/if}}{{else}}<span class="bc-excerpt">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{excerpt words="24"}}…{{/if}}</span>{{/if}}
+    <span class="bc-meta">{{primary_author.name}} · {{date format="D MMM"}} · {{reading_time minute="1 min" minutes="% min"}}</span>
+  </span>
+</a>

@@ -1,0 +1,13 @@
+{{!-- Campaign pages: the page's feature image, a cut-out illustration (transparent PNG) standing on the hero's bottom edge --}}
+    {{#if feature_image}}
+    <figure class="lp-boat" aria-hidden="true">
+      {{!-- AVIF first (transparent like the PNG, a third of the WebP); the illustration is a drawing, so a 2x screen
+            never needs more than the 1600 (18/10/2026: the 2000 WebP weighed ~400 KB) --}}
+      <picture>
+      <source type="image/avif" srcset="{{img_url feature_image size="m" format="avif"}} 600w, {{img_url feature_image size="w1000" format="avif"}} 1000w, {{img_url feature_image size="l" format="avif"}} 1200w, {{img_url feature_image size="w1600" format="avif"}} 1600w" sizes="(min-width: 1000px) 74vw, 150vw">
+      <img src="{{img_url feature_image size="l" format="webp"}}"
+           srcset="{{img_url feature_image size="m" format="webp"}} 600w, {{img_url feature_image size="w1000" format="webp"}} 1000w, {{img_url feature_image size="l" format="webp"}} 1200w, {{img_url feature_image size="w1600" format="webp"}} 1600w"
+           sizes="(min-width: 1000px) 74vw, 150vw" alt="" fetchpriority="high">
+      </picture>
+    </figure>
+    {{/if}}

@@ -1,0 +1,14 @@
+/* "Lu ✓" (assets/js/readMarks.js): stories this reader has really read. On cards, a quiet word at the
+   end of the meta line, in its colour; on the author page, a chip at the end of the row. */
+.read-mark { display: inline-flex; align-items: center; gap: 0.2em; white-space: nowrap; }
+.read-mark svg, .read-chip svg { width: 1.05em; height: 1.05em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* the author-page chip, discreet: no fill, a light outline, "Lu" in regular, the check in the outline's colour */
+.read-chip {
+  --read-line: color-mix(in srgb, var(--theme-text) 28%, transparent);
+  display: inline-flex; align-items: center; gap: 0.3em; flex: none; margin-left: auto;
+  padding: 2px 7px; border-radius: 4px;
+  font-family: var(--font-sans-serif); font-size: var(--text-xs); font-weight: var(--weight-regular, 400); white-space: nowrap;
+  color: color-mix(in srgb, var(--theme-text-muted) 75%, transparent); background: none;   /* a shade under the muted text */
+  border: 1px solid var(--read-line);
+}
+.read-chip svg { color: var(--read-line); stroke-width: 2.2; }

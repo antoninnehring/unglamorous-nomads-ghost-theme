@@ -1,0 +1,430 @@
+{{!< default}}
+<div class="gh-progress-bar"></div>
+{{#post}}
+
+{{!-- ?v= on the card: the card design version (VERSION in a companion tool outside this repo — bump both together)
+      and the post's last edit, so Telegram/WhatsApp fetch the card again instead of showing a cached one.
+      Share tags, all of them: Ghost's own are switched off on posts (default.hbs, exclude="social_data")
+      because they point og:image at the plain photo, and Telegram/WhatsApp took that one over ours.
+      The card is made by a companion script that is not part of this repo. --}}
+{{#contentFor "share-meta"}}
+    {{!-- the article hero (not books/guides), in steps, all started before the CSS is read (18/10/2026): the 300px print
+          at once (blurred), on a computer the 1000px one over it, then the hero print; a phone fetches only its visible slice.
+          The addresses here must be exactly the page's, version included, or the browser downloads them twice. --}}
+    {{#has tag="Livres,Guides"}}{{else}}{{#if feature_image}}
+    <link rel="preload" as="image" type="image/avif" href="{{img_url feature_image size="s" format="avif"}}?v={{> "print-v"}}" fetchpriority="high">
+    <link rel="preload" as="image" type="image/avif" media="(max-width: 740px)" href="{{img_url feature_image size="hero-phone" format="avif"}}?v={{> "hero-v"}}" fetchpriority="high">
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 741px)" href="{{img_url feature_image size="w1000" format="avif"}}?v={{> "print-v"}}" fetchpriority="high">
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 741px)" href="{{img_url feature_image size="w2400" format="avif"}}?v={{> "hero-v"}}">
+    {{/if}}{{/has}}
+    <meta property="og:site_name" content="{{@site.title}}">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{#if og_title}}{{og_title}}{{else}}{{title}}{{/if}}">
+    <meta property="og:description" content="{{#if og_description}}{{og_description}}{{else if custom_excerpt}}{{custom_excerpt}}{{else}}{{excerpt words="30"}}{{/if}}">
+    <meta property="og:url" content="{{url absolute="true"}}">
+    <meta property="og:image" content="{{@site.url}}/content/images/og/posts/{{slug}}.jpg?v=25-{{date updated_at format="X"}}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{title}}">
+    <meta property="article:published_time" content="{{date published_at format="YYYY-MM-DDTHH:mm:ssZ"}}">
+    <meta property="article:modified_time" content="{{date updated_at format="YYYY-MM-DDTHH:mm:ssZ"}}">
+    {{#foreach tags}}<meta property="article:tag" content="{{name}}">
+    {{/foreach}}{{#if @site.facebook}}<meta property="article:publisher" content="https://www.facebook.com/{{@site.facebook}}">
+    {{/if}}<meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{#if twitter_title}}{{twitter_title}}{{else}}{{title}}{{/if}}">
+    <meta name="twitter:description" content="{{#if twitter_description}}{{twitter_description}}{{else if custom_excerpt}}{{custom_excerpt}}{{else}}{{excerpt words="30"}}{{/if}}">
+    <meta name="twitter:url" content="{{url absolute="true"}}">
+    <meta name="twitter:image" content="{{@site.url}}/content/images/og/posts/{{slug}}.jpg?v=25-{{date updated_at format="X"}}">
+    {{#if @site.twitter}}<meta name="twitter:site" content="{{@site.twitter}}">
+    {{/if}}<meta name="twitter:label1" content="Écrit par">
+    <meta name="twitter:data1" content="{{primary_author.name}}">
+{{/contentFor}}
+
+{{!-- SEO: Article structured data --}}
+<script>
+(function() {
+    var ld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": document.querySelector('.gh-title') ? document.querySelector('.gh-title').textContent : document.title,
+        "url": window.location.href,
+        "inLanguage": "fr"
+    };
+    var img = document.querySelector('.gh-post-hero img');
+    if (img) ld.image = img.src;
+    var time = document.querySelector('.gh-post-meta time');
+    if (time) ld.datePublished = time.getAttribute('datetime');
+    var el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.textContent = JSON.stringify(ld);
+    document.head.appendChild(el);
+})();
+</script>
+
+{{#unless access}}
+    {{#has visibility="paid"}}
+        <div class="post-access" data-access="paid"></div>
+    {{/has}}
+    {{#has visibility="members"}}
+        <div class="post-access" data-access="members"></div>
+    {{/has}}
+{{/unless}}
+
+{{!-- an audio episode (tag slug podcast: « Écouter », still « Podcast » on the live site until relaunch) has its
+      own page: the player (partials/episode.hbs). By slug, since #has tag= compares names --}}
+{{#match primary_tag.slug "podcast"}}
+{{> "episode"}}
+{{else}}
+<article class="gh-article {{post_class}}">
+
+    {{#has tag="livres,guides"}}
+    {{!-- Book: the cover as an object next to its title, never a photo under text (livres.css › .bk-).
+          Guides too (the editor, 09/10/2026): each has its printed booklet in covers/<slug>.jpg, same layout. --}}
+    <header class="bk-hero{{#has tag="guides"}} bk-guide{{/has}}">
+        <div class="bk-cover-wrap">
+            <span class="bk-cover no-print">
+                <img src="/content/images/size/w600/format/webp/covers/{{slug}}.jpg" srcset="/content/images/size/w300/format/webp/covers/{{slug}}.jpg 300w, /content/images/size/w600/format/webp/covers/{{slug}}.jpg 600w, /content/images/size/w1200/format/webp/covers/{{slug}}.jpg 1200w" sizes="(max-width: 860px) min(64vw, 300px), 400px" alt="Couverture de {{title}}" loading="eager" fetchpriority="high"{{#if feature_image}} onerror="this.onerror=null;this.src='{{img_url feature_image size="l" format="webp"}}'"{{/if}}>
+            </span>
+        </div>
+        <div class="bk-info">
+            <h1 class="gh-title bk-title">{{title}}</h1>
+            <p class="bk-author">de {{#foreach authors}}<a href="{{url}}">{{name}}</a>{{#unless @last}}, {{/unless}}{{/foreach}}</p>
+            {{#if custom_excerpt}}<p class="bk-excerpt">{{custom_excerpt}}</p>{{/if}}
+            {{!-- One choice (the editor, 07/10/2026). Explorers: read it, download it, nothing to sell. Everyone else:
+                  1. the club (trial, then the monthly price), 2. this book alone — the Stripe payment link pasted in
+                  the post (a button to buy.stripe.com), lifted here by assets/js/bookChoice.js with its own label and
+                  price, 3. read the opening. No buy link in the post = no second option. --}}
+            {{#if @member.paid}}
+            <div class="bk-actions">
+                <a class="btn btn-secondary" href="#lire">Lire</a>
+                <a class="btn btn-outline bk-epub" href="#lire" hidden>Télécharger l'EPUB</a>
+            </div>
+            {{else}}
+            <div class="bk-choice">
+                {{#get "tiers" filter="type:paid+active:true" include="monthly_price" limit="1"}}{{#foreach tiers}}
+                {{!-- say it plainly before any button: the club opens every book, this one included --}}
+                <p class="bk-included">Inclus dans l'abonnement {{name}}, <span class="bk-inc-book">avec tous les autres livres.</span><span class="bk-inc-guide">avec tous les guides et les livres.</span></p>
+                {{#if @custom.trial_code}}
+                <a class="btn btn-explorateur bk-sub" data-track="trial_open" href="{{@site.url}}/{{@custom.trial_code}}/">{{@custom.trial_label}}</a>
+                {{else}}
+                <a class="btn btn-explorateur bk-sub" data-portal="{{#if @member}}account/plans{{else}}signup{{/if}}" href="#/portal/{{#if @member}}account/plans{{else}}signup{{/if}}">Deviens {{name}}</a>
+                {{/if}}
+                <p class="bk-choice-note" data-monthly="{{monthly_price}}">{{#if @custom.trial_code}}Puis {{/if}}{{price monthly_price currency=currency numberFormat="short" currencyFormat="narrowSymbol"}}/mois. Tous les livres et tous les longs formats du site.</p>
+                {{/foreach}}{{/get}}
+                <span class="bk-or" aria-hidden="true" hidden>ou</span>
+                {{!-- the format goes under the buy label (bookChoice.js): it is what is bought --}}
+                <a class="btn btn-outline bk-buy" data-track="book_buy" data-meta="EPUB · {{date format="D MMM YYYY"}}" href="#" hidden></a>
+                <p class="bk-penny" hidden>Pour un centime de plus&nbsp;: ce livre, et tout le reste.</p>
+            </div>
+            {{/if}}
+        </div>
+    </header>
+    {{else}}
+    {{!-- Background image — absolute, sits behind hero AND body content. Its box is ≥1400px tall, so a landscape
+          photo is shown ≥2100 CSS px wide whatever the screen: no ladder file fits, so it has its own print,
+          size/w2400 with the dot pitch worked out for this display (printbake.py › HERO_W, 17/10/2026) —
+          one file for every screen, dots the size of the articles' --}}
+    {{#if feature_image}}
+        {{!-- the 300px print shows at once under the big one (18/10/2026: a blank screen for 2–3 s on phones while the 2400 loaded) --}}
+        {{!-- #photo-bas / #photo-haut (internal tags, the editor's): the subject is behind the title? It slides down or up --}}
+        <div class="gh-post-hero-image{{#has tag="#photo-bas"}} hero-photo-bas{{/has}}{{#has tag="#photo-haut"}} hero-photo-haut{{/has}}" style="--hero-ph: url('{{img_url feature_image size="s" format="avif"}}?v={{> "print-v"}}'); --hero-mid: url('{{img_url feature_image size="w1000" format="avif"}}?v={{> "print-v"}}')">
+            <picture class="pp"><source media="(max-width: 740px)" type="image/avif" srcset="{{img_url feature_image size="hero-phone" format="avif"}}?v={{> "hero-v"}}"><source type="image/avif" srcset="{{img_url feature_image size="w2400" format="avif"}}?v={{> "hero-v"}}"><img
+                srcset="{{> "print-srcset" src=feature_image}}"
+                sizes="max(100vw, 2100px)"
+                src="{{img_url feature_image size='l'}}"
+                alt=""
+                fetchpriority="high"
+            ></picture>
+            {{!-- the photo stays hidden (paper behind it) until fully loaded and decoded, then fades in
+                  (post-hero.css, .is-loaded): no more top-to-bottom painting of the 2400 file --}}
+            <script>(function(){var b=document.currentScript.parentNode,i=b.querySelector('img'),d=0;function s(){if(d)return;d=1;getComputedStyle(i).opacity;b.classList.add('is-loaded')}function l(){setTimeout(s,800);if(i.decode)i.decode().then(s,s);else s()}if(i.complete&&i.naturalWidth)l();else{i.addEventListener('load',l);i.addEventListener('error',s)}setTimeout(s,8000)})();</script>
+            <noscript><style>.gh-post-hero-image img{opacity:1}</style></noscript>
+            <div class="gh-post-hero-overlay"></div>
+        </div>
+    {{/if}}
+
+    {{!-- Hero content — centered title on top of image --}}
+    <header class="gh-post-hero">
+        <div class="gh-post-hero-content">
+            {{#if primary_tag}}
+                {{!-- the design system tag: an outlined, tilted stamp — a brève shows its category, in its colour --}}
+                <span class="gh-post-hero-tag">{{#has tag="Brèves"}}{{#foreach tags from="2" limit="1"}}<span class="ds-stamp-tag" data-cat="{{slug}}">{{name}}</span>{{else}}<span class="ds-stamp-tag">{{primary_tag.name}}</span>{{/foreach}}{{else}}<span class="ds-stamp-tag">{{primary_tag.name}}</span>{{/has}}</span>
+            {{/if}}
+            <h1 class="gh-title">{{title}}</h1>
+            {{!-- Fitted here, before the first paint: as big as it can be (up to 180px) with no word spilling
+                 past its width and the title within a height budget. Done later by the deferred bundle, the
+                 title first showed at its small CSS size, then jumped, and the jump was the page's LCP.
+                 assets/js/heroTitle.js refits it once the fonts are in and on width changes. --}}
+            <script>
+            window.unFitTitle = function(t) {
+                var lo = 30, hi = 150, budget = window.innerHeight * (window.innerWidth <= 740 ? 0.36 : 0.42);
+                while (hi - lo > 1) {
+                    var mid = (lo + hi) / 2;
+                    t.style.fontSize = mid + 'px';
+                    if (t.scrollWidth <= t.clientWidth + 1 && t.offsetHeight <= budget) lo = mid; else hi = mid;
+                }
+                t.style.fontSize = Math.floor(lo * 0.9) + 'px';   // a notch under the largest fit
+            };
+            window.unFitTitle(document.currentScript.previousElementSibling);
+            </script>
+
+        </div>
+    </header>
+
+    {{/has}}
+
+
+    {{!-- mid-article card, placed by the script at the end of this file, on what the reader can read whole. One call,
+         the one that fits the reader (the editor, 15/10/2026 — the diesel tip is gone for good, and the A/B test with it):
+         a visitor gets the free signup, a free member the 31-day trial, an explorer nothing. --}}
+    {{#> noauthorpush}}{{#if @member.paid}}{{else}}
+    <template id="mid-cta-tpl">
+        {{#if @member}}
+        {{!-- free member — the trial --}}
+        <aside class="gh-mid-cta" data-variant="trial">
+            {{> "visa-stamp" class="club-mini" label="ESSAI"}}
+            <div class="gh-mid-cta-body">
+                <p class="gh-mid-cta-title">Envie de tout lire&nbsp;?</p>
+                <p class="gh-mid-cta-text">Les essais, les guides, les livres et les lectures en entier, avec le club des explorateurs.</p>
+                <div class="gh-mid-cta-actions">
+                    {{#if @custom.trial_code}}
+                    <a href="{{@site.url}}/{{@custom.trial_code}}/" class="gh-mid-btn is-ink" data-track="trial_open">{{@custom.trial_label}}</a>
+                    {{else}}
+                    <a href="#/portal/account/plans" data-portal="account/plans" class="gh-mid-btn is-ink">Deviens explorateur</a>
+                    {{/if}}
+                </div>
+            </div>
+        </aside>
+        {{else}}
+        {{!-- visitor — free signup, inline: one field, no popup --}}
+        <aside class="gh-mid-cta" data-variant="signup">
+            {{> "mail-stamp" class="club-mini"}}
+            <div class="gh-mid-cta-body">
+                <p class="gh-mid-cta-title">Flemme de revenir sur le site&nbsp;?</p>
+                <p class="gh-mid-cta-text">Une histoire vraie chaque semaine, dans ta boîte mail. C'est gratuit.</p>
+                <form class="gh-mid-form" data-members-form="signup">
+                    <label class="nl-cta-label" for="mid-email">Adresse email</label>
+                    <input id="mid-email" class="ds-input" data-members-email type="email" autocomplete="email" placeholder="adresse@email.com" required>
+                    <button class="gh-mid-btn is-ink" type="submit"><span class="gh-mid-idle">S'inscrire</span><span class="gh-mid-busy">Envoi…</span></button>
+                    <p class="gh-mid-msg gh-mid-ok">C'est parti&nbsp;! Un email de confirmation file vers ta boîte.</p>
+                    <p class="gh-mid-msg gh-mid-err">Oups, ton adresse est peut-être mal tapée.</p>
+                </form>
+            </div>
+        </aside>
+        {{/if}}
+    </template>
+    {{/if}}{{/noauthorpush}}
+
+    {{!-- the brève read aloud, found automatically by name (partials/ecouter.hbs) --}}
+    {{> "ecouter"}}
+
+    {{!-- Article info bar: on the paper, under the fade, right before the story. Not on a book: its hero
+         already names the author, and a reading time or « lire plus tard » means nothing for a book --}}
+    {{#has tag="livres"}}{{else}}
+    <div class="gh-article-info">
+        {{#if tags}}
+            {{#has tag="#extrait"}}
+                <div class="book-excerpt">
+                    <span class="gh-extracted">
+                        <svg width="22" height="19" viewBox="0 0 22 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.9808 18.3652C10.1744 17.7704 9.30775 17.3108 8.38075 16.9865C7.45392 16.6622 6.49367 16.5 5.5 16.5C4.88983 16.5 4.2905 16.5676 3.702 16.7027C3.1135 16.8381 2.54617 17.0372 2 17.3C1.64367 17.464 1.30458 17.4396 0.98275 17.2268C0.660917 17.0141 0.5 16.7128 0.5 16.323V5.48475C0.5 5.26925 0.557083 5.07017 0.67125 4.8875C0.78525 4.70483 0.943583 4.57183 1.14625 4.4885C1.82308 4.159 2.5285 3.91192 3.2625 3.74725C3.9965 3.58242 4.74233 3.5 5.5 3.5C6.473 3.5 7.42042 3.63783 8.34225 3.9135C9.26408 4.18917 10.15 4.577 11 5.077V16.5615C11.8437 16.0282 12.7338 15.6346 13.6702 15.3807C14.6067 15.1269 15.55 15 16.5 15C17.0743 15 17.6169 15.0404 18.1278 15.1212C18.6388 15.2019 19.1667 15.3294 19.7115 15.5038C19.782 15.5231 19.8477 15.5247 19.9088 15.5087C19.9696 15.4926 20 15.4397 20 15.35V4.11925C20.173 4.17058 20.3419 4.22767 20.5068 4.2905C20.6714 4.35333 20.832 4.43217 20.9885 4.527C21.159 4.61033 21.2868 4.73208 21.372 4.89225C21.4573 5.05258 21.5 5.22442 21.5 5.40775V16.3038C21.5 16.6936 21.3342 16.9932 21.0028 17.2027C20.6714 17.4124 20.3179 17.4384 19.9423 17.2808C19.4026 17.0243 18.8433 16.83 18.2645 16.698C17.6857 16.566 17.0975 16.5 16.5 16.5C15.5 16.5 14.5302 16.6573 13.5905 16.972C12.6507 17.2868 11.7808 17.7512 10.9808 18.3652ZM13 14V5L18 0V9.5L13 14ZM9.5 15.8365V5.98475C8.87317 5.67442 8.22383 5.43267 7.552 5.2595C6.88017 5.0865 6.19617 5 5.5 5C4.88333 5 4.29775 5.05675 3.74325 5.17025C3.18875 5.28375 2.66858 5.44108 2.18275 5.64225C2.13142 5.66158 2.08817 5.68883 2.053 5.724C2.01767 5.75933 2 5.80258 2 5.85375V15.3845C2 15.4743 2.03042 15.5273 2.09125 15.5433C2.15225 15.5592 2.218 15.5544 2.2885 15.5288C2.782 15.3506 3.29067 15.2179 3.8145 15.1307C4.33817 15.0436 4.9 15 5.5 15C6.2475 15 6.96158 15.0773 7.64225 15.2318C8.32308 15.3863 8.94233 15.5878 9.5 15.8365Z" fill="#5E4242"/>
+                        </svg>
+                        Ceci est un extrait. <a id="book-link" href="">Voir l'épisode complet</a>
+                    </span>
+                </div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        if (window.bookExcerpt) {
+                            var link = document.getElementById('book-link');
+                            link.href = window.bookExcerpt.link;
+                            link.textContent = window.bookExcerpt.title;
+                        }
+                    });
+                </script>
+            {{/has}}
+        {{/if}}
+
+        {{!-- byline and reader actions open the article; on a wide screen they share one line --}}
+            <div class="gh-post-hero-meta">
+                {{#foreach authors}}
+                    <a class="gh-post-hero-author" href="{{url}}">
+                        {{#if profile_image}}
+                            <picture class="pp"><source type="image/avif" srcset="{{> "print-srcset-avif" src=profile_image}}" sizes="44px"><img src="{{img_url profile_image size="xs"}}" srcset="{{> "print-srcset" src=profile_image}}" sizes="44px" alt="{{name}}" class="gh-post-hero-avatar"></picture>
+                        {{/if}}
+                        <span>{{name}}</span>
+                    </a>
+                {{/foreach}}
+                <span class="gh-post-hero-sep">·</span>
+                <time datetime="{{date format='YYYY-MM-DD'}}">{{date format="D MMM YYYY"}}</time>
+                <span class="gh-post-hero-sep">·</span>
+                <span>{{reading_time minute=(t "1 min read") minutes=(t "% min read")}}</span>
+            </div>
+        {{> "post-actions"}}
+    </div>
+    {{/has}}
+
+    <div class="gh-content gh-canvas" id="lire">
+        {{content}}
+        {{!-- clap / share / tip only for readers who can actually read it (not behind the signup wall) --}}
+        {{#if access}}
+        {{> "sharing"}}
+        {{!-- a brève, for a visitor: the signup takes the share card's place (below); for everyone else, the share card --}}
+        {{#has tag="Brèves"}}{{#if @member}}{{> "share-card"}}{{/if}}{{else}}{{> "share-card"}}{{/has}}
+        {{!-- the signature: follow this story's author(s) (partials/follow-author.hbs); not on a podcast or a book --}}
+        {{#has tag="podcast,livres"}}{{else}}{{#foreach authors}}{{> "follow-author" in="post"}}{{/foreach}}{{/has}}
+        {{!-- clap / share, vertical and sticky in the left margin while reading (big screens; social.css) --}}
+        <div class="sb-rail">{{> "social-bar" key=(concat "post-" id) url=(url absolute="true") title=title react="Applaudir cette histoire" vertical=true}}</div>
+        {{/if}}
+    </div>
+    {{!-- end of a brève, for a visitor (the designer 18/10/2026): the brèves by email, as big as the share card it replaces --}}
+    {{#> noauthorpush}}
+    {{#has tag="Brèves"}}{{#unless @member}}{{#if access}}   {{!-- locked: the paywall already asks --}}
+    <div class="gh-canvas nl-inpost-wrap">{{> "newsletter-cta" inpost=true}}</div>
+    {{/if}}{{/unless}}{{/has}}
+
+    {{#has tag="Brèves, Essais, Guides"}}
+        {{!-- Brève, essai or guide → its author's book (a post tagged livres by the same author). No book, no push:
+              a book is only ever pushed on its own author's stories (the designer, 06/10/2026) --}}
+        {{#get "posts" filter="tag:livres+authors:{{primary_author.slug}}+id:-{{id}}" limit="1" include="authors"}}
+            {{#foreach posts}}{{> "book-push"}}{{/foreach}}
+        {{/get}}
+    {{/has}}
+    {{!-- everything but brèves: the club's pitch too, after the book --}}
+    {{#has tag="Brèves"}}{{else}}
+        {{#if access}}{{#has tag="livres"}}{{> "explorateur-cta" book=true}}{{else}}{{> "explorateur-cta"}}{{/has}}{{/if}}   {{!-- locked: the paywall already makes the pitch --}}
+    {{/has}}
+    {{/noauthorpush}}
+    {{#has tag="livres"}}{{> "book-author-breves"}}{{/has}}
+
+    <footer class="gh-footer gh-canvas">
+        {{!-- no comments on a book: their sign-up prompt was a third ask after the choice and the club block --}}
+        {{#has tag="livres"}}{{else}}{{#if comments}}
+        {{!-- Ghost's comments app (≈230 KB of script, ~0.4 s of a phone's main thread) loads only when
+             the section comes near the screen: assets/js/lazyComments.js --}}
+        <section class="gh-post-comments">
+            <template class="gh-comments-later">{{comments}}</template>
+        </section>
+        {{/if}}{{/has}}
+    </footer>
+
+</article>
+
+{{!-- A brève ends on its neighbours: the previous and the next brève, nothing else --}}
+{{#has tag="Brèves"}}
+<nav class="breve-nav" aria-label="Brèves précédente et suivante">
+    {{#next_post in="primary_tag"}}
+    <a class="bn-link bn-prev" href="{{url}}" rel="prev">
+        <svg class="bn-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <span class="bn-text"><span class="bn-label">Brève précédente</span><span class="bn-title">{{title}}</span></span>
+    </a>
+    {{/next_post}}
+    {{#prev_post in="primary_tag"}}
+    <a class="bn-link bn-next" href="{{url}}" rel="next">
+        <span class="bn-text"><span class="bn-label">Brève suivante</span><span class="bn-title">{{title}}</span></span>
+        <svg class="bn-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    {{/prev_post}}
+</nav>
+{{else}}
+{{!-- Related posts by tag --}}
+{{#if primary_tag}}
+<aside class="gh-readmore">
+    <h2>Dans le même genre</h2>
+    <div class="gh-readmorecontent">
+        <div class="gh-readmore-inner gh-container">
+            {{#get "posts" filter="primary_tag:{{primary_tag.slug}}+id:-{{id}}" limit="3" include="tags,authors"}}
+                {{#foreach posts}}
+                    {{> "card"}}
+                {{/foreach}}
+            {{/get}}
+        </div>
+    </div>
+</aside>
+{{else}}
+<aside class="gh-readmore">
+    <h2>Autres lectures</h2>
+    <div class="gh-readmorecontent">
+        <div class="gh-readmore-inner gh-container">
+            {{#next_post}}
+            <div class="gh-readmore-next" style="background-image: url({{feature_image}});">
+                <a href="{{url}}">
+                    {{> "icons/arrow-left"}}
+                    <h5>{{title}}</h5>
+                </a>
+            </div>
+            {{/next_post}}
+            {{#prev_post}}
+            <div class="gh-readmore-prev" style="background-image: url({{feature_image}});">
+                <a href="{{url}}">
+                    <h5>{{title}}</h5>
+                    {{> "icons/arrow-right"}}
+                </a>
+            </div>
+            {{/prev_post}}
+        </div>
+    </div>
+</aside>
+{{/if}}
+{{/has}}
+
+{{!-- last things before the footer: on brèves, the call to write for members (visitors got the signup at the end
+      of the story); on essays and guides, the newsletter --}}
+{{#> noauthorpush}}
+{{#has tag="Brèves"}}{{#if @member}}{{> "contributor-cta-card"}}{{/if}}{{/has}}   {{!-- brèves: the call to write, for touristes and explorateurs; a visitor had the signup above --}}
+{{#has tag="Essais,Guides"}}{{> "newsletter-cta"}}{{/has}}
+{{/noauthorpush}}
+{{/match}}
+
+{{/post}}
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var postAccessElement = document.querySelector('.post-access');   // the paywall itself is partials/content-cta.hbs
+
+    var bookLink = document.getElementById('book-link');
+    if (bookLink) {
+        var originalUrl = window.location.href;
+        var newUrl = originalUrl.replace(/-extrait(\/)?$/, '$1');
+        bookLink.setAttribute('href', newUrl);
+    }
+
+});
+// Mid-article card (template above: signup for a visitor, trial for a free member, none for an explorer). Only on
+// what the reader can read whole — never under a paywall, never on a book. Runs as soon as the article is parsed,
+// not on DOMContentLoaded: Portal (deferred) wires up data-members-form forms once, at start, so the cloned signup
+// form has to be in the page before it runs.
+(function() {
+    if (document.querySelector('.pw') || document.querySelector('.bk-hero')) return;   // paywall shown / a book (the editor, 07/10)
+    var tpl = document.getElementById('mid-cta-tpl');
+    var contentDiv2 = document.querySelector('.gh-content');
+    if (!tpl || !contentDiv2) return;
+    var paragraphs2 = Array.from(contentDiv2.querySelectorAll(':scope > p, :scope > h2, :scope > h3, :scope > figure'));
+    if (paragraphs2.length <= 6) return;
+    var target = paragraphs2[Math.floor(paragraphs2.length * 0.6)];
+    var card = tpl.content.querySelector('.gh-mid-cta').cloneNode(true);
+    target.parentNode.insertBefore(card, target);
+    // Umami events: midcta_signup_seen / _submit / _success, midcta_trial_seen / _click
+    var variant = card.dataset.variant;
+    var track = function(action) {
+        if (window.umami && window.umami.track) window.umami.track('midcta_' + variant + '_' + action, { variant: variant });
+    };
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries) {
+            if (entries[0].isIntersecting) { track('seen'); io.disconnect(); }
+        }, { threshold: 0.5 });
+        io.observe(card);
+    }
+    var form = card.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function() { track('submit'); });
+        // Ghost flags the form "success" once the email is accepted
+        new MutationObserver(function(m, obs) {
+            if (form.classList.contains('success')) { track('success'); obs.disconnect(); }
+        }).observe(form, { attributes: true, attributeFilter: ['class'] });
+    }
+    var btn = card.querySelector('.gh-mid-cta-actions a');
+    if (btn) btn.addEventListener('click', function() { track('click'); });
+})();
+</script>

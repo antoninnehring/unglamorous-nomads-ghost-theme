@@ -1,0 +1,54 @@
+/* Search (assets/js/search.js, 18/10/2026): a sheet of paper over the page, the field in large type, results as a list
+   with hairlines; what each result is in the serif italic kicker. No card, no shadow. */
+html.un-search-open { overflow: hidden; }
+.un-search {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 10vh var(--space-page) var(--space-6);
+    background: color-mix(in srgb, var(--theme-bg) 94%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+.un-search[hidden] { display: none; }
+.un-search-panel { width: 100%; max-width: 720px; max-height: 100%; display: flex; flex-direction: column; }
+.un-search-bar { display: flex; align-items: center; gap: var(--space-4); border-bottom: 1px solid var(--theme-text); padding-bottom: var(--space-3); }
+.un-search-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.01em;
+    color: var(--theme-text);
+    outline: none;
+}
+.un-search-input::placeholder { color: var(--theme-text-muted); font-weight: 400; }
+.un-search-input::-webkit-search-cancel-button { display: none; }
+.un-search-close { border: 0; background: none; padding: var(--space-2); font-size: var(--text-sm); color: var(--theme-text-muted); cursor: pointer; }
+.un-search-close:hover { color: var(--theme-text); }
+.un-search-list { list-style: none; margin: var(--space-4) 0 0; padding: 0; overflow-y: auto; }
+.un-search-item a {
+    display: grid;
+    gap: 0.2rem;
+    padding: var(--space-4) 0;
+    border-bottom: var(--border-subtle);
+    text-decoration: none;
+    color: var(--theme-text);
+}
+.un-search-item.is-sel a, .un-search-item a:hover, .un-search-item a:focus-visible { background: var(--theme-bg2); outline: none; }
+.un-search-item.is-sel a, .un-search-item a:hover, .un-search-item a:focus-visible { padding-left: var(--space-3); padding-right: var(--space-3); }
+.un-search-kind { font-family: var(--font-serif); font-style: italic; font-size: var(--text-base); color: var(--theme-text-sub); }
+.un-search-title { font-size: var(--text-lg); font-weight: 700; line-height: 1.25; }
+.un-search-text { font-size: var(--text-sm); line-height: 1.5; color: var(--theme-text-muted); }
+.un-search-note { padding: var(--space-5) 0; font-size: var(--text-sm); color: var(--theme-text-muted); }
+@media (max-width: 740px) {
+    .un-search { padding-top: var(--space-6); }
+    .un-search-input { font-size: var(--text-xl); }
+}

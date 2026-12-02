@@ -1,0 +1,19 @@
+{{!-- Tunnel A (the editor, 06/10/2026): the free signup, for visitors only — a card beside « Écouter » in
+      the home's brèves section (1/3 of the row, the podcast card 2/3), not a block under the hero:
+      the home stays a welcome space. the editor's copy; tutoiement allowed on the signup forms. --}}
+{{#unless @member}}
+<aside class="hp-signup" aria-labelledby="hp-signup-title">
+  <span class="hp-signup-k">Par email</span>
+  <h2 class="hp-signup-title" id="hp-signup-title">Une histoire vraie chaque mardi matin, directement dans ta boîte mail.</h2>
+  <p class="hp-signup-sub">De l'absurde, du drôle, de l'effrayant, de l'instructif&nbsp;: que du vécu.</p>
+  <form class="br-sub-form hp-signup-form" data-members-form="signup">
+    <input data-members-label type="hidden" value="home">
+    <label class="sr-only" for="hp-signup-email">Adresse email</label>
+    <input id="hp-signup-email" class="br-sub-input" data-members-email type="email" autocomplete="email" placeholder="adresse@email.com" required>
+    <button class="br-sub-btn" type="submit"><span class="br-sub-idle">Je veux mes histoires</span><span class="br-sub-busy">Envoi…</span></button>
+    <p class="br-sub-msg br-sub-ok">C'est parti ! Un email de confirmation file vers ta boîte.</p>
+    <p class="br-sub-msg br-sub-err">Oups, ton adresse est peut-être mal tapée.</p>
+  </form>
+  <p class="hp-signup-fine">Gratuit · Pas de spam · Pas de pub pour agrandir ton 🍆 · Le bouton « Se désabonner » n'est pas planqué 😉</p>
+</aside>
+{{/unless}}

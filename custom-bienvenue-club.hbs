@@ -1,0 +1,50 @@
+{{!< default}}
+{{!-- Template "Bienvenue club" — the page a new Explorateur lands on after paying (Ghost › Tiers ›
+      the paid tier's welcome page; pick this template in the page's settings).
+      The club's membership card (the member's name, since when, their number), then what just
+      opened, as four ways in, then the page's own text ("le mot de l'équipage").
+      No paid pitch here, obviously. assets/js/welcome.js fills the date when Stripe's webhook
+      hasn't reached Ghost yet. --}}
+{{#post}}
+<div class="wb wb-club">
+  <header class="wb-head">
+    <span class="ds-eyebrow">Abonnement confirmé</span>
+    <h1 class="ds-h1 wb-title">{{title}}</h1>
+    {{> "welcome-quote" filter="tag:hash-citation-club"}}
+  </header>
+
+  <section class="wb-card" aria-label="Carte de membre">
+    {{> "club-stamp" class="wb-card-stamp" id="wb-card"}}
+    <span class="wb-card-kind">Carte de membre</span>
+    <span class="wb-card-club">Club des explorateurs</span>
+    <span class="wb-card-name">{{#if @member.name}}{{@member.name}}{{else if @member}}{{@member.email}}{{else}}—{{/if}}</span>
+    <dl class="wb-card-meta">
+      <div><dt class="wb-l">Membre depuis</dt><dd data-today-if-empty>{{#if @member}}{{#foreach @member.subscriptions limit="1"}}{{date start_date format="D MMMM YYYY"}}{{/foreach}}{{/if}}</dd></div>
+      <div><dt class="wb-l">Statut</dt><dd>{{#get "tiers" filter="type:paid+active:true" limit="1"}}{{#foreach tiers}}{{name}}{{/foreach}}{{/get}}</dd></div>
+      <div><dt class="wb-l">Accès</dt><dd>Tout</dd></div>
+    </dl>
+  </section>
+
+  <section class="wb-open">
+    <header class="wb-open-head">
+      <span class="ds-eyebrow">Tout est ouvert</span>
+      <h2 class="ds-h2 wb-open-title">Par où commencer&nbsp;?</h2>
+    </header>
+    {{!-- what the club opens, straight from the tags: their name, their description (or the shorter
+         meta description when it is set) and their page --}}
+    <div class="wb-doors">
+      {{> "welcome-door" filter="slug:essais"}}
+      {{> "welcome-door" filter="slug:podcast"}}
+      {{> "welcome-door" filter="slug:guides"}}
+      {{> "welcome-door" filter="slug:livres"}}
+    </div>
+  </section>
+
+  {{#if html}}
+  <section class="wb-note">
+    <span class="ds-eyebrow">Le mot de l'équipage</span>
+    <div class="gh-content wb-note-body">{{content}}</div>
+  </section>
+  {{/if}}
+</div>
+{{/post}}

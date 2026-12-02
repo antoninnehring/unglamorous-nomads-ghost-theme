@@ -1,0 +1,185 @@
+/* End-of-brève blocks (post.hbs): the book, the newsletter card, the call to write */
+
+/* --- the book: full bleed, the mockup standing on the paper, a fine halftone in the far corner --- */
+.book-push {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;                     /* only sideways: the cover must be free to drift past the band's top and bottom */
+    overflow-y: visible;
+    width: 100vw;
+    margin: var(--space-section) 0 0 calc(50% - 50vw);
+    padding: var(--space-7) var(--space-page);   /* tighter than a full section: the book fills the height */
+    background: none;                     /* no band: two hairlines frame it, top and bottom */
+    border-top: 1px solid var(--theme-line-subtle);
+    border-bottom: 1px solid var(--theme-line-subtle);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-8);
+    align-items: center;
+    justify-content: center;
+}
+.book-push::before { content: none; }   /* no halftone either: the lines are the only frame */
+.book-push-cover { position: relative; justify-self: end; display: block; width: min(100%, 310px); }
+.book-push-img { display: block; width: 100%; height: auto; }
+/* the writer, floating over the cover's top corner: a round portrait in a paper ring */
+/* the writer: a tilted square portrait on the cover's lower edge, no frame — moved by bookParallax.js */
+.book-push-author { position: absolute; z-index: 2; bottom: 36%; left: -64px; width: 150px; height: 150px; border-radius: var(--radius-card); object-fit: cover; transform: rotate(-7deg); will-change: transform; }
+.book-push-img { will-change: transform; }
+.book-push-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); max-width: 520px; }
+.book-push-body .ds-h3 { font-size: clamp(3.2rem, 3.6vw, 4.8rem); line-height: 1.02; margin: 0; }
+.book-push-body .ds-body { margin: 0; color: var(--theme-text-sub); }
+@media (max-width: 740px) {
+    .book-push { grid-template-columns: 1fr; gap: var(--space-5); padding: var(--space-8) var(--space-4); }
+    .book-push-cover { justify-self: center; width: 220px; }   /* centred: the 3D book is wider than the cover and was cut at the left edge */
+    .book-push-body { align-items: center; text-align: center; margin: 0 auto; }
+}
+
+/* --- newsletter: a contained ink card, like the Explorateur block --- */
+.gh-article .nl-cta, .nl-cta {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
+    gap: var(--space-7);
+    align-items: center;
+    max-width: 1180px;
+    width: auto;
+    margin: var(--space-section) var(--space-page) 0;
+    padding: var(--space-8) calc(var(--space-page) * 0.9);
+    border-radius: calc(var(--radius-card) * 1.5);
+    background: #2B070B;
+    color: #F5F0EB;
+    z-index: 2;                          /* its stamps hang over the top edge: above whatever comes before (the paywall band clipped them) */
+}
+@media (min-width: 1300px) { .gh-article .nl-cta, .nl-cta { margin-left: auto; margin-right: auto; } }
+.nl-cta .ds-eyebrow { color: rgba(245, 240, 235, 0.64); }
+.nl-cta-title { margin: 0; font-size: clamp(3rem, 3.4vw, 4.4rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.01em; color: #F5F0EB; text-wrap: balance; }
+.nl-cta .ds-lead, .nl-cta .ds-body { max-width: 44ch; color: rgba(245, 240, 235, 0.8); }
+.nl-cta-text { display: flex; flex-direction: column; gap: var(--space-4); }
+.nl-cta-stamp { position: absolute; top: -34px; right: 6%; width: 104px; height: 104px; color: #F5F0EB; opacity: 0.9; transform: rotate(var(--stamp-tilt, -14deg)); pointer-events: none; }
+.nl-cta-stamp svg { display: block; width: 100%; height: 100%; }
+/* the second stamp, the calendar postage stamp: same size as the envelope, on the opposite corner (bottom
+   left, over the card's lower edge), tilted the other way */
+.cta-stamp.nl-cta-stamp-cal { top: auto; bottom: -38px; right: auto; left: 5%; --stamp-tilt: 9deg; }
+.nl-cta-row { display: flex; gap: var(--space-2); }
+/* the address is the point of the form: the field takes the room, the button only what it needs */
+.nl-cta-row .ds-input { flex: 1 1 auto; min-width: 0; }
+.nl-cta-row .btn { flex: 0 0 auto; }
+.nl-cta-form { width: 100%; }
+/* the newsletter card carries a form, not just a button: its column gets the extra room */
+@media (min-width: 900px) {
+    .nl-cta.cta-card { grid-template-columns: minmax(0, 1fr) minmax(420px, 1.15fr); }
+}
+.nl-cta .ds-input { min-height: 52px; background: #F5F0EB; border-color: transparent; color: #2B070B; }
+.nl-cta .btn { min-height: 52px; flex-shrink: 0; background: #F5F0EB; border-color: #F5F0EB; color: #2B070B !important; }
+.nl-cta .btn:hover { background: #FFFFFF; }
+.nl-cta-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.nl-cta-busy, .nl-cta-msg { display: none; }
+.nl-cta-msg { margin-top: var(--space-3); }
+.nl-cta-form.loading .nl-cta-idle { display: none; }
+.nl-cta-form.loading .nl-cta-busy { display: inline; }
+.nl-cta-form.success .nl-cta-row { display: none; }
+.nl-cta-form.success .nl-cta-success { display: block; margin-top: 0; color: #F5F0EB; font-size: var(--text-sm); }
+.nl-cta-form.error .nl-cta-error { display: block; color: #FFB5B6; }
+@media (max-width: 860px) {
+    .gh-article .nl-cta, .nl-cta { grid-template-columns: 1fr; gap: var(--space-5); margin: var(--space-8) var(--space-4) 0; padding: var(--space-8) var(--space-5); }
+    .nl-cta-stamp { width: 80px; height: 80px; top: -26px; }
+    .cta-stamp.nl-cta-stamp-cal { top: auto; bottom: -30px; right: auto; left: 7%; }
+    .nl-cta-row { flex-direction: column; }
+}
+
+/* --- one card design for both (newsletter, call to write): ink card, stamp over the top edge,
+       text left, the action on the right aligned to the card's bottom --- */
+.cta-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
+    gap: var(--space-7);
+    align-items: end;
+    box-sizing: border-box;
+    /* a set width, centred: in a flex column (author pages, /authors/) auto margins alone shrank it to its content */
+    width: min(1180px, calc(100% - 2 * var(--space-page)));
+    margin: var(--space-section) auto;
+    padding: var(--space-8) calc(var(--space-page) * 0.9);
+    border: 0;
+    border-radius: calc(var(--radius-card) * 1.5);
+    background: #2B070B;
+    color: #F5F0EB;
+}
+.gh-article .cta-card { margin: var(--space-section) auto; }
+.cta-card-text { display: flex; flex-direction: column; gap: var(--space-4); }
+.cta-card .ds-eyebrow { color: rgba(245, 240, 235, 0.64); }
+.cta-card-title { margin: 0; font-size: clamp(3rem, 3.4vw, 4.4rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.01em; color: #F5F0EB; text-wrap: balance; }
+.cta-card .ds-lead { margin: 0; max-width: 44ch; color: rgba(245, 240, 235, 0.8); }
+.cta-card-action { align-self: end; }
+.cta-card .btn { min-height: 52px; display: inline-flex; align-items: center; gap: 8px; padding: 0 20px; background: #F5F0EB; border: 0; color: #2B070B !important; font-weight: 700; }
+.cta-card .btn:hover { background: #FFFFFF; }
+.contrib-cta .cta-card-action { justify-self: end; }
+/* the stamps hang over the top edge, a mid tone that reads on ink and on paper */
+.cta-stamp { position: absolute; z-index: 2; top: -34px; right: 6%; width: 104px; height: 104px; color: #A8958C; transform: rotate(var(--stamp-tilt, -14deg)); pointer-events: none; }
+.cta-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.contrib-stamp { width: 168px; height: 151px; top: -70px; transform: rotate(var(--stamp-tilt, 8deg)); }
+.contrib-stamp .plume-text { font-family: var(--font-cond); font-weight: 600; font-size: 10.5px; letter-spacing: 0.1em; }
+@media (max-width: 860px) {
+    .cta-card, .gh-article .cta-card { grid-template-columns: 1fr; gap: var(--space-6); width: calc(100% - 2 * var(--space-4)); margin: var(--space-8) auto; padding: var(--space-8) var(--space-5); }
+    .contrib-cta .cta-card-action { justify-self: start; }
+    .cta-stamp { width: 80px; height: 80px; top: -26px; }
+    .contrib-stamp { width: 116px; height: 104px; top: -48px; }
+}
+/* line weight fixed on screen, whatever the stamp's size: same as the envelope stamp (≈2.6px) */
+.contrib-stamp svg path { vector-effect: non-scaling-stroke; stroke-width: 2.6px; }
+.contrib-stamp svg g path { stroke-width: 1.8px; }
+
+/* the call to write gets its own colour, so the two cards never read as the same block */
+.contrib-cta.cta-card { background: var(--color-ink); }       /* the house ink, not a category's colour */
+/* paper white on the ink, like the other dark cards (the cream #FFE8B9 read as a yellow tint);
+   the stamp in the hat orange, like every other stamp on the site */
+.contrib-cta .ds-eyebrow { color: rgba(245, 240, 235, 0.7); }
+.contrib-cta .contrib-stamp { color: var(--color-hat); }
+.contrib-cta .cta-card-title { color: #F5F0EB; }
+.contrib-cta .ds-lead { color: rgba(245, 240, 235, 0.86); }
+.contrib-cta .btn { background: #F5F0EB; color: var(--color-ink) !important; }
+.contrib-cta .btn:hover { background: #FFFFFF; }
+
+@media (max-width: 740px) { .book-push-author { width: 96px; height: 96px; bottom: 32%; left: -12px; }   /* the cover sits on the gutter here: no room to hang further out */ }
+
+/* The cover PNG carries its own cast shadow (a 16px offset band, in the ink at 16%). It is cut off
+   the image and redrawn as its own layer, so the parallax can move it slower than the book —
+   further back. Numbers are the PNG's: book 769×1225 inside 784×1240. */
+.book-push-img { position: relative; z-index: 1; clip-path: inset(0 1.79% 1.13% 0 round 4px); }
+.book-push-shadow {
+    position: absolute; z-index: 0;
+    left: 0; top: 0; width: 98.21%; height: 98.87%;   /* exactly the book; bookParallax.js pushes it down-right */
+    border-radius: 4px;
+    background: rgba(43, 7, 11, 0.08);
+    will-change: transform, filter, opacity;
+}
+[data-theme="dark"] .book-push-shadow { background: rgba(0, 0, 0, 0.22); }
+/* after a paywall the band follows straight on: the paywall already brings its own air, so neither
+   the band's margin nor the text column's bottom padding is added on top */
+.gh-article:has(.pw) .book-push { margin-top: 0; }
+.gh-article:has(.pw) .gh-content:has(.pw) { padding-bottom: 0; }
+
+/* end-of-brève cards (newsletter / club / call for stories): one centred column — the text, then the
+   form or button underneath, centred too (the text-left / action-right split looked unbalanced) */
+.gh-article .nl-cta.cta-card, .nl-cta.cta-card, .contrib-cta.cta-card { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: var(--space-6); }
+.nl-cta .cta-card-text, .nl-cta .nl-cta-text, .contrib-cta .cta-card-text { align-items: center; }
+.nl-cta .ds-lead, .contrib-cta .ds-lead { margin-inline: auto; }
+.nl-cta-title, .contrib-cta .cta-card-title { max-width: 22ch; }
+.nl-cta .cta-card-action, .contrib-cta .cta-card-action { align-self: auto; justify-self: center; }
+.nl-cta-form { width: min(520px, 100%); }
+.nl-cta-row { justify-content: center; }
+
+/* End of a brève, under the main card (partials/contribute-line.hbs): the standing invitation to tell a story,
+   one slim line in a hairline frame — present, never competing with the card above (18/10/2026). */
+.contribute-line { display: flex; justify-content: center; margin: calc(var(--space-section) * -0.55) var(--space-page) var(--space-section); }
+.contribute-line a {
+    display: inline-flex; align-items: baseline; gap: 0.6em;
+    padding: 0.7rem 1.6rem;
+    border: 1px solid var(--theme-border);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm); line-height: 1.3;
+    color: var(--theme-text-muted); text-decoration: none;
+    transition: border-color .2s, color .2s;
+}
+.contribute-line-go { color: var(--theme-text); font-weight: 500; }
+.contribute-line a:hover, .contribute-line a:focus-visible { border-color: var(--theme-text); color: var(--theme-text); }

@@ -1,0 +1,49 @@
+{{!< default}}
+{{!-- Template "Embarquement" — a campaign landing page (on-embarque: the page ads and posts send people to).
+      One screen, one goal: an email address. Linked from nowhere on the site, kept out of search.
+      Everything comes from the page in Ghost: the title, the text (the team's own words), the feature image
+      (the cut-out illustration, transparent PNG, standing on the page's bottom edge). Around the boat, a few
+      brèves' photos float (assets/js/landing.js). Members already on board get the gift story instead. --}}
+{{#contentFor "share-meta"}}<meta name="robots" content="noindex, follow">{{> "landing-member-redirect"}}{{/contentFor}}
+{{#post}}
+<div class="lp" data-landing>
+  <section class="lp-hero">
+    {{> "landing-floats"}}
+    <div class="lp-hero-text">
+      <h1 class="lp-title">{{title}}</h1>
+      {{#if html}}<div class="gh-content lp-text">{{content}}</div>{{/if}}
+      {{> "gift-story-card"}}
+    </div>
+    <div class="lp-hero-form">
+      {{> "landing-form" id="lp-top" button="Je récupère mes histoires"}}
+    </div>
+    {{> "landing-boat"}}
+  </section>
+
+  {{> "landing-inside"}}
+
+  {{!-- the reassurance, in the team's own words --}}
+  <section class="lp-sec lp-promise">
+    <span class="ds-eyebrow lp-eyebrow">Promis</span>
+    <ul class="lp-promises">
+      <li><strong>Gratuit.</strong> Laisse ton portefeuille là où il est.</li>
+      <li><strong>Pas de spam.</strong> Pas de pub pour agrandir ton 🍆</li>
+      <li><strong>Désinscription en un clic.</strong> Le bouton « Se désabonner » n'est pas planqué.</li>
+    </ul>
+    <div class="lp-end-form">
+      {{> "landing-form" id="lp-end" button="Je récupère mes histoires"}}
+    </div>
+  </section>
+
+  {{!-- rubber-stamp ink for the date stamps: a touch uneven at the edges --}}
+  <svg class="lp-sr" aria-hidden="true" focusable="false"><filter id="lp-ink" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="3" result="m"/>
+    <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.5" result="mask"/>
+    <feComposite in="d" in2="mask" operator="in"/>
+  </filter></svg>
+</div>
+{{/post}}
+
+{{> "landing-return"}}

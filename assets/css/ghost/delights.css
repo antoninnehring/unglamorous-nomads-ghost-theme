@@ -1,0 +1,27 @@
+/* Three small delights (assets/js/delights.js, 18/10/2026). Ink, stamps, paper — nothing loud. */
+
+/* Home, beside « Cette semaine »: the random brève, compact (stacked under it below the desktop width) */
+.hp-thisweek-row { display: flex; flex-direction: column; gap: var(--space-2); max-width: 420px; }
+.hp-thisweek-row .hp-thisweek { width: 100%; }
+.hp-random { grid-template-columns: 44px auto; align-items: center; }
+.hp-random .hp-thisweek-title { color: var(--theme-text-sub); }
+.hp-random .hp-random-die {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: var(--inner-radius); background: var(--theme-bg2); color: var(--theme-text-sub);
+}
+.hp-random .hp-random-die svg { width: 26px; height: 26px; transform: rotate(-8deg); transition: transform 0.42s cubic-bezier(.3,1.6,.5,1); }
+.hp-random:hover .hp-random-die { color: var(--color-accent); }
+.hp-random.is-rolling .hp-random-die svg { transform: rotate(352deg) scale(0.9); }
+@media (min-width: 1100px) {
+  .hp-thisweek-row { flex-direction: row; align-items: stretch; max-width: none; }
+  .hp-thisweek-row .hp-thisweek:not(.hp-random) { width: auto; flex: 0 1 420px; }
+  .hp-thisweek-row .hp-random { width: auto; flex: 0 0 auto; padding-right: var(--space-4); }
+}
+
+/* /breves/ hero: an orange line counting down to Tuesday morning, with a small dot that breathes */
+.next-breve { display: flex; align-items: center; white-space: pre; margin: var(--space-3) 0 0; font-size: var(--text-sm); font-weight: var(--weight-bold, 700); color: var(--color-accent); }
+.next-breve[hidden] { display: none; }
+.br-head .next-breve { justify-content: center; }
+.nb-dot { flex: none; margin-right: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: nb-blink 1.6s ease-in-out infinite; }
+@keyframes nb-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .nb-dot { animation: none; } }

@@ -1,0 +1,524 @@
+
+/* Global Header
+/* ---------------------------------------------------------- */
+
+.gh-head {
+    z-index: 100;
+    color: var(--theme-text);
+    padding: 0 var(--space-page);
+    font-size: var(--text-sm);
+    line-height: 1.3em;
+    background-color: transparent;       /* the paper is the dither canvas (.gh-head-dots) */
+    border-bottom: 0;                   /* the nav never draws a bottom rule, scrolled or not */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    transition: border-color var(--ease), transform 0.3s ease;
+    will-change: transform;
+}
+
+.gh-head a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.gh-head-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--head-h, 72px);
+}
+
+/* === Head right: actions grouped === */
+.gh-head-right {
+    display: flex;
+    align-items: center;
+}
+
+/* === Scroll state === */
+/* once scrolled: only a hairline appears — nothing resizes or hides */
+/* transparent at the very top of the page; the paper bar comes back once you scroll */
+.gh-head { transition: transform 0.3s ease; }
+.gh-head-hidden { transform: translateY(-100%); }
+
+/* === Progress bar === */
+.gh-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background-color: var(--color-accent);
+    z-index: 101;
+    transition: width 0.1s ease;
+}
+
+/* Brand
+/* ---------------------------------------------------------- */
+
+.gh-head-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.gh-head-logo {
+    display: block;
+    padding: 10px 0;
+    font-weight: var(--weight-bold);
+    font-size: var(--text-xs);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    line-height: 1.2em;
+}
+
+/* the round stamp is the nav's mark (partials/un-stamp.hbs): it takes the bar's colour, so it is light over a
+   photo hero, the category's ink on a brèves category page, the text colour everywhere else */
+.gh-head-logo { color: inherit; padding: 4px 0; }
+.gh-head-stamp {
+    width: 58px;
+    height: 58px;
+    transform: rotate(-8deg);
+    transition: transform 0.3s ease;
+}
+.gh-head-logo:hover .gh-head-stamp { transform: rotate(0deg); }
+@media (prefers-reduced-motion: reduce) { .gh-head-stamp { transition: none; } }
+
+/* Primary Navigation
+/* ---------------------------------------------------------- */
+
+.gh-head-menu {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gh-head-menu .nav {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    list-style: none;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+}
+
+.gh-head-menu .nav li {
+    margin: 0;
+    padding: 0;
+}
+
+.gh-head-menu .nav a {
+    display: inline-block;
+    padding: var(--space-2) 0;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--theme-text-sub);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: color var(--ease), background-size var(--ease);
+}
+.gh-head-menu .nav a:hover { color: var(--theme-text); }
+.gh-head-menu .nav-current a,
+/* under a section too: its sub-pages (Ghost adds nav-current-parent: /breves/de-toilettes/, /page/2/…)
+   and a story read inside it, found from the post's section tag in body_class (the designer, 17/10/2026) */
+.gh-head-menu .nav-current-parent a,
+.post-template.tag-breves .gh-head-menu .nav-breves a,
+.post-template.tag-essais .gh-head-menu .nav-essais a,
+.post-template.tag-guides .gh-head-menu .nav-guides a,
+.post-template.tag-livres .gh-head-menu .nav-livres a,
+.post-template.tag-podcast .gh-head-menu .nav-ecouter a {
+    color: var(--theme-text);
+    background-size: 100% 1.5px;   /* current page: thin underline */
+}
+
+/* Secondary Navigation / Actions
+/* ---------------------------------------------------------- */
+
+.gh-head-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* one rhythm for the whole row: 36px icon boxes 4px apart (18px icons → ~22px between glyphs),
+   and the Compte button sits the same visual distance from the last icon */
+.gh-head-actions-list {
+    display: inline-flex;
+    gap: var(--space-1);
+    align-items: center;
+}
+
+.gh-head-search {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* icon buttons (search, reading list, theme): same size, no background */
+.gh-head-actions a:not(.gh-button-cta),
+.gh-head-search button,
+.gh-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--theme-text-sub);
+    cursor: pointer;
+    transition: color var(--ease), background-color var(--ease);
+}
+.gh-head-actions a:not(.gh-button-cta):hover,
+.gh-head-search button:hover,
+.gh-theme-toggle:hover {
+    color: var(--theme-text);
+    background: var(--theme-bg2);
+}
+.gh-head-search button svg { width: 18px; height: 18px; }
+.gh-button-cta { margin-left: var(--space-2); }
+
+.gh-head-actions a svg {
+    height: 18px;
+    width: 18px;
+    fill: currentColor;
+}
+
+.gh-head-actions a:first-child svg {
+    margin-left: 0;
+}
+
+/* === Reading list link === */
+@media (min-width: 741px) {
+    .gh-head-actions .gh-readlist-link { margin: 0; padding: 0; }   /* readlist.css gives it a trailing margin meant for the old text link */
+}
+.gh-readlist-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* === Theme toggle === */
+.gh-theme-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Show sun in dark mode, moon in light mode */
+.gh-theme-icon-dark { display: block; }
+.gh-theme-icon-light { display: none; }
+[data-theme="dark"] .gh-theme-icon-dark { display: none; }
+[data-theme="dark"] .gh-theme-icon-light { display: block; }
+
+/* === Grain overlay === */
+.gh-grain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+}
+
+/* Mobile Menu Trigger
+/* ---------------------------------------------------------- */
+
+.gh-burger {
+    position: relative;
+    display: none;
+    cursor: pointer;
+    /* a real <button>: no browser chrome, and a 44px thumb target around the 24px icon
+       (padding out, negative margin back, so the icon stays exactly where it was) */
+    padding: 10px;
+    margin: -10px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+.gh-burger:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; border-radius: var(--radius); }
+
+.gh-burger-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+}
+
+.gh-burger-inner {
+    width: 100%;
+    height: 100%;
+}
+
+.gh-burger-box::before {
+    position: absolute;
+    display: block;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    margin: auto;
+    content: '';
+    width: 100%;
+    height: 2px;
+    background: currentcolor;
+    transition: transform 300ms cubic-bezier(.2,.6,.3,1), width 300ms cubic-bezier(.2,.6,.3,1);
+    will-change: transform, width;
+}
+
+.gh-burger-inner::before, .gh-burger-inner::after {
+    position: absolute;
+    display: block;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    margin: auto;
+    content: '';
+    width: 100%;
+    height: 2px;
+    background: currentcolor;
+    transition: transform 250ms cubic-bezier(.2,.7,.3,1), width 250ms cubic-bezier(.2,.7,.3,1);
+    will-change: transform, width;
+}
+
+.gh-burger-inner::before {
+    transform: translatey(-6px);
+}
+.gh-burger-inner::after {
+    transform: translatey(6px);
+}
+
+.gh-head-open .gh-burger-box::before {
+    width: 0;
+    transform: translatex(19px);
+}
+
+.gh-head-open .gh-burger-inner::before {
+    width: 26px;
+    transform: rotate(135deg);
+}
+
+.gh-head-open .gh-burger-inner::after {
+    width: 26px;
+    transform: rotate(-135deg);
+}
+
+/* Mobile Menu
+/* ---------------------------------------------------------- */
+
+@media (max-width: 740px) {
+    .gh-burger {
+        display: inline-block;
+    }
+    .gh-head-menu {
+        position: static;
+        transform: none;
+    }
+    #gh-head {
+        transition: all 0.4s ease-out;
+        overflow: hidden;
+    }
+    #gh-head .gh-head-inner {
+        height: 100%;
+        grid-template-columns: 1fr;
+    }
+    #gh-head .gh-head-brand {
+        position: relative;
+        z-index: 10;
+        grid-column-start: auto;
+        max-width: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        user-select: none;
+        width: 100%;
+    }
+    #gh-head .gh-head-logo {
+        font-size: var(--text-xs);
+    }
+    #gh-head .gh-head-stamp {
+        width: 46px;
+        height: 46px;
+    }
+    #gh-head .gh-head-menu {
+        align-self: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin: 0 0 2vh 0;
+        font-weight: var(--weight-regular);
+        font-size: var(--text-3xl);
+        line-height: 1.1em;
+    }
+    #gh-head .gh-head-menu .nav li {
+        margin: 5px 0;
+    }
+    #gh-head .gh-head-menu .nav a {
+        font-size: var(--font-bigger);
+        padding: 8px 0;
+    }
+    #gh-head .gh-head-menu .nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+    #gh-head .gh-head-actions {
+        padding: 20px 0;
+        justify-content: center;
+    }
+    /* Hide collapsed content */
+    #gh-head .gh-head-actions, #gh-head .gh-head-menu {
+        display: none;
+    }
+    /* Open the menu */
+    .gh-head-open {
+        overflow: hidden;
+        height: 100vh;
+        min-height: 100vh;
+        z-index: 99999;
+    }
+    .gh-head-open #gh-head {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 900;
+        overflow-y: hidden;
+        background-color: var(--theme-bg);
+        color: var(--theme-text) !important;
+        transform: none !important;
+    }
+    .gh-head-open #gh-head .gh-head-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+    .gh-head-open #gh-head .gh-head-actions, .gh-head-open #gh-head .gh-head-menu {
+        display: flex;
+        width: 100%;
+        flex-flow: row;
+        padding: 0;
+    }
+    .gh-head-open {
+        overflow: hidden !important;
+        height: 110vh !important;
+        width: 100vw !important;
+    }
+    .gh-head-open .gh-head-right {
+        flex-direction: column-reverse;
+        height: 100%;
+        justify-content: space-between;
+        padding: var(--margin) 0;
+    }
+    .gh-head-open .gh-head-actions {
+        width: 100vw;
+    }
+    .gh-head-open .gh-head-actions-list {
+        padding: var(--margin) 0;
+        width: 100%;
+        justify-content: space-between;
+    }
+    .gh-head-open .gh-button-cta {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 20px;
+    }
+    .gh-head-open .gh-head-menu .nav {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+
+@media (max-width: 600px) {
+    #gh-head .gh-head-menu {
+        font-size: 6vmin;
+    }
+}
+
+/* never a bottom rule on the nav */
+.gh-head { border-bottom: 0 !important; box-shadow: none; }
+
+/* author pages: the printed cover runs under the transparent nav, like the article hero */
+.author-template .gh-viewport { padding-top: 0; }
+
+/* the nav's paper, on every page and scroll state: solid behind the links, a halftone of
+   paper dots on the bottom strip that shrinks to nothing at the bar's edge (dither.js → headDissolve) */
+.gh-head-dots {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    height: var(--head-h, 72px);         /* never spills below the nav */
+    pointer-events: none;
+    z-index: -1;
+}
+.gh-head-open .gh-head-dots { display: none; }   /* mobile menu: full-screen solid paper */
+.gh-head-menu .nav a { white-space: nowrap; }   /* multi-word labels stay on one line */
+
+/* Above the burger the menu sits dead centre on the page, whatever the logo and the actions measure:
+   a 1fr | auto | 1fr grid keeps it centred and still can't let it run into either side */
+@media (min-width: 741px) {
+    .gh-head-inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;   /* 1fr keeps its content's width: centred while it fits, never overlapping */
+        column-gap: var(--space-4);
+    }
+    .gh-head-brand { justify-self: start; }
+    .gh-head-menu { position: static; transform: none; justify-self: center; }
+    .gh-head-right { justify-self: end; }
+}
+@media (min-width: 741px) and (max-width: 1320px) {
+    .gh-head-menu .nav { gap: clamp(1.2rem, 1.6vw, var(--space-5)); }
+}
+
+/* the header's side gutter follows the pages' (.lf, .pc, brèves): 60 → 32 below 980 → 16 below 740 */
+
+/* Articles with a hero photo: at the top the nav floats over the photo, no paper, light type.
+   The paper (the dots canvas) and the ink come back as soon as the page scrolls (.gh-scrolled). */
+.gh-head-dots { transition: opacity 0.3s ease; }
+.gh-head-logo img, .gh-head-menu .nav a, .gh-button-cta { transition: color 0.3s ease, background-color 0.3s ease, filter 0.3s ease; }
+.post-template:has(.gh-post-hero) .gh-head:not(.gh-scrolled):not(.gh-head-open) {
+    color: #F5F0EB;
+    background: linear-gradient(to bottom, rgba(20, 8, 8, 0.38), rgba(20, 8, 8, 0));   /* a faint scrim so light type reads on a bright sky */
+}
+.post-template:has(.gh-post-hero) .gh-head:not(.gh-scrolled):not(.gh-head-open) .gh-head-dots { opacity: 0; }
+.post-template:has(.gh-post-hero) .gh-head:not(.gh-scrolled):not(.gh-head-open) .gh-head-logo img { filter: brightness(0) invert(0.96); }
+.post-template:has(.gh-post-hero) .gh-head:not(.gh-scrolled):not(.gh-head-open) .gh-head-menu .nav a { color: rgba(245, 240, 235, 0.86); }
+.post-template:has(.gh-post-hero) .gh-head:not(.gh-scrolled):not(.gh-head-open) .gh-head-menu .nav a:hover { color: #FFFFFF; }
+/* .btn-secondary paints from the theme tokens (colour is !important there): flip the tokens instead */
+.post-template:has(.gh-post-hero) .gh-head:not(.gh-scrolled):not(.gh-head-open) .gh-button-cta { --theme-text: #F5F0EB; --theme-bg: #2B070B; --theme-text-sub: #FFFFFF; }
+.post-template:has(.gh-post-hero) .gh-head:not(.gh-scrolled):not(.gh-head-open) :is(.gh-head-actions a:not(.gh-button-cta), .gh-head-search button, .gh-theme-toggle) { color: rgba(245, 240, 235, 0.86); }
+.post-template:has(.gh-post-hero) .gh-head:not(.gh-scrolled):not(.gh-head-open) :is(.gh-head-actions a:not(.gh-button-cta), .gh-head-search button, .gh-theme-toggle):hover { color: #FFFFFF; background: rgba(245, 240, 235, 0.12); }
+
+/* Brèves category pages (breves-categorie.hbs): at the top the nav floats on the category's own
+   colour, no paper, in the category's bright ink — like the article hero. The paper comes back on
+   scroll. The category pair is lifted to <body> so the colour also runs under the transparent bar. */
+body:has(.br-page-cat[data-cat="dangoisse"])     { --cat-fg: var(--color-dangoisse);     --cat-bg: var(--color-dangoisse-bg); }
+body:has(.br-page-cat[data-cat="de-rencontres"]) { --cat-fg: var(--color-de-rencontres); --cat-bg: var(--color-de-rencontres-bg); }
+body:has(.br-page-cat[data-cat="de-toilettes"])  { --cat-fg: var(--color-de-toilettes);  --cat-bg: var(--color-de-toilettes-bg); }
+body:has(.br-page-cat[data-cat="de-coeur"])      { --cat-fg: var(--color-de-coeur);      --cat-bg: var(--color-de-coeur-bg); }
+body:has(.br-page-cat) .gh-viewport { background: var(--cat-bg); }
+body:has(.br-page-cat) .gh-head:not(.gh-scrolled):not(.gh-head-open) { color: var(--cat-fg); background: transparent; }
+body:has(.br-page-cat) .gh-head:not(.gh-scrolled):not(.gh-head-open) .gh-head-dots { opacity: 0; }
+body:has(.br-page-cat) .gh-head:not(.gh-scrolled):not(.gh-head-open) .gh-head-logo img { filter: brightness(0) invert(0.96); }
+body:has(.br-page-cat) .gh-head:not(.gh-scrolled):not(.gh-head-open) .gh-head-menu .nav a { color: color-mix(in srgb, var(--cat-fg) 88%, transparent); }
+body:has(.br-page-cat) .gh-head:not(.gh-scrolled):not(.gh-head-open) .gh-head-menu .nav a:hover,
+body:has(.br-page-cat) .gh-head:not(.gh-scrolled):not(.gh-head-open) .nav-current-parent a { color: var(--cat-fg); }
+body:has(.br-page-cat) .gh-head:not(.gh-scrolled):not(.gh-head-open) .gh-button-cta { --theme-text: var(--cat-fg); --theme-bg: var(--cat-bg); --theme-text-sub: var(--cat-fg); }
+body:has(.br-page-cat) .gh-head:not(.gh-scrolled):not(.gh-head-open) :is(.gh-head-actions a:not(.gh-button-cta), .gh-head-search button, .gh-theme-toggle) { color: color-mix(in srgb, var(--cat-fg) 88%, transparent); }
+body:has(.br-page-cat) .gh-head:not(.gh-scrolled):not(.gh-head-open) :is(.gh-head-actions a:not(.gh-button-cta), .gh-head-search button, .gh-theme-toggle):hover { color: var(--cat-fg); background: color-mix(in srgb, var(--cat-fg) 12%, transparent); }

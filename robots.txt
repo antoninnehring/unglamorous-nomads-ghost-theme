@@ -1,0 +1,33 @@
+User-agent: *
+Disallow: /ghost/
+Disallow: /p/
+Disallow: /email/
+Disallow: /r/
+Disallow: /members/
+Disallow: /webmentions/receive/
+Disallow: /*?action=
+Allow: /
+
+# AI assistants and answer engines are welcome to read and cite the stories:
+# being found and quoted there is part of how readers discover the site.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: CCBot
+Disallow: /ghost/
+Disallow: /p/
+Disallow: /email/
+Disallow: /r/
+Disallow: /members/
+Allow: /
+
+# robots.txt is served as a plain file: Ghost does not fill {{…}} in it, so the address is written out
+Sitemap: https://unglamorousnomads.com/sitemap.xml

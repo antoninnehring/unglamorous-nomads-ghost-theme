@@ -1,0 +1,8 @@
+{{!-- One way into the club on the Explorateur welcome page: a tag, as Ghost describes it.
+      breves=true: a brèves category — "Brèves de rencontres", on its /breves/<slug>/ page. --}}
+{{#get "tags" filter=filter limit="1"}}{{#foreach tags}}
+<a class="wb-door" href="{{#if ../../breves}}{{@site.url}}/breves/{{slug}}/{{else}}{{url}}{{/if}}">
+  <span class="wb-door-name">{{#if ../../breves}}Brèves {{/if}}{{name}}</span>
+  <span class="wb-door-desc">{{#if meta_description}}{{meta_description}}{{else}}{{description}}{{/if}}</span>
+</a>
+{{/foreach}}{{/get}}

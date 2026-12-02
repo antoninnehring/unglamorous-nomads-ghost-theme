@@ -1,0 +1,33 @@
+{{!-- Page 1: the six latest as a bento, the rest in a grid. Later pages: grid only. --}}
+{{#is "paged"}}
+  <section class="br-grid-wrap">
+    <div class="br-grid">
+      {{#foreach posts}}{{> "breve-card"}}{{/foreach}}
+    </div>
+  </section>
+{{else}}
+  {{#foreach posts limit="1"}}
+  <section class="br-lead">{{> "breve-card" big=true}}</section>
+  {{/foreach}}
+  {{#foreach posts from="2" limit="1"}}
+  <section class="br-bento" aria-label="Les dernières brèves">
+    {{#foreach ../posts from="2" limit="6"}}{{> "breve-card"}}{{/foreach}}
+  </section>
+  {{/foreach}}
+  {{#foreach posts from="8" limit="1"}}
+  <section class="br-grid-wrap">
+    <h2 class="br-grid-title">Plus de brèves</h2>
+    <div class="br-grid">
+      {{#foreach ../posts from="8"}}{{> "breve-card"}}{{/foreach}}
+    </div>
+  </section>
+  {{/foreach}}
+{{/is}}
+
+{{#if pagination.pages}}
+<nav class="br-pages">
+  {{#if pagination.prev}}<a class="btn btn-outline btn-sm" href="{{page_url pagination.prev}}">← Plus récentes</a>{{/if}}
+  <span class="br-pages-at">Page {{pagination.page}} / {{pagination.pages}}</span>
+  {{#if pagination.next}}<a class="btn btn-secondary btn-sm" href="{{page_url pagination.next}}">Plus anciennes →</a>{{/if}}
+</nav>
+{{/if}}

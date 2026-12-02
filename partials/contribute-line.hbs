@@ -1,0 +1,5 @@
+{{!-- Under the end-of-brève card, for visitors and free members (an explorer gets the full call to tell a story):
+      one slim line in a hairline frame, so the main ask keeps the room (the editor 17/10, the designer 18/10/2026: « slim and light »). --}}
+{{#unless @member.paid}}
+<p class="contribute-line"><a href="/contribuer/{{#foreach tags from="2" limit="1"}}#g={{slug}}{{/foreach}}" data-track="contribuer-line">Une histoire à raconter&nbsp;? <span class="contribute-line-go">Contribuer <span aria-hidden="true">→</span></span></a></p>
+{{/unless}}

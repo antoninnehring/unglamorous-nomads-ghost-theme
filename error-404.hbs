@@ -1,0 +1,37 @@
+{{!< default}}
+
+{{!-- 404 : the numbers are filled with « Est-ce que tu es heureuse ? » (Salar d'Uyuni) and the editor, cut out of the
+     same photo, stands in front of them blowing bubbles (error404.js: parallax + bubbles that dodge the cursor). --}}
+<section class="e404">
+    <div class="e404-stage" style="--e404-photo: url({{asset "images/404-photo.jpg"}})">
+        <h1 class="e404-num" aria-label="Erreur 404">404</h1>
+        <img class="e404-figure" src="{{asset "images/404-figure.webp"}}" alt="" width="593" height="1531">
+    </div>
+    <canvas class="e404-bubbles" aria-hidden="true"></canvas>
+    <div class="e404-text">
+        <p class="gh-error-description">Cette page s'est envolée.</p>
+        <p class="gh-error-sub">Elle n'existe pas ou a été déplacée. Autant explorer.</p>
+        <div class="gh-error-actions">
+            <a href="/tag/breves/" class="btn btn-outline gh-error-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Découvrir les brèves
+            </a>
+            <a href="{{@site.url}}" class="btn btn-outline gh-error-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Retour à l'accueil
+            </a>
+        </div>
+    </div>
+</section>
+
+{{!-- Suggestions --}}
+<section class="gh-error-suggestions">
+    <h2 class="gh-error-suggest-title">Tant que tu es là…</h2>
+    <div class="gh-error-cards">
+        {{#get "posts" limit="3" filter="tag:breves+tag:-hidden" order="published_at desc" include="tags,authors"}}
+            {{#foreach posts}}
+                {{> "card"}}
+            {{/foreach}}
+        {{/get}}
+    </div>
+</section>

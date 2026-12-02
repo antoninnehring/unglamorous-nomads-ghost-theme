@@ -1,0 +1,32 @@
+{{!< default}}
+{{!-- Template "Campagne" — a campaign page the editor runs entirely from the Ghost editor (the designer, 27/10/2026).
+      Pick it in the page's settings (Template › Campagne). Linked from nowhere unless she links it; kept out of search.
+      - Title: the page's title. Subtitle (optional): the page's excerpt. Illustration: the page's feature image (a
+        cut-out, transparent PNG, standing on the hero's bottom edge; none, no illustration). Brèves' photos float around.
+      - The page's content sits in the hero: her words, and Ghost's « Signup » card for the form (its button, small
+        print, success message are hers; no Signup card → our form). « Ton histoire à finir » goes just above the form.
+      - Below, automatic: « Ce qu'il y a dedans » (brèves, quotes, faces, counts) — the internal tag #sans-extras removes it.
+      - Every signup form here boards instantly: onto the story in the link (?histoire=), else the one the reader came
+        from; no story → the welcome page « Bienvenue à bord ». Sign-ups labelled with the page's slug. --}}
+{{#contentFor "share-meta"}}<meta name="robots" content="noindex, follow">{{> "landing-member-redirect"}}{{/contentFor}}
+{{#post}}
+<div class="lp lp-campaign" data-landing data-campaign="{{slug}}">
+  <section class="lp-hero">
+    {{> "landing-floats"}}
+    <div class="lp-hero-text">
+      <h1 class="lp-title">{{title}}</h1>
+      {{#if custom_excerpt}}<p class="lp-campaign-lead">{{custom_excerpt}}</p>{{/if}}
+      {{#if html}}<div class="gh-content lp-text">{{content}}</div>{{/if}}
+      {{> "gift-story-card"}}
+    </div>
+    {{#match html "~" "kg-signup-card"}}{{else}}
+    <div class="lp-hero-form">
+      {{> "landing-form" id="lp-top" button="Je récupère mes histoires"}}
+    </div>
+    {{/match}}
+    {{> "landing-boat"}}
+  </section>
+  {{#has tag="#sans-extras"}}{{else}}{{> "landing-inside"}}{{/has}}
+</div>
+{{/post}}
+{{> "landing-return"}}

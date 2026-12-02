@@ -1,0 +1,185 @@
+/* Reset
+/* ---------------------------------------------------------- */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: clip;
+    overflow-y: scroll;         /* the page scrolls here, scrollbar always shown (no layout jump) */
+    font-size: 62.5%;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    touch-action: manipulation;
+    /* iOS inflates text on its own when a phone turns to landscape; keep the size we set
+       (the reader's own text-size setting still applies: 62.5% is relative to it) */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    color: var(--color-darkest);
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-base);
+    line-height: 1.6em;
+    font-weight: var(--weight-regular);
+    font-style: normal;
+    background: var(--color-white);
+    scroll-behavior: smooth;
+    overflow-x: clip;           /* safety net: nothing can make the page scroll sideways. Never overflow-y here:
+                                   it turns body into a scroll box that never scrolls, and position: sticky dies */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Keyboard focus styles */
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+p, ul, ol, li, dl, dd, hr, pre, form, table, video, figure, figcaption, blockquote {
+    margin: 0;
+    padding: 0;
+}
+
+ul[class], ol[class] {
+    padding: 0;
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+input, button, select, textarea {
+    font: inherit;
+    -webkit-appearance: none;
+}
+
+fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+label {
+    display: block;
+    font-size: 0.9em;
+    font-weight: var(--weight-bold);
+}
+
+hr {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 1px;
+    border: 0;
+    border-top: 1px solid currentcolor;
+    opacity: 0.2;
+}
+
+/* selected text: orange on the darkest ink */
+::selection {
+    text-shadow: none;
+    background: var(--color-ink);
+    color: var(--color-accent);
+}
+[data-theme="dark"] ::selection { background: #120C0B; }   /* darker than the dark page, so it still reads */
+
+mark {
+    background-color: #fdffb6;
+}
+
+small {
+    font-size: 80%;
+}
+
+sub, sup {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+}
+sup {
+    top: -0.5em;
+}
+sub {
+    bottom: -0.25em;
+}
+
+ul:not([class]) li + li {
+    margin-top: 0.6em;
+}
+
+a:not([class]) {
+    color: var(--color-primary);
+    text-decoration-skip-ink: auto;
+}
+
+:where(a[class]) {
+    color: inherit;
+    text-decoration: none;
+    transition: 0.4s ease;
+}
+
+:where(a[class]):hover {
+    transition: 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    line-height: 1.15em;
+    font-weight: var(--weight-bold);
+}
+
+h1 {
+    font-size: var(--text-4xl);
+    letter-spacing: -0.5px;
+}
+@media (max-width: 500px) {
+    h1 {
+        font-size: var(--text-2xl);
+    }
+}
+
+h2 {
+    font-size: var(--text-3xl);
+}
+
+h3 {
+    font-size: var(--text-2xl);
+}
+@media (max-width: 500px) {
+    h3 {
+        font-size: var(--text-md);
+    }
+}
+
+h4 {
+    font-size: var(--text-2xl);
+}
+
+h5 {
+    font-size: var(--text-xl);
+}
+
+h6 {
+    font-size: var(--text-xl);
+}
+
+/* Remove all animations and transitions for people that prefer not to see them */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+

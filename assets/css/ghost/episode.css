@@ -1,0 +1,90 @@
+/* An audio episode (partials/episode.hbs, assets/js/episode.js). The page is the player: centred, big,
+   its controls first. Behind it, faint, the hero photo of the brève it reads, fading into the page. */
+.ep {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(var(--space-8) * 1.5) var(--space-4) var(--space-7);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* the brève's photo: barely there, then the page takes over */
+.ep-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+.ep-bg.is-in { opacity: 1; }
+.ep-bg picture, .ep-bg img { display: block; width: 100%; height: 100%; }
+.ep-bg img { object-fit: cover; object-position: center 40%; opacity: .3; filter: saturate(.75); }
+.ep-bg::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(140% 95% at 50% 40%, color-mix(in srgb, var(--theme-bg) 35%, transparent) 0%, var(--theme-bg) 92%),
+                linear-gradient(to bottom, transparent 60%, var(--theme-bg) 100%);
+}
+
+.ep-main { width: min(100%, 640px); margin: 0 auto; text-align: center; }
+.ep-kicker { display: block; margin-bottom: var(--space-4); font-family: var(--font-serif); font-style: italic; font-size: var(--text-lg); color: var(--theme-text-muted); }
+.ep-title { margin: 0; font-family: var(--font-sans-serif); font-weight: var(--weight-bold); font-size: clamp(3.2rem, 6vw, 5.6rem); line-height: 1.02; letter-spacing: -0.02em; color: var(--theme-text); text-wrap: balance; }
+.ep-by { margin: var(--space-3) 0 0; font-family: var(--font-sans-serif); font-size: var(--text-sm); color: var(--theme-text-sub); }
+
+/* the player */
+.ep-player { margin-top: var(--space-8); }
+.ep-track { position: relative; height: 28px; cursor: pointer; touch-action: none; outline: none; }
+.ep-track::before, .ep-fill { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; }
+.ep-track::before { background: color-mix(in srgb, var(--theme-text) 16%, transparent); }
+.ep-fill { background: var(--theme-text); transform-origin: left center; transform: scaleX(0); }
+.ep-knob { position: absolute; top: 50%; left: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--theme-text); transform: scale(0); transition: transform .15s ease; }
+.ep.is-playing .ep-knob, .ep.is-seeking .ep-knob, .ep-track:hover .ep-knob, .ep-track:focus-visible .ep-knob { transform: scale(1); }
+.ep-track:focus-visible::before { box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-text) 25%, transparent); }
+.ep-times { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-1); font-family: var(--font-sans-serif); font-size: var(--text-xs); font-variant-numeric: tabular-nums; color: var(--theme-text-muted); }
+
+.ep-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-4); }
+.ep-controls button, .ep-speed { display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none; color: var(--theme-text); cursor: pointer; font-family: var(--font-sans-serif); }
+.ep-play { width: 88px; height: 88px; border-radius: 50%; background: var(--theme-text) !important; color: var(--theme-bg) !important; transition: transform .15s ease; }
+.ep-play:hover { transform: scale(1.04); }
+.ep-play:active { transform: scale(.97); }
+.ep-play svg { width: 36px; height: 36px; }
+.ep-ic-play { margin-left: 4px; }
+.ep-ic-pause, .ep.is-playing .ep-ic-play { display: none; }
+.ep.is-playing .ep-ic-pause { display: block; }
+.ep-skip { position: relative; width: 52px; height: 52px; border-radius: 50%; }
+.ep-skip svg { width: 40px; height: 40px; }
+.ep-skip span { position: absolute; font-size: 1.1rem; font-weight: var(--weight-bold); padding-top: 2px; }
+.ep-skip:hover { background: color-mix(in srgb, var(--theme-text) 8%, transparent) !important; }
+.ep-speed { min-width: 48px; height: 28px; padding: 0 var(--space-2) !important; border: 1px solid var(--theme-border) !important; border-radius: var(--radius); background: none; color: var(--theme-text-sub); font-size: var(--text-xs); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; cursor: pointer; }
+.ep-speed:hover { color: var(--theme-text); border-color: var(--theme-text-muted) !important; }
+/* a locked episode: the transport is there, greyed; only ⏮ ⏭ work */
+.ep.is-locked .ep-track { cursor: default; opacity: .4; }
+.ep.is-locked .ep-times { visibility: hidden; }
+.ep-controls button:disabled { opacity: .3; cursor: default; transform: none; }
+.ep-controls button:disabled:hover { background: none !important; }
+.ep.is-locked .ep-play:disabled { opacity: 1; background: color-mix(in srgb, var(--theme-text) 14%, transparent) !important; color: var(--theme-text) !important; }
+.ep-ic-lock, .ep.is-locked .ep-ic-play { display: none; }
+.ep.is-locked .ep-ic-lock { display: block; width: 26px; height: 26px; opacity: .7; }
+.ep.is-locked .ep-locked { margin-top: var(--space-6); }
+
+/* previous / next episode: the player's own ⏮ ⏭, either side of the transport */
+.ep-step { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--theme-text); }
+.ep-step svg { width: 26px; height: 26px; }
+.ep-step:hover { background: color-mix(in srgb, var(--theme-text) 8%, transparent); }
+.ep-step.is-off { opacity: .22; }
+
+.ep-note { margin: var(--space-6) 0 0; font-family: var(--font-sans-serif); font-size: var(--text-sm); color: var(--theme-text-sub); }
+.ep-note a, .ep-extrait-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ep-locked { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); margin-top: var(--space-7); font-family: var(--font-sans-serif); color: var(--theme-text-sub); }
+.ep-locked p { margin: 0; font-size: var(--text-base); }
+.ep-extrait-link { font-size: var(--text-sm); }
+
+.ep-read { display: inline-flex; gap: var(--space-2); margin-top: var(--space-7); font-family: var(--font-serif); font-style: italic; font-size: var(--text-lg); color: var(--theme-text); text-decoration: none; }
+.ep-read[hidden] { display: inline-flex; visibility: hidden; }   /* its line is kept while the brève loads: nothing jumps when it appears */
+.ep-read span { transition: transform .18s ease; }
+.ep-read:hover span { transform: translateX(3px); }
+
+@media (max-width: 600px) {
+    .ep-controls { gap: var(--space-2); }
+    .ep-skip { width: 46px; height: 46px; }
+    .ep-skip svg { width: 36px; height: 36px; }
+    .ep-play { width: 76px; height: 76px; }
+}

@@ -1,0 +1,197 @@
+/* Design tokens — single source of truth
+/* Documented live at /design-system/ (design-system.hbs).
+/* Use these tokens; never hard-code sizes, colours or radii in components.
+/* ---------------------------------------------------------- */
+
+:root {
+    --head-h: 72px;          /* top nav bar height */
+    /* === Theme colours (light mode default) === */
+    --theme-bg: #F5F0EB;
+    --theme-bg2: #EDE5DF;
+    --theme-border: #D5CBC5;
+    --theme-line-subtle: #E8E1DC;
+    --theme-text: #2B070B;
+    --theme-text-sub: #5E4242;
+    --theme-text-muted: #72645C;   /* meta, captions: 5.0:1 on paper (was #8A7D75, 3.5:1 — under WCAG AA for small text) */
+
+    /* === Brand / functional === */
+    --color-accent: #E46B3E;          /* CTAs, links, active states */
+    --color-hat: #FF5500;             /* Explorateur (premium) only */
+    --color-hat-btn: #CC4400;         /* the hat under white button text: 4.8:1 (#FF5500 is 3.2, below AA) */
+    --color-on-accent: #FFFFFF;       /* text on accent / hat */
+    --color-ink: #2B070B;             /* text on artwork — same in both themes */
+    --color-success: #80B912;
+    --color-error: #F05230;
+
+    /* === Category colours (bg = surface, fg = text/accent on it) === */
+    --color-dangoisse-bg: #0B1602;
+    --color-dangoisse: #5BFF8B;
+    --color-de-coeur-bg: #A1151D;   /* a true red — was #990033, a magenta that printed pink; #A3161E read 4.48:1 on its pink chip, under AA */
+    --color-de-coeur: #FFB1A2;      /* warm coral, not pastel pink (was #FFB5B6) */
+    --color-de-toilettes-bg: #5D3B00;
+    --color-de-toilettes: #FFE8B9;
+    --color-de-rencontres-bg: #141A4A;   /* deep indigo: its own family, next to the periwinkle — was #3F1318, too close to the house ink and to de cœur */
+    --color-de-rencontres: #8B9FFF;
+
+    --tint-angoisse: #E0EDE8;
+    --tint-coeur: #EFE0DD;
+    --tint-toilettes: #EDE9D9;
+    --tint-rencontres: #E0E2ED;
+
+    /* === Typography === */
+    --font-sans-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+    --font-serif: "Instrument Serif", Georgia, Times, serif;   /* one weight only (400): never ask it for bold */
+    --font-mono: Menlo, Courier, monospace;
+    --font-cond: "Oswald", "Arial Narrow", sans-serif;   /* condensed: stamps, prices */
+
+    /* Weights actually loaded from Google Fonts: 100, 400, 600, 800 */
+    --weight-light: 100;
+    --weight-regular: 400;
+    --weight-medium: 600;
+    --weight-bold: 800;
+
+    /* Type scale (html is 62.5%, so 1rem = 10px) */
+    --text-2xs: 1rem;      /* 10 — eyebrows, tags */
+    --text-xs: 1.2rem;     /* 12 — meta, captions */
+    --text-sm: 1.4rem;     /* 14 — UI, buttons, nav */
+    --text-base: 1.6rem;   /* 16 — body */
+    --text-md: 1.8rem;     /* 18 — lead, serif body */
+    --text-lg: 2rem;       /* 20 — card titles */
+    --text-xl: 2.4rem;     /* 24 — small headings */
+    --text-2xl: 3.2rem;    /* 32 — h3 */
+    --text-3xl: 4rem;      /* 40 — section title (h2) */
+    --text-4xl: 5.6rem;    /* 56 — large section title */
+    --text-5xl: 7.2rem;    /* 72 */
+    --text-display: 9.6rem;/* 96 — hero */
+    --text-mega: 12rem;    /* 120 — one statement per page */
+
+    --leading-tight: 1;
+    --leading-snug: 1.15;
+    --leading-normal: 1.6;
+    --tracking-caps: 0.3em;  /* uppercase eyebrows */
+
+    /* === Spacing === */
+    --space-1: 0.4rem;   /* 4 */
+    --space-2: 0.8rem;   /* 8 */
+    --space-3: 1.2rem;   /* 12 */
+    --space-4: 1.6rem;   /* 16 */
+    --space-5: 2.4rem;   /* 24 */
+    --space-6: 3.2rem;   /* 32 */
+    --space-7: 4.8rem;   /* 48 */
+    --space-8: 6.4rem;   /* 64 */
+    --space-section: 8rem;  /* vertical section padding */
+    /* shadows: solid offsets only, never a blur — faint ink cast, like a print pulled off the page */
+    --shadow-ink: rgba(43, 7, 11, 0.16);
+    --shadow-sm: 0 0 0 transparent;   /* no cast shadows anywhere — but a valid shadow, so lists like `0 0 0 1px x, var(--shadow-sm)` keep working */
+    --shadow-md: 0 0 0 transparent;
+    --shadow-lg: 0 0 0 transparent;
+    --stamp-line-sm: 1.8px;  /* line weight of the small stamps (card seal, club note), whatever their size */
+    --space-page: 6rem;     /* horizontal page padding — the one gutter nav, content and footer share */
+
+    /* === Shape === */
+    --radius: 4px;          /* buttons, inputs, small surfaces */
+    --radius-card: 14px;    /* photo cards */
+    --radius-pill: 999px;   /* pills, chips */
+    --radius-round: 50%;    /* avatars, icon buttons */
+    --border: 1px solid var(--theme-border);
+    --border-subtle: 1px solid var(--theme-line-subtle);
+
+    /* === Motion === */
+    --ease: 0.2s ease;
+
+    /* === Breakpoints (reference only — CSS vars can't be used in @media) ===
+       Three layouts: phone ≤ 740 · tablet 741–1099 · desktop ≥ 1100. Tablets keep the desktop's
+       two-column structures (tuned, not collapsed); only phones go single column.
+       Between 741 and 1279 the gutter, section rhythm and big type sizes are fluid (see below). */
+    --xlarge: 1680px;
+    --large: 1280px;
+    --desktop: 1100px;
+    --small: 740px;
+    --xsmall: 480px;
+
+    /* === Legacy aliases — kept so older rules resolve to the scale === */
+    --color-darkest: #2B070B;
+    --color-dark: #5E4242;
+    --color-light: #BEB2B2;
+    --color-lightest: #EAE6E6;
+    --color-ultralight: #F3F1F1;
+    --color-blanc: #F8F7F7;
+    --color-desaturate: #DDDDDD;
+    --color-desaturate-hard: #888888;
+    --color-primary: var(--color-accent);
+    --color-base: #131313;
+    --color-border: var(--theme-border);
+    --color-bg: var(--theme-bg2);
+
+    --font-light: var(--weight-light);
+    --font-normal: var(--weight-regular);
+    --font-medium: var(--weight-medium);
+    --font-bold: var(--weight-bold);
+
+    --font-smallest: var(--text-2xs);
+    --font-small: var(--text-xs);
+    --font-body: var(--text-base);
+    --font-moyen: var(--text-md);
+    --font-big: var(--text-xl);
+    --font-semibig: var(--text-xl);
+    --font-bigger: var(--text-2xl);
+    --font-mibig: var(--text-4xl);
+    --font-biggest: var(--text-5xl);
+    --font-massive: var(--text-display);
+
+    --height: 4rem;
+    --margin: var(--space-6);
+    --gap: var(--space-4);
+}
+
+/* === Dark mode === */
+[data-theme="dark"] {
+    --theme-bg: #2C2522;
+    --shadow-ink: rgba(0, 0, 0, 0.35);
+    --theme-bg2: #352C29;
+    --theme-border: #3D342F;
+    --theme-line-subtle: #342C29;
+    --theme-text: #BAAFAB;
+    --theme-text-sub: #AA9D97;    /* body text in articles, leads: 5.7:1 (was #8A7D75, 3.8:1) */
+    --theme-text-muted: #A0938C;  /* meta, captions: 5.1:1 on bg, 4.6:1 on bg2 (was #7D6F69, 3.1:1) */
+
+    --tint-angoisse: #222C29;
+    --tint-coeur: #2E2221;
+    --tint-toilettes: #2C2B22;
+    --tint-rencontres: #22242C;
+
+    /* legacy aliases */
+    --color-blanc: #2C2522;
+    --color-lightest: #352C29;
+    --color-ultralight: #352C29;
+    --color-darkest: #F5F0EB;
+    --color-dark: #BAAFAB;
+    --color-light: #584A45;
+}
+
+/* The page gutter shrinks with the screen, and it is the only gutter: the nav, the content and the
+   footer all read --space-page, so their edges line up at every width by construction. */
+/* Tablet band (741–1279): the gutter, the section rhythm and the big type sizes grow with the screen,
+   from the tablet value at 740 to the desktop value at 1280, instead of jumping at one breakpoint.
+   Each is  value(740) + slope × (100vw − 740px), written as  a·vw + b  and clamped to both ends.
+   Phones (≤740) and wide screens (≥1280) keep their fixed values. */
+@media (min-width: 741px) and (max-width: 1279px) {
+    :root {
+        --space-page: clamp(3.2rem, 5.185vw - 0.637rem, 6rem);      /* 32 → 60 */
+        --space-section: clamp(6.4rem, 2.963vw + 4.207rem, 8rem);   /* 64 → 80 */
+        --text-3xl: clamp(3.6rem, 0.741vw + 3.052rem, 4rem);        /* 36 → 40 */
+        --text-4xl: clamp(4.4rem, 2.222vw + 2.756rem, 5.6rem);      /* 44 → 56 */
+        --text-5xl: clamp(5.2rem, 3.704vw + 2.459rem, 7.2rem);      /* 52 → 72 */
+        --text-display: clamp(6.4rem, 5.926vw + 2.015rem, 9.6rem);  /* 64 → 96 */
+        --text-mega: clamp(7.2rem, 8.889vw + 0.613rem, 12rem);      /* 72 → 120 */
+    }
+}
+@media (max-width: 740px) { :root { --space-page: var(--space-4); } }
+/* Wide screens: past 1720px (1600 of content + two 60px gutters) the content stops growing and the
+   gutter takes the rest, so the nav, every section and the footer keep one shared edge instead of the
+   nav and footer running to the screen's corners while the feeds stop at 1600. */
+@media (min-width: 1721px) { :root { --space-page: calc((100vw - 160rem) / 2); } }
+
+/* Instrument Serif ships a single weight. Without this, any bold on a serif element makes the
+   browser smear a fake bold over it. */
+:root { font-synthesis: style; }

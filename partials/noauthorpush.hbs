@@ -1,0 +1,4 @@
+{{!-- Wraps the theme's own pushes (post.hbs: {{#> noauthorpush}}…{{/noauthorpush}}). When the author put a push of their
+      own in the story — a Header, Call to action, Bookmark, Product or Signup card — the theme's pushes step back:
+      nothing of ours is shown (the designer, 19/10/2026). The share card, the paywall, related stories and comments stay. --}}
+{{#match html "~" "kg-header-card"}}{{else match html "~" "kg-cta-card"}}{{else match html "~" "kg-bookmark-card"}}{{else match html "~" "kg-product-card"}}{{else match html "~" "kg-signup-card"}}{{else}}{{> @partial-block}}{{/match}}

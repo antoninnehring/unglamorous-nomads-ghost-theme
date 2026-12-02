@@ -1,0 +1,59 @@
+{{#if @custom.upsell_sell}}
+    {{> "edition"}}
+{{/if}}
+
+<footer class="gh-foot">
+    <div class="gh-container gh-foot-brand">
+        {{#if @site.logo}}<a href="{{@site.url}}" class="gh-foot-logo"><img src="{{@site.logo}}" alt="{{@site.title}}"></a>{{/if}}
+        <ul>
+            {{#if @member}}
+            <li><a href="#/portal/account" data-portal="account">Mon compte</a></li>
+            <li><a href="/liste-de-lecture/">Ma liste de lecture</a></li>
+            <li><a href="javascript:" data-members-signout>Se déconnecter</a></li>
+            {{else}}
+            <li><a href="/#/portal/signup">S'inscrire</a></li>
+            <li><a href="/#/portal/signin">Se connecter</a></li>
+            {{/if}}
+        </ul>
+        {{!-- the app and the notifications, two quiet buttons side by side (pwa.js). "Installer l'appli" shows
+             on phones and tablets only, and goes once the app is installed or open --}}
+        <div class="gh-foot-app">
+            <button type="button" class="btn btn-outline btn-sm gh-foot-btn gh-foot-install" id="pwa-install-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                Installer l'appli
+            </button>
+            <button type="button" class="btn btn-outline btn-sm gh-foot-btn" id="pwa-notif-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                <span>Notifications</span>
+            </button>
+            <p id="pwa-install-hint" class="pwa-hint" role="status" hidden></p>
+            <p id="pwa-notif-hint" class="pwa-hint" role="status" hidden></p>
+        </div>
+        <p class="gh-foot-legal"><span>©{{date format="YYYY"}}</span> · <span>website by <a href="https://nehring.work/">antonin</a></span></p>
+    </div>
+    {{!-- both link columns come from Ghost (Settings › Navigation): what there is to read is the main
+         menu, the rest (L'équipage: À propos, Les auteurs, Contribuer, Confidentialité) the secondary navigation --}}
+    <div class="gh-container">
+        <h2>Lire</h2>
+        <div class="gh-foot-menu">
+            {{navigation}}
+        </div>
+    </div>
+    <div class="gh-container">
+        <h2>L'équipage</h2>
+        <div class="gh-foot-menu">
+            {{navigation type="secondary"}}
+        </div>
+    </div>
+    <div class="gh-container">
+        <h2>Suivre</h2>
+        <ul>
+            {{!-- accounts come from settings: Facebook from Ghost (Settings › General › Social accounts),
+                 the others from the theme settings (Design › Site-wide) --}}
+            {{#if @custom.instagram_url}}<li><a href="{{@custom.instagram_url}}">Instagram</a></li>{{/if}}
+            {{#if @site.facebook}}<li><a href="{{social_url type="facebook"}}">Facebook</a></li>{{/if}}
+            {{#if @custom.youtube_url}}<li><a href="{{@custom.youtube_url}}">Youtube</a></li>{{/if}}
+            {{#if @custom.tiktok_url}}<li><a href="{{@custom.tiktok_url}}">TikTok</a></li>{{/if}}
+        </ul>
+    </div>
+</footer>

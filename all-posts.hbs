@@ -1,0 +1,24 @@
+{{!< default}}
+<div class="gh-page">
+    <div class="gh-container">
+        <div class="gh-page-head gh-postfeed-header">
+            <span>
+                <h1>Toutes les publications</h1>
+            </span>
+            <span>
+                {{search}}
+            </span>
+            
+        </div>  
+        <div class="gh-postfeed gh-feedall">
+            {{!-- Ghost 6 caps {{#get}} at 100 (limit="all" is gone): two pages, up to 200 posts --}}
+            {{#get "posts" limit="100" page="1" include="tags,authors" filter="tag:-english+tag:-podcast+tag:-hidden"}}
+                {{#foreach posts}}{{> "card"}}{{/foreach}}
+            {{/get}}
+            {{#get "posts" limit="100" page="2" include="tags,authors" filter="tag:-english+tag:-podcast+tag:-hidden"}}
+                {{#foreach posts}}{{> "card"}}{{/foreach}}
+            {{/get}}
+        </div>
+    </div>
+</div>
+{{> "explorateur-cta"}}

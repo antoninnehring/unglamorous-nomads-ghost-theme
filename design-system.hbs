@@ -1,0 +1,244 @@
+{{!< default}}
+{{!-- Living styleguide. Every sample below uses the real classes/partials,
+      so this page shows exactly what the site renders. --}}
+<div class="dsp">
+
+  <header class="dsp-head">
+    <div>
+      <span class="ds-eyebrow">Unglamorous Nomads — globule ultimate</span>
+      <h1 class="ds-h1">Design system</h1>
+      <p class="ds-lead">Les tokens et composants du site. Tout ce qui est ici est rendu avec les vraies classes du thème : si ça change ici, ça change partout.</p>
+    </div>
+    <div class="dsp-switch" role="radiogroup" aria-label="Thème">
+      <button type="button" class="dsp-switch-opt" data-set-theme="light" role="radio">Clair</button>
+      <button type="button" class="dsp-switch-opt" data-set-theme="dark" role="radio">Sombre</button>
+    </div>
+  </header>
+
+  <nav class="dsp-toc">
+    <a href="#couleurs" class="ds-link">Couleurs</a>
+    <a href="#typo" class="ds-link">Typographie</a>
+    <a href="#boutons" class="ds-link">Boutons</a>
+    <a href="#pills" class="ds-link">Pills</a>
+    <a href="#espace" class="ds-link">Espacements</a>
+    <a href="#composants" class="ds-link">Composants</a>
+    <a href="#regles" class="ds-link">Règles</a>
+  </nav>
+
+  {{!-- COLOURS --}}
+  <section class="dsp-section" id="couleurs">
+    <span class="ds-eyebrow">01</span>
+    <h2 class="ds-h2">Couleurs</h2>
+
+    <h3 class="ds-h4 dsp-sub">Thème <span class="ds-meta">— change avec clair / sombre</span></h3>
+    <div class="dsp-swatches">
+      <div class="dsp-swatch" style="--sw: var(--theme-bg)"><span class="dsp-chip"></span><strong>--theme-bg</strong><span class="ds-meta" data-var="--theme-bg"></span><span class="ds-meta">Fond de page</span></div>
+      <div class="dsp-swatch" style="--sw: var(--theme-bg2)"><span class="dsp-chip"></span><strong>--theme-bg2</strong><span class="ds-meta" data-var="--theme-bg2"></span><span class="ds-meta">Surfaces, survol</span></div>
+      <div class="dsp-swatch" style="--sw: var(--theme-border)"><span class="dsp-chip"></span><strong>--theme-border</strong><span class="ds-meta" data-var="--theme-border"></span><span class="ds-meta">Bordures, séparateurs</span></div>
+      <div class="dsp-swatch" style="--sw: var(--theme-line-subtle)"><span class="dsp-chip"></span><strong>--theme-line-subtle</strong><span class="ds-meta" data-var="--theme-line-subtle"></span><span class="ds-meta">Lignes discrètes (footer)</span></div>
+      <div class="dsp-swatch" style="--sw: var(--theme-text)"><span class="dsp-chip"></span><strong>--theme-text</strong><span class="ds-meta" data-var="--theme-text"></span><span class="ds-meta">Titres, texte principal</span></div>
+      <div class="dsp-swatch" style="--sw: var(--theme-text-sub)"><span class="dsp-chip"></span><strong>--theme-text-sub</strong><span class="ds-meta" data-var="--theme-text-sub"></span><span class="ds-meta">Texte courant</span></div>
+      <div class="dsp-swatch" style="--sw: var(--theme-text-muted)"><span class="dsp-chip"></span><strong>--theme-text-muted</strong><span class="ds-meta" data-var="--theme-text-muted"></span><span class="ds-meta">Labels, méta</span></div>
+    </div>
+
+    <h3 class="ds-h4 dsp-sub">Marque</h3>
+    <div class="dsp-swatches">
+      <div class="dsp-swatch" style="--sw: var(--color-accent)"><span class="dsp-chip"></span><strong>--color-accent</strong><span class="ds-meta" data-var="--color-accent"></span><span class="ds-meta">CTA, liens, états actifs</span></div>
+      <div class="dsp-swatch" style="--sw: var(--color-hat)"><span class="dsp-chip"></span><strong>--color-hat</strong><span class="ds-meta" data-var="--color-hat"></span><span class="ds-meta">Explorateur uniquement</span></div>
+      <div class="dsp-swatch" style="--sw: var(--color-hat-btn)"><span class="dsp-chip"></span><strong>--color-hat-btn</strong><span class="ds-meta" data-var="--color-hat-btn"></span><span class="ds-meta">sous un texte blanc</span></div>
+      <div class="dsp-swatch" style="--sw: var(--color-success)"><span class="dsp-chip"></span><strong>--color-success</strong><span class="ds-meta" data-var="--color-success"></span><span class="ds-meta">Succès</span></div>
+      <div class="dsp-swatch" style="--sw: var(--color-error)"><span class="dsp-chip"></span><strong>--color-error</strong><span class="ds-meta" data-var="--color-error"></span><span class="ds-meta">Erreurs</span></div>
+    </div>
+
+    <h3 class="ds-h4 dsp-sub">Catégories de brèves <span class="ds-meta">— fond + couleur de texte, teinte au survol</span></h3>
+    <div class="dsp-cats">
+      <div class="dsp-cat" data-cat="dangoisse"><span class="ds-eyebrow">D'angoisse</span><strong>Brèves d'angoisse.</strong><span class="dsp-tint"></span></div>
+      <div class="dsp-cat" data-cat="de-rencontres"><span class="ds-eyebrow">De rencontres</span><strong>Brèves de rencontres.</strong><span class="dsp-tint"></span></div>
+      <div class="dsp-cat" data-cat="de-toilettes"><span class="ds-eyebrow">De toilettes</span><strong>Brèves de toilettes.</strong><span class="dsp-tint"></span></div>
+      <div class="dsp-cat" data-cat="de-coeur"><span class="ds-eyebrow">De cœur</span><strong>Brèves de cœur.</strong><span class="dsp-tint"></span></div>
+    </div>
+  </section>
+
+  {{!-- TYPOGRAPHY --}}
+  <section class="dsp-section" id="typo">
+    <span class="ds-eyebrow">02</span>
+    <h2 class="ds-h2">Typographie</h2>
+    <p class="ds-body">Plus Jakarta Sans pour toute l'interface et tous les titres, en gras (800). Instrument Serif italique (un seul poids, 400) uniquement pour la voix littéraire (citations, bios, prose). Jamais les deux dans un même titre.</p>
+
+    <div class="dsp-type">
+      <div class="dsp-type-row"><span class="ds-meta">.ds-display<br>--text-mega · 120</span><p class="ds-display">Une brève.</p></div>
+      <div class="dsp-type-row"><span class="ds-meta">.ds-h1<br>--text-display · 96</span><p class="ds-h1">Titre de page.</p></div>
+      <div class="dsp-type-row"><span class="ds-meta">.ds-h2<br>--text-3xl · 40</span><p class="ds-h2">Titre de section.</p></div>
+      <div class="dsp-type-row"><span class="ds-meta">.ds-h3<br>--text-2xl · 32</span><p class="ds-h3">Sous-titre, encadré.</p></div>
+      <div class="dsp-type-row"><span class="ds-meta">.ds-h4<br>--text-lg · 20</span><p class="ds-h4">Titre de carte.</p></div>
+      <div class="dsp-type-row"><span class="ds-meta">.ds-lead<br>--text-md · 18</span><p class="ds-lead">Chapô : une ou deux phrases sous un grand titre pour poser le ton.</p></div>
+      <div class="dsp-type-row"><span class="ds-meta">.ds-body<br>--text-base · 16</span><p class="ds-body">Texte courant. Des histoires courtes, drôles ou poignantes, écrites par des voyageurs qui n'ont rien à vendre.</p></div>
+      <div class="dsp-type-row"><span class="ds-meta">.ds-serif<br>Sans · --text-md · 18</span><p class="ds-serif">« Pas de fiction ici : chaque histoire a été vécue par la personne qui l'écrit. »</p></div>
+      <div class="dsp-type-row"><span class="ds-meta">.ds-eyebrow<br>--text-2xs · 10</span><p class="ds-eyebrow">Les formats longs</p></div>
+      <div class="dsp-type-row"><span class="ds-meta">.ds-meta<br>--text-xs · 12</span><p class="ds-meta">7 avr. 2026 — par Margaux</p></div>
+      <div class="dsp-type-row"><span class="ds-meta">.ds-link<br>--text-sm · 14</span><p><a href="#typo" class="ds-link">Toutes les plumes →</a></p></div>
+    </div>
+
+    <h3 class="ds-h4 dsp-sub">Échelle</h3>
+    <div class="dsp-scale" data-scale="--text-2xs --text-xs --text-sm --text-base --text-md --text-lg --text-xl --text-2xl --text-3xl --text-4xl --text-5xl --text-display"></div>
+  </section>
+
+  {{!-- BUTTONS --}}
+  <section class="dsp-section" id="boutons">
+    <span class="ds-eyebrow">03</span>
+    <h2 class="ds-h2">Boutons</h2>
+    <p class="ds-body">Un seul bouton, <code>.btn</code>. Les variantes ne changent que la couleur ; <code>.btn-sm</code> change la taille. Rayon 4px, pas de majuscules. Au survol, le bouton se soulève sur une ombre d'encre dure, comme un tampon.</p>
+
+    <div class="dsp-row">
+      <a href="#boutons" class="btn btn-primary">Devenir contributeur →</a>
+      <a href="#boutons" class="btn btn-secondary">Découvrir les brèves</a>
+      <a href="#boutons" class="btn btn-outline">Écouter les brèves</a>
+      <a href="#boutons" class="btn btn-explorateur">Devenir explorateur — 5€/mois</a>
+    </div>
+    <div class="dsp-row">
+      <a href="#boutons" class="btn btn-secondary btn-sm">S'inscrire</a>
+      <a href="#boutons" class="btn btn-outline btn-sm">Lire plus tard</a>
+      <a href="#boutons" class="btn btn-explorateur btn-sm">Explorateur</a>
+      <button type="button" class="btn btn-primary" disabled>Désactivé</button>
+    </div>
+    <div class="dsp-usage">
+      <p class="ds-meta"><strong>.btn-primary</strong> — l'action principale d'une section (une seule, avec parcimonie : l'orange doit rester rare).</p>
+      <p class="ds-meta"><strong>.btn-secondary</strong> — CTA à l'encre, sans orange : hero, navigation. S'inverse en mode sombre.</p>
+      <p class="ds-meta"><strong>.btn-outline</strong> — actions tertiaires, liens d'appoint.</p>
+      <p class="ds-meta"><strong>.btn-explorateur</strong> — uniquement pour l'abonnement payant.</p>
+    </div>
+  </section>
+
+  {{!-- PILLS --}}
+  <section class="dsp-section" id="pills">
+    <span class="ds-eyebrow">04</span>
+    <h2 class="ds-h2">Pills</h2>
+    <p class="ds-body">Filtres et catégories. L'état actif prend les couleurs de la catégorie.</p>
+    {{> "breves-categories" current="dangoisse"}}
+  </section>
+
+  {{!-- SPACING / SHAPE --}}
+  <section class="dsp-section" id="espace">
+    <span class="ds-eyebrow">05</span>
+    <h2 class="ds-h2">Espacements &amp; formes</h2>
+    <div class="dsp-space" data-space="--space-1 --space-2 --space-3 --space-4 --space-5 --space-6 --space-7 --space-8 --space-section"></div>
+    <div class="dsp-row dsp-shapes">
+      <div class="dsp-shape" style="border-radius: var(--radius)"><span class="ds-meta">--radius · 4px<br>boutons, champs</span></div>
+      <div class="dsp-shape" style="border-radius: var(--radius-pill)"><span class="ds-meta">--radius-pill<br>pills</span></div>
+      <div class="dsp-shape dsp-shape-round" style="border-radius: var(--radius-round)"><span class="ds-meta">--radius-round<br>avatars</span></div>
+      <div class="dsp-shape" style="border-radius: 0"><span class="ds-meta">0<br>sections, grilles</span></div>
+    </div>
+  </section>
+
+  {{!-- COMPONENTS --}}
+  <section class="dsp-section" id="composants">
+    <span class="ds-eyebrow">06</span>
+    <h2 class="ds-h2">Composants</h2>
+
+    <h3 class="ds-h4 dsp-sub">Carte d'article</h3>
+    <div class="gh-postfeed gh-feedall dsp-cards">
+      {{#get "posts" limit="3" filter="tag:breves" include="tags,authors"}}
+        {{#foreach posts}}{{> "card"}}{{/foreach}}
+      {{/get}}
+    </div>
+
+    <h3 class="ds-h4 dsp-sub">Texture des images <span class="ds-meta">— un motif + un filtre, appliqués à toutes les photos du site</span></h3>
+    <p class="ds-body">Le panneau permet d'essayer grain de papier, trame, riso, simplification des couleurs… sur tout le site. Les réglages restent dans le navigateur ; « Copier le CSS » donne les valeurs à figer dans <code>texture.css</code>.</p>
+    <p><a class="btn btn-outline" href="?texture">Ouvrir le panneau texture</a></p>
+
+    <h3 class="ds-h4 dsp-sub">Photo card <span class="ds-meta">— .ds-photocard / .ds-photocard-sm · couverture monochrome + légende papier</span></h3>
+    <div class="dsp-row dsp-photocards">
+      {{#get "posts" limit="1" filter="tag:breves" include="tags"}}{{#foreach posts}}
+        <span class="ds-photocard" style="width: 220px">
+          <img class="ds-photocard-img" src="{{img_url feature_image size='m' format='webp'}}" alt="">
+          <span class="ds-photocard-cap">{{#foreach tags from="2" limit="1"}}<span class="ds-eyebrow">Brève {{name}}</span>{{/foreach}}<span class="ds-photocard-title">{{title}}</span></span>
+        </span>
+        <span class="ds-photocard ds-photocard-sm" style="width: 104px">
+          <img class="ds-photocard-img" src="{{img_url feature_image size='s' format='webp'}}" alt="">
+          <span class="ds-photocard-cap"><span class="ds-photocard-title">{{title}}</span></span>
+        </span>
+      {{/foreach}}{{/get}}
+    </div>
+
+    <h3 class="ds-h4 dsp-sub">Newsletter <span class="ds-meta">— .ds-input + .btn · formulaire Ghost natif</span></h3>
+    {{> "newsletter-cta"}}
+
+    <h3 class="ds-h4 dsp-sub">Appel à contributeurs</h3>
+    {{> "contributor-cta"}}
+  </section>
+
+  {{!-- RULES --}}
+  <section class="dsp-section" id="regles">
+    <span class="ds-eyebrow">07</span>
+    <h2 class="ds-h2">Règles</h2>
+    <ul class="dsp-rules">
+      <li class="ds-body"><strong>Titres en une seule police</strong>, Plus Jakarta Sans 800. Pas de mot en serif italique dans un titre.</li>
+      <li class="ds-body"><strong>Pas d'ombres portées.</strong> On sépare avec des bordures fines (<code>--border</code>, <code>--border-subtle</code>).</li>
+      <li class="ds-body"><strong>Une couleur d'action</strong> : <code>--color-accent</code>. <code>--color-hat</code> est réservé à l'abonnement explorateur ; sous un texte blanc, toujours <code>--color-hat-btn</code> (contraste AA).</li>
+      <li class="ds-body"><strong>Contraste AA partout</strong> : 4,5:1 minimum pour tout texte, dans les deux thèmes.</li>
+      <li class="ds-body"><strong>Une photo d'histoire est toujours vraie.</strong> Une image générée n'est qu'une illustration assumée : sans personne, simple puis imprimée par le site, créditée « Illustration générée ».</li>
+      <li class="ds-body"><strong>Pas de valeurs en dur</strong> : tailles, couleurs, rayons et espacements viennent de <code>vars.css</code>.</li>
+      <li class="ds-body"><strong>Le texte vit dans les classes <code>.ds-*</code></strong> ; le CSS des pages ne gère que la mise en page.</li>
+      <li class="ds-body"><strong>Clair et sombre</strong> : toujours vérifier les deux (le bouton en haut de cette page).</li>
+    </ul>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var html = document.documentElement;
+  var opts = document.querySelectorAll('[data-set-theme]');
+
+  function toHex(v) {
+    v = v.trim();
+    var m = v.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (!m) return v.toUpperCase();
+    return '#' + [m[1], m[2], m[3]].map(function(n) { return (+n).toString(16).padStart(2, '0'); }).join('').toUpperCase();
+  }
+
+  function refresh() {
+    var dark = html.getAttribute('data-theme') === 'dark';
+    opts.forEach(function(b) {
+      var on = (b.dataset.setTheme === 'dark') === dark;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on);
+    });
+    var cs = getComputedStyle(html);
+    document.querySelectorAll('[data-var]').forEach(function(el) {
+      el.textContent = toHex(cs.getPropertyValue(el.dataset.var));
+    });
+  }
+
+  opts.forEach(function(b) {
+    b.addEventListener('click', function() {
+      if (b.dataset.setTheme === 'dark') html.setAttribute('data-theme', 'dark');
+      else html.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', b.dataset.setTheme); } catch (e) {}
+      refresh();
+    });
+  });
+  // keep in sync with the header toggle too
+  new MutationObserver(refresh).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // Type scale + spacing samples, generated from the tokens themselves
+  var scale = document.querySelector('.dsp-scale');
+  scale.dataset.scale.split(' ').forEach(function(t) {
+    var row = document.createElement('div');
+    row.className = 'dsp-scale-row';
+    var px = Math.round(parseFloat(getComputedStyle(html).getPropertyValue(t)) * 10);
+    row.innerHTML = '<span class="ds-meta">' + t + ' · ' + px + 'px</span><span class="dsp-scale-sample" style="font-size: var(' + t + ')">Aa</span>';
+    scale.appendChild(row);
+  });
+  var space = document.querySelector('.dsp-space');
+  space.dataset.space.split(' ').forEach(function(t) {
+    var row = document.createElement('div');
+    row.className = 'dsp-space-row';
+    var px = Math.round(parseFloat(getComputedStyle(html).getPropertyValue(t)) * 10);
+    row.innerHTML = '<span class="ds-meta">' + t + ' · ' + px + 'px</span><span class="dsp-space-bar" style="width: var(' + t + ')"></span>';
+    space.appendChild(row);
+  });
+
+  refresh();
+})();
+</script>

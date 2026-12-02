@@ -1,0 +1,269 @@
+/* Design system components
+/* The only place text styles and buttons are defined. Templates use these
+/* classes; page CSS handles layout only. Reference: /design-system/
+/* ---------------------------------------------------------- */
+
+/* === Text === */
+
+/* The one eyebrow style of the theme — every kicker above a title uses it: the serif, italic, bold,
+   in sentence case. The other class names are aliases so the markup can stay as it is; their own
+   rules only set margin and colour. Write the text in sentence case too: text-transform can't
+   lower what was typed in capitals. */
+.ds-eyebrow, .br-kicker, .hp-podcast-count,
+.lf-kicker, .ab-kicker, .ab-invite-kicker, .xp-kicker,
+.gh-readmore > h2, .gh-foot h2, .gh-error-suggest-title, .bn-label {
+    display: block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.9rem;              /* Instrument Serif runs narrow and light: a touch larger than the body */
+    font-weight: 400;               /* its only weight — no fake bold */
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--theme-text-muted);
+}
+
+.ds-display,
+.ds-h1,
+.ds-h2,
+.ds-h3,
+.ds-h4 {
+    font-family: var(--font-sans-serif);
+    font-weight: var(--weight-bold);
+    color: var(--theme-text);
+    margin: 0;
+}
+
+.ds-display { font-size: var(--text-mega);   line-height: 0.95; letter-spacing: -0.02em; }
+.ds-h1      { font-size: var(--text-display); line-height: var(--leading-tight); letter-spacing: -0.01em; }
+.ds-h2      { font-size: var(--text-3xl);    line-height: 1.1; }
+.ds-h3      { font-size: var(--text-2xl);    line-height: var(--leading-snug); }
+.ds-h4      { font-size: var(--text-lg);     line-height: 1.3; }
+
+.ds-lead {
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-md);
+    line-height: var(--leading-normal);
+    color: var(--theme-text-sub);
+    max-width: 56ch;
+    margin: 0;
+}
+
+.ds-body {
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: var(--theme-text-sub);
+    max-width: 60ch;
+    margin: 0;
+}
+
+/* Quotes, bios, story prose — same sans as everything else (no italic serif) */
+.ds-serif {
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-md);
+    line-height: 1.7;
+    color: var(--theme-text-sub);
+    max-width: 56ch;
+    margin: 0;
+}
+
+.ds-meta {
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-xs);
+    color: var(--theme-text-muted);
+}
+
+.ds-link {
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    color: var(--theme-text);          /* ink, not orange: orange stays rare */
+    text-decoration: none;
+}
+.ds-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* === Buttons === */
+/* One button. Variants change colour only; size via .btn-sm. */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    line-height: 2.4rem;
+    letter-spacing: 0;
+    text-transform: none;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+                transform 0.18s ease, box-shadow 0.18s ease;
+}
+/* hover: the button lifts off the page onto a hard ink shadow, like a stamp; press pushes it back */
+.btn:hover { transform: translateY(-2px); box-shadow: 0 2px 0 var(--color-ink); }
+.btn:active { transform: translateY(0); box-shadow: 0 0 0 var(--color-ink); transition-duration: 0.06s; }
+[data-theme="dark"] .btn:hover { box-shadow: 0 2px 0 #0F0A09; }
+.btn:disabled,
+.btn.is-disabled { opacity: 0.4; pointer-events: none; }
+
+.btn-primary,
+a.btn-primary {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent) !important;
+}
+.btn-primary:hover { background: #D2582B; border-color: #D2582B; }   /* a shade deeper, same hue */
+
+/* Secondary: ink button — the default for CTAs that shouldn't shout (hero, nav). Inverts in dark mode */
+.btn-secondary,
+a.btn-secondary {
+    background: var(--theme-text);
+    border-color: var(--theme-text);
+    color: var(--theme-bg) !important;
+}
+.btn-secondary:hover { background: var(--theme-text-sub); border-color: var(--theme-text-sub); }
+
+.btn-outline,
+a.btn-outline {
+    background: transparent;
+    border-color: var(--theme-border);
+    color: var(--theme-text) !important;
+}
+.btn-outline:hover { border-color: var(--color-accent); color: var(--color-accent) !important; }
+
+/* Explorateur (paid) actions only */
+.btn-explorateur,
+a.btn-explorateur {
+    background: var(--color-hat-btn);
+    border-color: var(--color-hat-btn);
+    color: var(--color-on-accent) !important;
+}
+.btn-explorateur:hover { background: #B83D00; border-color: #B83D00; }
+
+.btn-sm {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    line-height: 2rem;
+}
+
+/* === Text input (same height as .btn) === */
+.ds-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--theme-bg);
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-sm);
+    line-height: 2.4rem;
+    color: var(--theme-text);
+    outline: 0;
+    transition: border-color var(--ease);
+}
+.ds-input::placeholder { color: var(--theme-text-muted); }
+.ds-input:focus { border-color: var(--theme-text); }
+
+/* === Pills (categories, filters) === */
+
+/* === Photo card: full-bleed monochrome photo, title over a bottom gradient === */
+.ds-photocard {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-card);
+    background: var(--color-ink);
+    isolation: isolate;
+}
+.ds-photocard-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.ds-photocard::after {
+    content: '';
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4));
+    pointer-events: none;
+}
+.ds-photocard-cap {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+}
+.ds-photocard-cap .ds-eyebrow { color: rgba(255, 255, 255, 0.75); }
+.ds-photocard-title {
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+    color: #F5F0EB;   /* paper white, solid */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.ds-photocard-sm { border-radius: calc(var(--radius-card) * 0.6); }
+.ds-photocard-chip {
+    align-self: flex-start;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: #F5F0EB;                              /* same paper white as the title */
+    color: var(--print-ink, var(--color-ink));        /* in the card's category ink */
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-2xs);                       /* 10px: the smallest the site prints (was 7px, unreadable) */
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+/* each brève category prints its photo in its own ink (dither.js reads --print-ink):
+   the tag's bright colour mixed into its dark one — clearly hued, still dark enough to print */
+.ds-photocard[data-cat="dangoisse"]     { --print-ink: color-mix(in srgb, var(--color-dangoisse) 35%, var(--color-dangoisse-bg)); }
+.ds-photocard[data-cat="de-coeur"]      { --print-ink: color-mix(in srgb, var(--color-de-coeur) 35%, var(--color-de-coeur-bg)); }
+.ds-photocard[data-cat="de-toilettes"]  { --print-ink: color-mix(in srgb, var(--color-de-toilettes) 35%, var(--color-de-toilettes-bg)); }
+.ds-photocard[data-cat="de-rencontres"] { --print-ink: color-mix(in srgb, var(--color-de-rencontres) 35%, var(--color-de-rencontres-bg)); }
+.ds-photocard-sm .ds-photocard-cap { padding: var(--space-2); gap: 0; }
+.ds-photocard-sm .ds-photocard-title { font-size: var(--text-xs); line-height: 1.2; }
+
+/* tablets: no step here — the type tokens themselves are fluid between 741 and 1279 (vars.css) */
+@media (max-width: 740px) {
+    .ds-display { font-size: var(--text-4xl); }
+    .ds-h1      { font-size: var(--text-3xl); }
+    .ds-h2      { font-size: var(--text-2xl); }
+}
+
+/* .ds-count — the count stamp (partials/ds-count.hbs): « 6 textes », « 128 textes ». A light rubber stamp
+   in the colour of what it sits on. Placement belongs to the caller (.hp-long-stamp, .au-count). */
+.ds-count {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    border-radius: 4px;
+    background: none;
+    color: color-mix(in srgb, currentColor 78%, transparent);   /* 62% fell under 4.5:1 on the dark paper */
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular, 400);
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    transform: rotate(var(--count-tilt, -4deg));
+}

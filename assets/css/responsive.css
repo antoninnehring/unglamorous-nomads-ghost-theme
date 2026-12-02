@@ -1,0 +1,278 @@
+/* Responsive: Parallax actif < 768px, statique >= 768px */
+
+/* Media Queries par ordre décroissant */
+
+@media (max-width: 1200px) {
+    .gh-canvas {
+        display: flex;
+        flex-direction: column;
+        padding: var(--margin);
+    }
+
+    
+
+    
+
+    
+    
+
+    
+    
+}
+
+@media (max-width: 900px) {
+    
+    
+   
+    
+    
+    
+ 
+    
+
+    
+
+    
+    
+    
+    
+    
+
+    
+    .gh-card-content {
+        padding: calc(var(--gap)/2) 0 !important;
+    }
+    
+    
+    
+    
+    .gh-podcast-card {
+        flex-direction: column !important;
+    }
+    .gh-podcast-card-picture {
+        width: 100% !important;
+    }
+    .gh-podcast-card-header {
+        gap: 8px;
+    }
+
+    
+    .gh-upsell-details { padding: 1.6rem; }
+    .gh-editions {
+        display: flex;
+        flex-direction: column;
+        max-height: none;
+    }
+    .gh-editions h2 {
+        font-size: var(--font-biggest);
+    }
+    .gh-canvas {
+        display: flex;
+        flex-direction: column;
+        padding: var(--margin);
+    }
+    
+    
+    .gh-page-head {
+        padding: 1.6rem;
+    }
+    .gh-upsell-details h3 {
+        font-size: var(--font-bigger) !important;
+
+    }
+    
+    
+
+}
+
+@media (max-width: 800px) {
+   
+    
+    
+    
+    
+    
+     
+    .gh-title {
+        font-size: var(--font-biggest);
+    }
+    
+    
+    
+    
+     
+    
+}
+    
+
+@media (max-width: 700px) {
+      
+    
+    
+    
+    .gh-canvas:not(.gh-article .gh-canvas) {   /* the article body sets its own side margin (reading.css) */
+        padding: var(--gap) !important;
+    }
+    
+    
+    
+    
+    
+     
+    
+
+    
+
+    
+    .gh-article-info::-webkit-scrollbar {
+        display: none;
+    }
+    .gh-article-info {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .gh-post-metacont {
+        margin: auto;
+    }
+    .gh-article-info { 
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    
+    
+
+    
+
+    
+    .titre {
+        font-size: var(--font-bigger) !important;
+    }
+    
+    .gh-page-head {
+        padding: var(--font-bigger) 0;
+        margin: 0 var(--gap) !important;
+    }
+    .gh-page-head > p {
+        font-size: var(--text-base);
+    }
+    
+    
+    .gh-postfeed-header {
+        margin: 0 var(--gap) !important;
+    }
+    
+    .gh-title:not(.gh-post-hero .gh-title, .gh-header-plain .gh-title) {   /* the article title is fitted by heroTitle.js: an !important here froze it at 56px (7 lines on a 320px phone); a photo-less page sizes its own (pages.css) */
+        font-size: var(--text-4xl) !important;
+    }
+    
+    .gh-card-content p {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis; 
+        word-break: break-word;
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    .gh-dark .gh-card-tag {
+        top: var(--margin);
+        left: var(--gap);
+        margin: 0 !important;
+    }
+    .gh-dark {
+        padding: var(--margin) var(--gap) !important;
+    }
+    
+    
+    
+    
+    
+    .gh-editions h2 {
+        font-size: var(--font-bigger) !important;
+    }
+    .gh-upsell-details {
+        padding: 0 !important;
+    }
+   
+    
+    .gh-postfeed-header .gh-card-tag {
+        margin: 0 !important;
+    }
+    
+    
+    
+    .gh-feedall {
+        padding: var(--gap) !important;
+        display: flex !important;
+        flex-direction: column;
+    }
+    .gh-dark h2 {
+        font-size: var(--font-biggest) !important;
+    }
+    .gh-header {
+        aspect-ratio: 1/1 !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+}
+
+@media (max-width: 480px) {
+    
+
+    
+    
+
+    body {
+        width: 100vw;
+        overflow-x: hidden !important;
+    }
+    
+    .gh-title {
+        font-size: var(--font-bigger);
+    }
+    .gh-excerpt {
+        font-size: var(--font-big) !important;
+        padding-top: 5% !important;
+    }
+    .gh-page-head {
+        padding: 1.6rem;
+    }
+    .gh-main {
+        grid-column: 1 / -1;
+    }
+
+    
+    .gh-podcast-card {
+        flex-direction: column !important;
+    }
+    .gh-podcast-card-picture {
+        width: 100% !important;
+    }
+    .gh-podcast-card-content {
+        width: 100% !important;
+    }
+    
+    
+    
+    
+    .gh-postfeed-header .gh-card-tag {
+        margin: 0 !important;   
+    }
+  
+    
+    
+    
+
+}

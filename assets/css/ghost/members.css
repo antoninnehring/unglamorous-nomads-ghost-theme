@@ -1,0 +1,289 @@
+/* Members Forms
+/* ---------------------------------------------------------- */
+
+form[data-members-form] .gh-button-loader, form[data-members-form] .message-success, form[data-members-form] .message-error {
+    display: none;
+}
+
+.gh-button-content {
+    min-width: 100px;
+}
+
+.message-success svg, .message-error svg {
+    position: relative;
+    top: -1px;
+    margin-right: 5px;
+    height: 15px;
+    width: 15px;
+}
+.message-success svg {
+    fill: #fff;
+}
+.message-error svg {
+    fill: var(--color-error);
+}
+
+form[data-members-form].success .message-success, form[data-members-form].error .message-error {
+    position: fixed;
+    top: 20px;
+    left: 4vmin;
+    right: 4vmin;
+    z-index: 9999;
+    max-width: calc(1400px - 8vmin);
+    margin: 0 auto;
+    padding: 10px 0;
+    color: var(--color-on-accent);
+    font-size: var(--text-sm);
+    line-height: 1.5em;
+    font-weight: var(--weight-regular);
+    text-align: center;
+    background: var(--color-base);
+    border-radius: var(--radius);
+}
+form[data-members-form].success .message-success {
+    background: var(--color-success);
+}
+form[data-members-form].error .message-error {
+    color: var(--color-error);
+    background: #fff;
+    box-shadow: none;
+}
+
+form[data-members-form] .gh-button {
+    position: relative;
+    min-width: 120px;
+}
+
+/*-- Loading --*/
+
+/* Hide button text */
+form[data-members-form].loading .gh-button-content {
+    visibility: hidden;
+}
+
+/* Show loading spinner */
+form[data-members-form].loading .gh-button-loader {
+    display: inline-block;
+    position: absolute;
+    left: 50%;
+    bottom: -30%;
+    margin: 0 0 0 -19px;
+    transform: scale(0.6);
+}
+
+.gh-button-loader svg path, .gh-button-loader svg rect {
+  fill: #fff;
+}
+
+/*-- Show success message on success --*/
+form[data-members-form].success .message-success {
+    display: block;
+}
+
+/*-- Show error message on error --*/
+form[data-members-form].error .message-error {
+    display: block;
+}
+
+/* Paywall (partials/content-cta.hbs): the preview dissolves in halftone dots into a full-bleed band.
+   The band is the page's own colour, in both modes. */
+.gh-article .gh-canvas > .pw {
+    grid-column: full-start / full-end;
+    display: block;                        /* Ghost's own paywall CSS centres (and shrinks) the children */
+    position: relative;
+    width: 100vw;                          /* edge to edge, whatever the article's own padding */
+    max-width: none;
+    justify-self: center;
+    margin: 0;
+    padding: 0;
+    text-align: initial;
+}
+.pw-fade {                                /* dots in the band's colour, growing over the last lines (dither.js) */
+    position: absolute;
+    left: 0; bottom: 100%;
+    width: 100%; height: 260px;
+    pointer-events: none;
+}
+.pw-band {
+    background: var(--theme-bg);           /* the page itself: the preview dissolves into it, no band */
+    color: var(--theme-text);
+    padding: var(--space-6) var(--space-page) var(--space-section);
+}
+.pw-inner {
+    max-width: 620px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    text-align: center;
+}
+.pw-stamp { width: 96px; height: 96px; color: currentColor; transform: rotate(var(--stamp-tilt, -8deg)); }
+.pw-stamp .club-mark { display: block; width: 100%; height: 100%; }
+.pw-stamp .club-mark path { stroke-width: 1.7; }
+.gh-article .gh-content .pw-title {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(2.8rem, 4.2vw, 4.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+.gh-article .gh-content .pw-lead { margin: 0; max-width: 46ch; font-size: var(--text-md); line-height: 1.55; color: inherit; opacity: 0.8; }
+.gh-article .gh-content .pw-perks {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    text-align: left;
+    font-size: var(--text-base);
+    line-height: 1.45;
+}
+.gh-article .gh-content .pw-perks li { margin: 0; padding-left: 1.5em; position: relative; opacity: 0.85; }
+.gh-article .gh-content .pw-perks li::before { content: '\2713'; position: absolute; left: 0; color: color-mix(in srgb, var(--color-hat) 55%, #F5F0EB); font-weight: var(--weight-bold); }
+.pw-actions { margin-top: var(--space-2); }
+.gh-article .gh-content .pw a { text-decoration: none; }
+.gh-article .gh-content .pw .pw-btn {           /* the Explorateur tier: the hat's orange */
+    background: var(--color-hat-btn, #CC4400);
+    color: #FFFFFF;
+    border: 0;
+}
+.gh-article .gh-content .pw .pw-btn:hover { filter: brightness(1.08); }
+.gh-article .gh-content .pw .pw-btn-free { background: var(--theme-bg); color: var(--theme-text); border: 0; }
+.gh-article .gh-content .pw-signin { margin: 0; font-size: var(--text-sm); opacity: 0.75; }
+.gh-article .gh-content .pw-signin a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Mid-article CTA */
+.gh-mid-cta {                            /* mid-article invitation: a quiet card with the club stamp */
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    margin: 0;                                   /* spacing comes from the article rhythm (reading.css) */
+    padding: var(--space-6);                     /* lighter (the designer 18/10/2026): no fill, no dots, a hairline frame like the home club block */
+    border: 1px solid var(--theme-border);
+    border-radius: var(--radius-card);
+    color: var(--theme-text);
+}
+.gh-mid-cta .club-mini { flex: none; width: 112px; height: 112px; margin: -8px 0; color: var(--theme-text-sub); transform: rotate(-8deg); }   /* sized to the text block beside it */
+.gh-mid-cta-body { display: flex; flex-direction: column; gap: var(--space-2); }
+.gh-article .gh-content .gh-mid-cta p { margin: 0; }
+.gh-mid-cta-title { font-size: var(--text-lg); font-weight: 700; line-height: 1.25; color: var(--theme-text); }
+.gh-mid-cta-text { font-size: var(--text-sm); line-height: 1.5; color: var(--theme-text-sub); }
+.gh-mid-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-2); }
+.gh-article .gh-content .gh-mid-cta a { text-decoration: none; }
+@media (max-width: 600px) {
+    .gh-mid-cta { align-items: flex-start; gap: var(--space-4); padding: var(--space-5); }
+    .gh-mid-cta .club-mini { width: 76px; height: 76px; margin: 0; }
+}
+
+/* paywall buttons: beat the generic .btn / article-link rules */
+.gh-article .gh-content .pw .pw-actions a.btn { text-decoration: none; border: 0; }
+.gh-article .gh-content .pw .pw-actions a.pw-btn { background: var(--color-hat-btn, #CC4400); color: #FFFFFF; -webkit-text-fill-color: #FFFFFF; }
+.gh-article .gh-content .pw .pw-actions a.pw-btn-free { background: var(--color-ink, #2B070B); color: #F5F0EB; -webkit-text-fill-color: #F5F0EB; }
+
+/* mid-article card: two buttons of the same shape, then the diesel tip as its own row */
+.gh-article .gh-content .gh-mid-cta a.gh-mid-btn {
+    display: inline-flex; align-items: center; height: 38px; padding: 0 16px;
+    border: 1.5px solid var(--theme-text); border-radius: 6px;
+    color: var(--theme-text); font-size: var(--text-sm); font-weight: 700; text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.gh-article .gh-content .gh-mid-cta a.gh-mid-btn.is-ink { background: var(--theme-text); color: var(--theme-bg); }
+@media (hover: hover) {
+    .gh-article .gh-content .gh-mid-cta a.gh-mid-btn:not(.is-ink):hover { background: var(--theme-text); color: var(--theme-bg); }
+    .gh-article .gh-content .gh-mid-cta a.gh-mid-btn.is-ink:hover { background: var(--color-accent); border-color: var(--color-accent); }
+}
+.gh-article .gh-content .gh-mid-cta .gh-mid-cta-actions { gap: var(--space-3); }
+
+.gh-article .gh-content .gh-mid-cta .gh-mid-cta-actions a { flex: none; white-space: nowrap; }
+@media (max-width: 600px) {
+    
+    
+    .gh-article .gh-content .gh-mid-cta .gh-mid-cta-actions a { margin-left: 44px; }
+}
+.gh-mid-cta-body { flex: 1; }
+.gh-article .gh-content .gh-mid-cta .gh-mid-cta-actions a { gap: 0.3em; }
+.gh-mid-cta .diesel-stamp { transform: rotate(var(--stamp-tilt, -9deg)); }
+
+/* gasoil: text on top, the button under it, left-aligned with the text */
+
+.gh-article .gh-content .gh-mid-cta .gh-mid-cta-actions a { margin-left: 0; }
+.gh-mid-cta .diesel-stamp { width: 128px; height: 128px; }
+.diesel-stamp .diesel-price { fill: currentColor; font-family: var(--font-cond); font-weight: 600; font-size: 14px; letter-spacing: 0.01em; }
+.gh-mid-cta .diesel-stamp { color: color-mix(in srgb, var(--theme-text-muted) 70%, var(--theme-bg2)); }   /* two shades lighter than the text ink */
+.diesel-stamp .diesel-price { font-size: 17px; }
+.diesel-stamp .diesel-price { font-weight: 300; }
+.diesel-stamp .diesel-label { fill: currentColor; font-family: var(--font-cond); font-weight: 400; font-size: 10px; letter-spacing: 0.22em; }
+/* stamp type drawn at the frame's line weight (2.2 units): Oswald stem ≈ 0.15em at 500, 0.17em at 600 */
+.diesel-stamp .diesel-price { font-size: 15px; font-weight: 500; letter-spacing: 0.02em; }
+.diesel-stamp .diesel-label { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; }
+
+.gh-mid-cta { position: relative; }
+@media (min-width: 601px) { .gh-mid-cta .diesel-stamp { margin-left: -64px; } }   /* stamped half over the card's left edge */
+@media (max-width: 600px) { .gh-mid-cta .diesel-stamp { margin-left: -36px; } }
+.diesel-stamp { position: relative; }
+.diesel-waves {
+    position: absolute;
+    top: -30px;
+    right: -20px;                         /* over the stamp's top-right corner */
+    width: 34px;
+    height: 21px;
+    overflow: visible;
+    transform: rotate(18deg);             /* not the same angle as the stamp under it */
+}
+.diesel-waves path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+/* the waves: 30% smaller than they rendered, same line weight as the stamp's frame (2.2/120 × 128px ≈ 2.35px) */
+.gh-mid-cta .diesel-stamp svg.diesel-waves {
+    position: absolute;
+    top: -16px;
+    right: -20px;
+    width: 90px;
+    height: 56px;
+    overflow: visible;
+    transform: rotate(18deg);
+}
+.gh-mid-cta .diesel-stamp svg.diesel-waves path { stroke-width: 2.68px; vector-effect: non-scaling-stroke; }
+.gh-mid-cta .diesel-stamp svg.diesel-waves { color: color-mix(in srgb, var(--color-accent) 55%, var(--theme-bg2)); }   /* a second ink: faded orange */   /* one shade lighter than the stamp */
+/* stamp one shade darker; the waves take the stamp's former light grey (colours swapped) */
+.gh-mid-cta .diesel-stamp { color: color-mix(in srgb, var(--theme-text-sub) 80%, var(--theme-bg2)); }
+.gh-mid-cta .diesel-stamp svg.diesel-waves { color: color-mix(in srgb, var(--theme-text-muted) 70%, var(--theme-bg2)); }
+/* the round club stamp above the paywall: same on-screen line as every other stamp, whatever its size */
+.pw-band .pw-stamp.club-round svg :is(path, circle, .club-line, .club-core .club-wave, .club-core .club-hat path) { vector-effect: non-scaling-stroke; stroke-width: var(--stamp-line-sm); }
+
+/* mid-article card, variant A: the free signup inline — field + button on one row, Ghost's
+   loading / success / error classes on the form swap the button label and show the message */
+.gh-mid-form { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.gh-mid-form .ds-input { flex: 1 1 200px; height: 38px; padding-top: 0; padding-bottom: 0; }
+.gh-article .gh-content .gh-mid-cta .gh-mid-form button.gh-mid-btn {
+    display: inline-flex; align-items: center; height: 38px; padding: 0 16px;
+    border: 1.5px solid var(--theme-text); border-radius: 6px;
+    background: var(--theme-text); color: var(--theme-bg);
+    font-family: var(--font-sans-serif); font-size: var(--text-sm); font-weight: 700; cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+@media (hover: hover) {
+    .gh-article .gh-content .gh-mid-cta .gh-mid-form button.gh-mid-btn:hover { background: var(--color-accent); border-color: var(--color-accent); }
+}
+.gh-mid-busy, .gh-mid-msg { display: none; }
+.gh-mid-form.loading .gh-mid-idle { display: none; }
+.gh-mid-form.loading .gh-mid-busy { display: inline; }
+.gh-article .gh-content .gh-mid-form .gh-mid-msg { flex-basis: 100%; margin: 0; font-size: var(--text-sm); }
+.gh-mid-form.success .ds-input, .gh-mid-form.success button { display: none; }
+.gh-mid-form.success .gh-mid-ok { display: block; color: var(--theme-text); font-weight: 600; }
+.gh-mid-form.error .gh-mid-err { display: block; color: var(--color-error); }
+
+/* paywall: the trial, one line under the button */
+.gh-article .gh-content .pw .pw-actions { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.gh-article .gh-content .pw .pw-trial { font-family: var(--font-sans-serif); font-size: var(--text-sm); color: inherit; opacity: 0.85; text-decoration: underline; text-underline-offset: 3px; }
+.gh-article .gh-content .pw .pw-trial:hover { opacity: 1; }
+
+/* the « buy this book alone » option, repeated at a book's paywall (assets/js/bookChoice.js): a discreet
+   outlined button next to the club, never orange (orange is the club's) */
+.gh-article .gh-content .pw .pw-actions a.pw-buy {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-5);
+    border: 1px solid currentColor !important; border-radius: var(--radius); background: transparent;
+    color: inherit; font-weight: var(--weight-bold); text-decoration: none;
+}
+.gh-article .gh-content .pw .pw-actions a.pw-buy:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+
+/* paywall, visitor on a brève: the editor's small line under the button (22/10/2026) */
+.gh-article .gh-content .pw .pw-fine { margin: calc(var(--space-2) * -1) 0 0; font-size: var(--text-sm); opacity: 0.8; }

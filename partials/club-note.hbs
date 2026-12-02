@@ -1,0 +1,9 @@
+{{!-- Discreet reminder that a section is for paying members: a small ink stamp + one line. Pass id= --}}
+<p class="club-note{{#if @member.paid}} is-member{{/if}}">
+  {{#if @member.paid}}{{> "club-stamp" class="club-mini" id=id check=true}}{{else}}{{> "club-stamp" class="club-mini" id=id}}{{/if}}
+  {{#if @member.paid}}
+  <span><strong>Accès explorateur.</strong> Tout est débloqué.</span>
+  {{else}}
+  <span><strong>Réservé aux abonnés explorateurs.</strong> Les premières lignes sont libres, la suite, tu la lis avec le club.</span>
+  {{/if}}
+</p>

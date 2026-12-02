@@ -1,0 +1,38 @@
+/* === « Suivre <auteur> » (partials/follow-author.hbs, assets/js/follow.js) — the designer, 29/10/2026 ===
+   Solid paper, no outline; the ink button, not the orange: it sits next to the signup and the share card. */
+.fa { font-family: var(--font-sans-serif); }
+.fa-lead { margin: 0 0 var(--space-3); font-size: var(--text-sm); line-height: 1.55; color: var(--theme-text-sub); }
+.fa-form { display: flex; flex-wrap: wrap; gap: var(--space-2); max-width: 460px; }
+.fa-form .ds-input { flex: 1 1 210px; }
+.fa-form .fa-btn { flex: 0 0 auto; }
+.fa-btn { white-space: nowrap; }
+.fa-busy, .fa-on, .fa-msg { display: none; }
+.fa-form.loading .fa-idle { display: none; }
+.fa-form.loading .fa-busy { display: inline; }
+.fa-msg { flex-basis: 100%; margin: var(--space-2) 0 0; font-size: var(--text-sm); line-height: 1.5; }
+.fa-form.success .ds-input, .fa-form.success .fa-btn { display: none; }
+.fa-form.success .fa-ok { display: block; color: var(--theme-text); font-weight: 600; }
+.fa-form.error .fa-err { display: block; color: var(--color-error); }
+.fa.is-following .fa-off { display: none; }
+.fa.is-following .fa-on { display: inline; }
+.fa.is-following .fa-btn { background: var(--theme-bg2, var(--color-bg2)); border-color: transparent; color: var(--theme-text); }
+.fa.is-following .fa-msg-on { display: block; color: var(--theme-text-sub); }
+
+/* author page: under the bio */
+.fa-page { margin: var(--space-5) 0 var(--space-4); }
+
+/* end of a story: the signature, the portrait a rounded square */
+.fa-post {
+    display: grid; grid-template-columns: auto 1fr; gap: var(--space-4) var(--space-5); align-items: start;
+    margin: var(--space-8) 0 0; padding: var(--space-5);
+    background: var(--theme-bg2, var(--color-bg2)); border-radius: var(--radius-card);
+}
+.gh-content .fa-post a.fa-who { display: flex; align-items: center; gap: var(--space-3); grid-column: 1 / -1; text-decoration: none; color: inherit; box-shadow: none; }
+.fa-pic { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 12px; overflow: hidden; transform: rotate(-2deg); }
+.fa-pic img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; }
+.fa-who-text { display: flex; flex-direction: column; line-height: 1.2; }
+.fa-by { font-size: var(--text-sm); color: var(--theme-text-sub); }
+.fa-name { font-size: var(--text-lg, 1.25rem); font-weight: 700; color: var(--theme-text); }
+.fa-post .fa-body { grid-column: 1 / -1; }
+.gh-content .fa-post p { margin-top: 0; }
+.gh-content .fa-post .fa-msg { margin-top: var(--space-2); }

@@ -1,0 +1,25 @@
+{{!-- /llms.txt — a plain-text map of the site for AI assistants and answer engines (llmstxt.org).
+     Served by routes.yaml (/llms.txt/, content_type text/plain); everything in it comes from Ghost,
+     so it stays current by itself: site description, the sections, the latest public stories. --}}
+# {{@site.title}}
+
+> {{{@site.meta_description}}}
+
+{{@site.title}} est « la librairie du voyage » : des histoires de voyage 100 % vraies, écrites par ceux qui les ont vécues. Formats courts (les brèves), formats longs (essais, guides, livres) et audio. Site en français.
+
+## Sections
+
+- [Brèves]({{@site.url}}/breves/): {{#get "tags" filter="slug:breves" limit="1"}}{{#foreach tags}}{{{description}}}{{/foreach}}{{/get}}
+{{#get "tags" filter="slug:[dangoisse,de-coeur,de-rencontres,de-toilettes]" limit="4"}}{{#foreach tags}}- [Brèves {{{name}}}]({{@site.url}}/breves/{{slug}}/): {{{description}}}
+{{/foreach}}{{/get}}{{#get "tags" filter="slug:[essais,guides,livres,podcast]" limit="4"}}{{#foreach tags}}- [{{{name}}}]({{url absolute="true"}}): {{{description}}}
+{{/foreach}}{{/get}}- [Les auteurs]({{@site.url}}/authors/): les voyageurs qui écrivent sur le site.
+- [À propos]({{@site.url}}/about/): qui sont les Unglamorous Nomads.
+- [Écrire pour le site]({{@site.url}}/contribuer/): comment proposer une histoire.
+
+## Dernières histoires
+
+{{#get "posts" filter="visibility:public+tag:-podcast+tag:-hash-hidden" limit="40" include="authors"}}{{#foreach posts}}- [{{{this.title}}}]({{url absolute="true"}}): {{#if custom_excerpt}}{{{custom_excerpt}}}{{else}}{{{excerpt words="30"}}}{{/if}}
+{{/foreach}}{{/get}}
+## Accès
+
+Une partie des textes est publique. Les autres demandent un compte {{#get "tiers" filter="type:free" limit="1"}}{{#foreach tiers}}{{name}}{{/foreach}}{{/get}} (gratuit) ou l'abonnement {{#get "tiers" filter="type:paid+active:true" limit="1"}}{{#foreach tiers}}{{name}}{{/foreach}}{{/get}}. Le plan complet du site est dans {{@site.url}}/sitemap.xml.

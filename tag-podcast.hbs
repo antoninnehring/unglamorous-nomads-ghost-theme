@@ -1,0 +1,85 @@
+{{!< default}}
+{{!-- /tag/podcast/ — playable in place: the extracts for everyone, the full episodes for paying members (Ghost only sends a full episode's audio to members who have access) --}}
+<div class="pc">
+  {{#tag}}
+  <header class="pc-hero">
+    <div class="pc-hero-text">
+      <span class="lf-kicker">Écouter</span>
+      <h1 class="lf-title">Les brèves, à écouter.</h1>
+      <p class="lf-lead">Les histoires du site, lues au micro, avec la musique et les bruits de la route. {{#if @member.paid}}Tu écoutes les épisodes complets ici, sans quitter la page.{{else}}Les extraits sont pour tout le monde. Les épisodes complets, tu les écoutes avec le club.{{/if}}</p>
+      {{> "club-note" id="podcast"}}
+    </div>
+    <div class="pc-hero-list">
+      {{!-- members hear the full episodes, everyone else the extracts --}}
+      {{#if @member.paid}}
+      {{!-- the member player: one bar for every episode listed below (podcastExtraits.js) --}}
+      <div class="pc-player" data-state="idle">
+        <h2 class="pc-sub">En écoute</h2>
+        <p class="pc-player-title">Choisis un épisode, ou écoute le plus récent.</p>
+        <div class="pc-player-controls">
+          <button type="button" class="pc-player-btn pc-player-prev" aria-label="Épisode précédent"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="2.4" height="14"/><polygon points="19 5 9 12 19 19"/></svg></button>
+          <button type="button" class="pc-player-btn pc-player-toggle" aria-label="Lecture"><svg class="hp-icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg><svg class="hp-icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+          <button type="button" class="pc-player-btn pc-player-next" aria-label="Épisode suivant"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 5 15 12 5 19"/><rect x="16.6" y="5" width="2.4" height="14"/></svg></button>
+        </div>
+        <div class="pc-player-seek">
+          <input type="range" class="pc-player-range" min="0" max="1000" value="0" step="1" aria-label="Position dans l'épisode">
+          <span class="pc-player-time"><span class="pc-player-now">0:00</span> / <span class="pc-player-dur">0:00</span></span>
+        </div>
+      </div>
+      {{else}}
+      <h2 class="pc-sub">Écouter un extrait</h2>
+      <ol class="hp-extraits">
+        {{#get "posts" limit="6" filter="tag:podcast+tag:hash-extrait" order="published_at desc"}}
+          {{#foreach posts}}
+            <li class="hp-extrait">
+              <button type="button" class="hp-extrait-play" aria-label="Écouter">
+                <span class="hp-extrait-btn">
+                  <svg class="hp-icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                  <svg class="hp-icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                </span>
+              </button>
+              <span class="hp-extrait-body">
+                <a href="{{url}}" class="hp-extrait-title">{{title}}</a>
+                <span class="hp-extrait-meta">Extrait<span class="hp-extrait-dur"></span></span>
+                <span class="hp-extrait-bar"></span>
+              </span>
+              <template>{{content}}</template>
+            </li>
+          {{/foreach}}
+        {{/get}}
+      </ol>
+      {{/if}}
+    </div>
+  </header>
+  {{/tag}}
+
+  {{#if @member.paid}}
+  <section class="pc-episodes" aria-label="Tous les épisodes">
+    <h2 class="pc-episodes-title">Tous les épisodes</h2>
+    <ol class="hp-extraits pc-episode-list">
+      {{#get "posts" limit="100" filter="tag:podcast+tag:-hash-extrait+tag:-hash-hidden" order="published_at desc"}}
+        {{#foreach posts}}
+            <li class="hp-extrait">
+              <button type="button" class="hp-extrait-play" aria-label="Écouter">
+                <span class="hp-extrait-btn">
+                  <svg class="hp-icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                  <svg class="hp-icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                </span>
+              </button>
+              <span class="hp-extrait-body">
+                <a href="{{url}}" class="hp-extrait-title">{{title}}</a>
+                <span class="hp-extrait-meta">Épisode complet · {{date format="D MMM YYYY"}}<span class="hp-extrait-dur"></span></span>
+                <span class="hp-extrait-bar"></span>
+              </span>
+              <template>{{content}}</template>
+            </li>
+        {{/foreach}}
+      {{/get}}
+    </ol>
+  </section>
+  {{/if}}
+
+</div>
+
+
+{{> "explorateur-cta"}}

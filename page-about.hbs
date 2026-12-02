@@ -1,0 +1,121 @@
+{{!< default}}
+{{!-- /about/ — the story, told as a road: a hero, a manifesto that reads itself as you scroll,
+      a timeline with photo breaks, the formats, and a light invitation to write. --}}
+{{#post}}
+<div class="ab">
+
+  <header class="ab-hero">
+    <p class="ab-kicker ab-reveal">Qui sommes-nous ?</p>
+    <h1 class="ab-title">
+      <span class="ab-line ab-reveal">Au début,</span>
+      <span class="ab-line ab-reveal">on était deux.</span>
+      <span class="ab-line ab-line-accent ab-reveal">Et demi.</span>
+    </h1>
+    <figure class="ab-hero-photo ab-reveal">
+      <picture class="pp"><source type="image/avif" srcset="{{> "print-srcset-avif" src="/content/images/2024/11/PXL_20241103_163357655.jpg"}}" sizes="(max-width: 740px) and (min-resolution: 2.2dppx) 75vw, (max-width: 740px) 100vw, 60vw"><img class="ab-img" src="{{img_url "/content/images/2024/11/PXL_20241103_163357655.jpg" size="l"}}" srcset="{{> "print-srcset" src="/content/images/2024/11/PXL_20241103_163357655.jpg"}}" sizes="(max-width: 740px) and (min-resolution: 2.2dppx) 75vw, (max-width: 740px) 100vw, 60vw" alt="Le camion, un Renault Midliner M210 4x4, devant un ferry" loading="eager"></picture>
+      <figcaption>Le camion. Renault Midliner M210 4x4, dernière acquisition.</figcaption>
+    </figure>
+  </header>
+
+  <section class="ab-manifesto" aria-label="Monsieur tout le monde">
+    <p class="ab-big" data-words>On nous a souvent dit qu'on ne faisait « pas comme tout le monde ». Mais qui est ce tout le monde ? Celui qui trait les chèvres de l'arrière-pays ardéchois ? Celui qui patauge dans les rizières vietnamiennes ? Monsieur tout le monde n'existe pas. On est tous la niche de quelqu'un. La nôtre s'appelle nomade.</p>
+  </section>
+
+  <section class="ab-road" aria-label="Notre histoire">
+    <div class="ab-road-line" aria-hidden="true"><span class="ab-road-fill"></span></div>
+
+    <article class="ab-stop ab-reveal">
+      <span class="ab-when">Avant</span>
+      <h2 class="ab-stop-title">La claque.</h2>
+      <p>Les premiers voyages, et la découverte qu'on ne savait rien. On regardait le monde par une seule des cent fenêtres de la tour : toujours le même arbre, le même oiseau, le même bout de gazon. Alors on a commencé à ouvrir les autres.</p>
+    </article>
+
+    <figure class="ab-break ab-break-left ab-reveal">
+      <picture class="pp"><source type="image/avif" data-srcset="{{> "print-srcset-avif" src="/content/images/2024/11/PXL_20210806_120757395-1.jpg"}}" sizes="(max-width: 740px) 100vw, 60vw"><img class="ab-img" data-src="{{img_url "/content/images/2024/11/PXL_20210806_120757395-1.jpg" size="l"}}" data-srcset="{{> "print-srcset" src="/content/images/2024/11/PXL_20210806_120757395-1.jpg"}}" sizes="(max-width: 740px) 100vw, 60vw" alt="Écrire sur un ordinateur, assise contre la voiture" data-lazy-print></picture>
+      <figcaption>2021. Le bureau a des roues.</figcaption>
+    </figure>
+
+    <article class="ab-stop ab-reveal">
+      <span class="ab-when">Mars 2024</span>
+      <h2 class="ab-stop-title">Les premiers textes.</h2>
+      <p>Margaux écrit, depuis toujours. Le site ouvre avec <em>Turista, les 12 commandements</em> et <em>Est-ce que tu es heureuse ?</em>. Antonin, webdesigner, amoureux de tout ce qui fait « broom broom » et du bois, construit la plateforme.</p>
+    </article>
+
+    <article class="ab-stop ab-reveal">
+      <span class="ab-when">31 décembre 2024</span>
+      <h2 class="ab-stop-title">Une brève par semaine.</h2>
+      <p>Première brève : <em>Une phobie singulière</em>. Des micro-récits à scroller sans dommage cérébral. Ils font rire, peur, réfléchir. Depuis, il en tombe une chaque semaine.</p>
+    </article>
+
+    <figure class="ab-break ab-break-wide ab-reveal">
+      <picture class="pp"><source type="image/avif" data-srcset="{{> "print-srcset-avif" src="/content/images/2024/11/PXL_20220824_071726134.PORTRAIT.jpg"}}" sizes="(max-width: 740px) 100vw, 60vw"><img class="ab-img" data-src="{{img_url "/content/images/2024/11/PXL_20220824_071726134.PORTRAIT.jpg" size="l"}}" data-srcset="{{> "print-srcset" src="/content/images/2024/11/PXL_20220824_071726134.PORTRAIT.jpg"}}" sizes="(max-width: 740px) 100vw, 60vw" alt="Écrire en tailleur sur l'herbe, à côté du camion" data-lazy-print></picture>
+      <figcaption>Ne réduisons pas le monde à la vue étroite d'une seule de ses fenêtres.</figcaption>
+    </figure>
+
+    <article class="ab-stop ab-reveal">
+      <span class="ab-when">Février 2025</span>
+      <h2 class="ab-stop-title">Un premier livre.</h2>
+      <p><em>La terre des poules</em>, recueil de nouvelles. Suivi en 2026 par <em>Davia, la sultane corse</em>. Des livres entiers, en auto-édition.</p>
+    </article>
+
+    <article class="ab-stop ab-reveal">
+      <span class="ab-when">2025</span>
+      <h2 class="ab-stop-title">D'autres plumes.</h2>
+      <p>Lucie, Sarah, Christian, Gwynplaine, Jack, puis Nico, parti de Nantes en stop en 2016 pour faire le tour du monde sans avion. Des voix singulières, pas des influenceurs.</p>
+    </article>
+
+    {{!-- every writer but the founders: big square portraits scattered across the whole page, no frames --}}
+    <div class="ab-plumes" aria-label="Les plumes">
+      {{#get "authors" filter="slug:-[margaux,antonin]+profile_image:-null" limit="100" order="name asc"}}{{#foreach authors}}
+      <span class="ab-plume ab-reveal"><picture class="pp"><source type="image/avif" data-srcset="{{> "print-srcset-avif" src=profile_image}}" sizes="160px"><img class="ab-img" data-srcset="{{> "print-srcset" src=profile_image}}" sizes="160px" data-src="{{img_url profile_image size='m'}}" alt="{{name}}" data-lazy-print></picture></span>
+      {{/foreach}}{{/get}}
+    </div>
+
+    <article class="ab-stop ab-reveal">
+      <span class="ab-when">Juin 2025</span>
+      <h2 class="ab-stop-title">Écouter.</h2>
+      <p>Les brèves deviennent des épisodes : lues au micro, avec la musique et les bruits de la route. Cinquante-quatre épisodes plus tard, on prépare la suite.</p>
+    </article>
+
+    <figure class="ab-break ab-break-right ab-reveal">
+      <picture class="pp"><source type="image/avif" data-srcset="{{> "print-srcset-avif" src="/content/images/2024/11/PXL_20240229_084818745.jpg"}}" sizes="(max-width: 740px) 100vw, 60vw"><img class="ab-img" data-src="{{img_url "/content/images/2024/11/PXL_20240229_084818745.jpg" size="l"}}" data-srcset="{{> "print-srcset" src="/content/images/2024/11/PXL_20240229_084818745.jpg"}}" sizes="(max-width: 740px) 100vw, 60vw" alt="Une cabane en bois, un hamac, un bureau" data-lazy-print></picture>
+      <figcaption>Parfois, on s'arrête. Jamais longtemps.</figcaption>
+    </figure>
+
+    <article class="ab-stop ab-stop-now ab-reveal">
+      <span class="ab-when">Aujourd'hui</span>
+      <h2 class="ab-stop-title">
+        {{#get "posts" limit="1" as |p pages|}}{{pages.total}}{{/get}} histoires,
+        {{#get "authors" limit="1" as |a pages|}}{{pages.total}}{{/get}} plumes, un camion.
+      </h2>
+      <p>Pas de pub, pas de sponsor, pas de lien affilié. Ce sont les explorateurs qui font vivre le site.</p>
+    </article>
+
+    {{!-- the next stop: the road runs into the call for writers (pages.css: the line ends under the card) --}}
+    <aside class="ab-invite ab-reveal" aria-label="Appel à plumes">
+      {{> "visa-stamp" class="ab-invite-stamp" label="PLUMES"}}
+      <span class="ab-when">Prochain arrêt</span>
+      <p class="ab-invite-kicker">Appel à plumes</p>
+      <h2 class="ab-invite-title">Tu as vécu un truc improbable en voyage&nbsp;?</h2>
+      <ol class="ab-invite-ways">
+        <li><span class="ab-invite-n">01</span><strong>L'histoire et la plume.</strong> Ton profil d'auteur s'ouvre ici, et tes brèves et tes essais partent d'ici.</li>
+        <li><span class="ab-invite-n">02</span><strong>L'histoire, pas la plume.</strong> Tu la racontes, quelqu'un d'autre se charge de l'écrire.</li>
+        <li><span class="ab-invite-n">03</span><strong>La plume, pas l'histoire.</strong> Bienvenue aussi : un nomade t'attend pour écrire la sienne.</li>
+      </ol>
+      <a href="/contribuer/" class="btn btn-primary ab-invite-go">Proposer une histoire <span aria-hidden="true">→</span></a>
+    </aside>
+  </section>
+
+  <section class="ab-formats" aria-label="Ce qu'on lit ici">
+    <h2 class="ab-h2 ab-reveal">Ce qu'on lit ici</h2>
+    <ul class="ab-formats-list">
+      <li class="ab-reveal"><a href="/breves/"><span class="ab-f-name">Brèves</span><span class="ab-f-desc">Des micro-récits, vrais, courts, une fois par semaine.</span></a></li>
+      <li class="ab-reveal"><a href="/tag/essais/"><span class="ab-f-name">Essais</span><span class="ab-f-desc">On voyage de manière critique, on élargit les perspectives.</span></a></li>
+      <li class="ab-reveal"><a href="/tag/guides/"><span class="ab-f-name">Guides</span><span class="ab-f-desc">Utiles, mais nés d'une envie de faire rire, pas d'informer.</span></a></li>
+      <li class="ab-reveal"><a href="/tag/livres/"><span class="ab-f-name">Livres</span><span class="ab-f-desc">Des ouvrages entiers, sur la route.</span></a></li>
+      <li class="ab-reveal"><a href="/tag/podcast/"><span class="ab-f-name">Écouter</span><span class="ab-f-desc">Les brèves, lues au micro.</span></a></li>
+    </ul>
+  </section>
+
+</div>
+{{/post}}

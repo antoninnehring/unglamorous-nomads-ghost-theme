@@ -1,0 +1,12 @@
+<div class="gh-editions gh-dark" style="background-color:{{@custom.upsell_background}}">
+     <div class="gh-upsell-details">
+          {{#if @custom.upsell_section}}<span class="gh-card-tag smallcaps">{{@custom.upsell_section}}</span>{{/if}} 
+          {{#if @custom.upsell_headline}}<h3>{{@custom.upsell_headline}}</h3>{{/if}} 
+          {{#if @custom.upsell_description}}<p>{{@custom.upsell_description}}</p>{{/if}}
+          {{#if @custom.upsell_link}}<a class="btn btn-primary" href="{{@custom.upsell_link}}">{{@custom.upsell_link_text}}</a>{{/if}} 
+    </div>
+    <div class="gh-upsell-image">
+          <img src="{{@custom.upsell_cover}}" alt="{{@custom.upsell_headline}}">
+     </div>
+   
+</div>

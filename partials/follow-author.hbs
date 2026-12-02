@@ -1,0 +1,30 @@
+{{!-- « Suivre <auteur> » (the designer, 29/10/2026): family and friends follow an author and get an email each time that
+      author publishes, nothing else (no Tuesday newsletter). Used inside an author context (the author page, or the loop over a story's authors).
+      in="page": the author page, under the bio; in="post": the end of a story, with the portrait.
+      A visitor types an email: a new address follows at once, signed in, without a confirmation link; a known one
+      gets Ghost's sign-in email and follows once back. A member presses the button (Suivre ↔ Suivi).
+      The server side is a companion tool outside this repo (notifications service); the page side assets/js/follow.js. --}}
+<div class="fa fa-{{in}}" data-follow="{{slug}}" data-follow-name="{{name}}">
+    {{#match in "post"}}
+    <a class="fa-who" href="{{url}}">
+        {{#if profile_image}}<span class="fa-pic"><img src="{{img_url profile_image size="xs"}}" srcset="{{> "print-srcset" src=profile_image}}" sizes="64px" alt="" loading="lazy"></span>{{/if}}
+        <span class="fa-who-text"><span class="fa-by">Une histoire de</span><span class="fa-name">{{name}}</span></span>
+    </a>
+    {{/match}}
+    <div class="fa-body">
+        <p class="fa-lead">Reçois ses prochaines histoires par email. Rien d'autre.</p>
+        {{#if @member}}
+        <button type="button" class="btn btn-secondary fa-btn" data-follow-toggle aria-pressed="false"><span class="fa-off">Suivre {{name}}</span><span class="fa-on">Tu suis {{name}}</span></button>
+        <p class="fa-msg fa-msg-on">Tu recevras un email à chacune de ses histoires. Appuie de nouveau pour arrêter.</p>
+        {{else}}
+        <form class="fa-form" data-follow-form data-members-form="signin" novalidate>
+            <label class="nl-cta-label" for="fa-email-{{slug}}-{{in}}">Adresse email</label>
+            <input id="fa-email-{{slug}}-{{in}}" class="ds-input" data-members-email type="email" autocomplete="email" placeholder="adresse@email.com" required>
+            <input class="lp-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-secondary fa-btn" type="submit"><span class="fa-idle">Suivre {{name}}</span><span class="fa-busy">Un instant…</span></button>
+            <p class="fa-msg fa-ok">Tu as déjà un compte : un lien de connexion file vers ta boîte. Clique-le, et c'est fait.</p>
+            <p class="fa-msg fa-err">Oups, ton adresse est peut-être mal tapée.</p>
+        </form>
+        {{/if}}
+    </div>
+</div>

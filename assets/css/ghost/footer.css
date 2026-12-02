@@ -1,0 +1,118 @@
+/* Global Footer
+/* ---------------------------------------------------------- */
+/* Four columns: the brand (account links, the app, the legal line), then three link groups —
+   Lire (Ghost's main menu), L'équipage (the secondary navigation), Suivre (socials + notifications).
+   Tablet: the three groups side by side, the brand as a row underneath. Phone: Lire and L'équipage
+   side by side, Suivre under them, the brand last. */
+
+.gh-foot {
+    --foot-fade: 96px;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-5);
+    overflow: hidden;
+    max-width: 100vw;
+    background: var(--theme-bg2);       /* one shade under the page */
+    /* same gutter as the nav and the page body, or the columns sit wider than everything above */
+    padding: var(--foot-fade) var(--space-page) var(--space-7);
+}
+/* page → footer halftone (dither.js › footerDissolve) */
+.dz-dissolve-foot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--foot-fade);
+    pointer-events: none;
+}
+
+.gh-foot .gh-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 0;
+    text-align: left;
+}
+.gh-foot h2 { margin: 0 0 var(--space-3); }   /* type: .ds-eyebrow (ds.css) */
+
+/* every list the same: Ghost's .nav lists and the plain ones */
+.gh-foot ul { list-style: none; margin: 0; padding: 0; display: block; }
+.gh-foot ul li { padding: 0; margin: 0 !important; }
+.gh-foot ul li a {
+    display: inline-block;
+    padding: 5px 0;
+    font-size: var(--text-base);
+    line-height: 1.4;
+}
+.gh-foot a { color: inherit; text-decoration: none; }
+.gh-foot a:hover { color: var(--color-primary); }
+
+/* the brand column: the full logo in place of a title, the legal line pinned to the bottom */
+.gh-foot-logo { display: block; margin-bottom: var(--space-4); }
+.gh-foot-logo img { display: block; height: 56px; width: auto; }
+[data-theme="dark"] .gh-foot-logo img { filter: brightness(0) invert(0.85); }   /* same flip as the header logo */
+.gh-foot-brand .gh-foot-legal { margin-top: auto; }
+
+/* copyright + credit: one line, one quiet style (secondary ink for WCAG AA, the credit underlined) */
+.gh-foot .gh-foot-legal,
+.gh-foot .gh-foot-legal a {
+    padding: 0;
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-regular);
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+    color: var(--theme-text-sub);
+}
+.gh-foot .gh-foot-legal { margin-bottom: 0; padding-top: var(--space-4); }
+.gh-foot .gh-foot-legal a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* "Installer l'appli" (under the account links) and the notifications (under the socials): quiet
+   outline buttons, their feedback one line of text under each (pwa.js) */
+.gh-foot-app { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.gh-foot-app .pwa-hint { flex-basis: 100%; }
+/* installing the app is a phone thing: no install button where there is a mouse */
+@media (hover: hover) and (pointer: fine) { .gh-foot-install { display: none !important; } }
+.gh-foot .gh-foot-btn {
+    gap: var(--space-2);
+    background: transparent;
+    border: 1px solid color-mix(in srgb, currentColor 45%, transparent);   /* a real outline, in either theme */
+    color: var(--theme-text-sub) !important;
+    font-weight: var(--weight-medium, 500);
+}
+.gh-foot .gh-foot-btn:hover { color: var(--theme-text) !important; border-color: currentColor; box-shadow: none; transform: none; }
+.gh-foot-btn svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gh-foot-btn[aria-pressed="true"] { color: var(--theme-text) !important; }
+.gh-foot-btn[hidden] { display: none !important; }
+.pwa-hint { max-width: 30ch; margin: var(--space-2) 0 0; font-size: var(--text-xs); line-height: 1.5; color: var(--theme-text-sub); }
+.pwa-hint[hidden] { display: none; }
+
+/* tablet: the three groups side by side, the brand a row underneath —
+   logo left, account links and the app button on the right, the legal line below */
+@media (max-width: 1000px) {
+    .gh-foot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gh-foot > .gh-foot-brand {
+        order: 10;
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3) var(--space-6);
+        padding-top: var(--space-5);
+        border-top: 1px solid var(--theme-line-subtle, rgba(43,7,11,.1));
+    }
+    .gh-foot-brand .gh-foot-logo { margin: 0 auto 0 0; }
+    .gh-foot-brand ul { display: flex; gap: var(--space-5); white-space: nowrap; }
+    .gh-foot-brand .gh-foot-app { margin: 0; }
+    .gh-foot-brand .gh-foot-legal { flex-basis: 100%; padding-top: 0; }
+}
+
+/* phone: Lire | L'équipage, then Suivre, then the brand */
+@media (max-width: 600px) {
+    .gh-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
+    .gh-foot > .gh-container:nth-last-child(1) { grid-column: 1 / -1; }   /* Suivre */
+    .gh-foot-brand .gh-foot-logo { flex-basis: 100%; }
+    .gh-foot-brand ul { flex-wrap: wrap; gap: 0 var(--space-5); }
+}

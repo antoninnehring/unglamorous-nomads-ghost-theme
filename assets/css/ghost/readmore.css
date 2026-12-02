@@ -1,0 +1,187 @@
+/* Read More
+/* ---------------------------------------------------------- */
+
+.gh-readmore {
+    padding-top: 2.4rem;
+}
+.gh-readmore > h2 { text-align: center; }
+.gh-readmorecontent {                   /* no rule under it: the footer's dither does the transition */
+    margin-top: var(--margin);
+}
+
+.gh-readmore-inner {
+    display: grid;
+    /* never an orphan: all the cards share one row (however many there are),
+       and phones stack them in one column */
+    grid-auto-flow: column;
+    /* a card is never wider than in a row of three: one or two related posts stay card-sized, centred
+       (a lone card used to fill the whole width) */
+    grid-auto-columns: minmax(0, 380px);
+    justify-content: center;
+    grid-auto-rows: 1fr;
+    gap: var(--gap);
+    padding: 0 var(--space-page) var(--margin);
+}
+
+.gh-readmore-inner .gh-card { overflow: visible; }
+
+/* Force standard vertical card layout in related posts */
+.gh-readmore-inner .gh-card-link {
+    flex-direction: column !important;
+    gap: 0 !important;
+}
+
+.gh-readmore-inner .gh-card-picture {
+    width: 100% !important;
+    aspect-ratio: 4/3 !important;
+    flex: none !important;
+    height: auto !important;
+}
+
+.gh-readmore-inner .gh-card-title {
+    font-size: var(--text-lg) !important;      /* same as the cards on the section pages */
+}
+.gh-readmore-inner .gh-card-link { align-items: stretch; padding: 0; text-align: left; }
+.gh-readmore-inner .gh-card-tag,
+.gh-readmore-inner .gh-card-tags-row { left: 0; right: auto; justify-content: flex-start; }
+
+.gh-readmore-inner .gh-card-content {
+    flex: 1;
+    padding: var(--gap) 0 !important;
+}
+
+.gh-readmore-inner .gh-card-content p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: var(--text-sm) !important;
+}
+
+.gh-readmore-inner .gh-card-meta .orange {
+    display: none;
+}
+
+/* Fallback for next/prev (no cards) */
+.gh-readmore-inner:has(.gh-readmore-next) {
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+}
+
+@media (max-width: 700px) {
+    .gh-readmore-inner {
+        grid-template-columns: 1fr;
+        grid-auto-flow: row;
+        justify-content: stretch;
+    }
+}
+
+.gh-readmore-prev, .gh-readmore-next {
+    min-width: 50%;
+    align-items: center;
+    text-align: center;
+    justify-content: flex-end;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    aspect-ratio: 16/9;
+    filter: brightness(.6);
+}
+.gh-readmore-prev:hover, .gh-readmore-next:hover {
+    filter: brightness(1);
+}
+
+.gh-readmore a {
+    display: flex;
+    color: currentColor;
+    text-decoration: none;
+    padding: var(--margin);
+    min-height: 100% ;
+    align-items: center;
+    gap: calc(var(--margin)/3);
+    transition: gap 0.3s ease; 
+
+}
+.gh-readmore a:hover {
+    gap: calc(var(--margin));
+}
+.gh-readmore > h2 { width: 100%; margin: 0 0 1.6rem; }   /* type: .ds-eyebrow (ds.css) */
+
+.gh-readmore svg {
+    display: inline-block;
+    max-height: var(--font-body);
+    filter: brightness(0) invert(1);
+}
+/* the arrows above are icons; the Explorateur seal is not — it must keep its size and its ink */
+.gh-readmore .club-seal svg { max-height: none; filter: none; }
+
+.gh-readmore h5 {
+    color: var(--color-blanc);
+    width: 100%;
+    font-size: inherit;
+    font-size: var(--text-sm);
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.gh-readmore svg + h5, .gh-readmore h5 + svg {
+    margin-left: 2vmin;
+}
+
+@media (max-width: 700px) {
+    .gh-readmore {
+        font-size: var(--text-base);
+    }
+    .gh-readmore svg {
+        margin: 0.1em 0 0;
+    }
+}
+
+/* Brève: previous / next, side by side on the page gutter, chevrons pointing the way */
+.breve-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    padding: var(--space-section) var(--space-page);
+}
+.bn-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-6);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--radius-card);
+    color: var(--theme-text);
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.bn-link:hover { background: var(--theme-bg2); border-color: var(--theme-text); }
+/* hover: a halftone in the ink rises from the outer bottom corner (dither.js › breveNavCorners) */
+.bn-link { position: relative; overflow: hidden; isolation: isolate; }
+.bn-dots { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; }
+.bn-link:hover .bn-dots, .bn-link:focus-visible .bn-dots { opacity: 1; }
+.bn-next { grid-column: 2; justify-content: flex-end; text-align: right; }
+.bn-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.bn-label { margin: 0; }
+.bn-title {
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    line-height: 1.3;                  /* 1.15 cut the descenders (g, p) at the clamp's hidden edge */
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+.bn-chev { flex: none; width: 28px; height: 28px; transition: transform 0.2s ease; }
+.bn-prev:hover .bn-chev { transform: translateX(-4px); }
+.bn-next:hover .bn-chev { transform: translateX(4px); }
+@media (max-width: 740px) {
+    .breve-nav { grid-template-columns: 1fr; }
+    .bn-next { grid-column: auto; }
+}
+
+@media (max-width: 740px) {
+    .gh-readmore-inner { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+}

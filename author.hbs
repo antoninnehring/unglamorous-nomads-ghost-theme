@@ -1,0 +1,120 @@
+{{!< default}}
+
+<div class="gh-page ap">
+
+    <div class="ap-wrap">
+
+        {{#author}}
+
+        {{!-- share card made by a companion tool outside this repo (cover, portrait, count stamp, name, logo — all printed) --}}
+        {{!-- ?v=: the card design version (VERSION in a companion tool outside this repo — bump both together),
+             so link previews fetch a redesigned card instead of their cached one. All the share tags: Ghost's own are off on author pages (default.hbs, exclude="social_data") --}}
+        {{#contentFor "share-meta"}}
+    <meta property="og:site_name" content="{{@site.title}}">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="{{name}} — {{@site.title}}">
+    <meta property="og:description" content="{{#if bio}}{{bio}}{{else}}Les histoires de {{name}} sur {{@site.title}}.{{/if}}">
+    <meta property="og:url" content="{{url absolute="true"}}">
+    <meta property="og:image" content="{{@site.url}}/content/images/og/authors/{{slug}}.jpg?v=24">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{name}} sur {{@site.title}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{name}} — {{@site.title}}">
+    <meta name="twitter:description" content="{{#if bio}}{{bio}}{{else}}Les histoires de {{name}} sur {{@site.title}}.{{/if}}">
+    <meta name="twitter:url" content="{{url absolute="true"}}">
+    <meta name="twitter:image" content="{{@site.url}}/content/images/og/authors/{{slug}}.jpg?v=24">
+        {{/contentFor}}
+
+        <header class="ap-hero">
+            <a class="ap-back" href="/authors/"><span aria-hidden="true">←</span> Tous les auteurs</a>
+            <div class="ap-cover">
+                {{!-- computers: the cover's own print, dots worked out for this full-bleed box (printbake.py › COVER_W); phones: the
+                     ladder, picked for the dots by dither.js › lazyPrints (18/10/2026: the 2000 file showed dots 1.5-2x too big) --}}
+                {{#if cover_image}}<picture class="pp"><source media="(min-width: 741px)" type="image/avif" srcset="{{img_url cover_image size="w2560" format="avif"}}?v={{> "cover-v"}}"><source type="image/avif" data-srcset="{{> "print-srcset-avif" src=cover_image}}" sizes="100vw"><img class="ap-cover-img" data-lazy-print data-srcset="{{> "print-srcset" src=cover_image}}" sizes="100vw" data-src="{{img_url cover_image size='l'}}?v={{> "print-v"}}" alt="" fetchpriority="high"></picture>{{else}}{{#if profile_image}}<picture class="pp"><source type="image/avif" srcset="{{> "print-srcset-avif" src=profile_image}}" sizes="100vw"><img class="ap-cover-img" srcset="{{> "print-srcset" src=profile_image}}" sizes="100vw" src="{{img_url profile_image size='l'}}?v={{> "print-v"}}" alt="" loading="eager" fetchpriority="high"></picture>{{/if}}{{/if}}
+            </div>
+            <div class="ap-id">
+                {{#if profile_image}}<span class="ap-pic-wrap">
+                    <span class="ap-pic"><picture class="pp"><source type="image/avif" srcset="{{> "print-srcset-avif" src=profile_image}}" sizes="(max-width: 740px) 160px, 220px"><img srcset="{{> "print-srcset" src=profile_image}}" sizes="(max-width: 740px) 160px, 220px" src="{{img_url profile_image size='m'}}" alt="{{name}}"></picture></span>
+                    {{#get "posts" filter="authors:{{slug}}+tag:-podcast" limit="1" as |p pages|}}
+                    <span class="ap-count-stamp" role="img" aria-label="{{pages.total}} histoires">
+                        <svg viewBox="0 0 160 104" aria-hidden="true">
+                            <ellipse cx="80" cy="52" rx="76" ry="48" class="club-line"/>
+                            <defs><path id="ap-oval-bottom" d="M 14,52 A 66,38 0 0,0 146,52"/></defs>
+                            <text class="ap-count-num" x="80" y="62" text-anchor="middle">{{pages.total}}</text>
+                            <text class="club-text" text-anchor="middle"><textPath href="#ap-oval-bottom" startOffset="50%">HISTOIRES</textPath></text>
+                        </svg>
+                    </span>
+                    {{/get}}
+                </span>{{/if}}
+                <div class="ap-text">
+                    {{#if location}}<span class="ap-where">{{location}}</span>{{/if}}
+                    <h1 class="ap-name">{{name}}</h1>
+                    {{#if bio}}<p class="ap-bio">{{bio}}</p>{{/if}}
+                    {{> "follow-author" in="page"}}
+                    <div class="gh-author-links">
+                        {{!-- clap / copy-share the page, first in the row (its link previews as the author card) --}}
+                        {{> "social-bar" key=(concat "author-" slug) url=(url absolute="true") title=(concat name " · " @site.title) react=(concat "Applaudir " name)}}
+                    {{!-- Ghost stores handles; social_url only knows the site's own Facebook/X, so the other
+                         profile links are built here (empty hrefs reopened this page, 29/10) --}}
+                    {{#if website}}
+                        <a href="{{website}}" target="_blank" rel="noopener" class="ds-link">Site web</a>
+                    {{/if}}
+                    {{#if facebook}}
+                        <a href="{{social_url type='facebook'}}" target="_blank" rel="noopener" class="ds-link">Facebook</a>
+                    {{/if}}
+                    {{#if twitter}}
+                        <a href="{{social_url type='twitter'}}" target="_blank" rel="noopener" class="ds-link">Twitter</a>
+                    {{/if}}
+                    {{#if mastodon}}
+                        <a href="https://{{mastodon}}" target="_blank" rel="noopener" class="ds-link">Mastodon</a>
+                    {{/if}}
+                    {{#if threads}}
+                        <a href="https://www.threads.net/@{{threads}}" target="_blank" rel="noopener" class="ds-link">Threads</a>
+                    {{/if}}
+                    {{#if linkedin}}
+                        <a href="https://www.linkedin.com/in/{{linkedin}}" target="_blank" rel="noopener" class="ds-link">LinkedIn</a>
+                    {{/if}}
+                    {{#if bluesky}}
+                        <a href="https://bsky.app/profile/{{bluesky}}" target="_blank" rel="noopener" class="ds-link">Bluesky</a>
+                    {{/if}}
+                    {{#if instagram}}
+                        <a href="https://www.instagram.com/{{instagram}}/" target="_blank" rel="noopener" class="ds-link">Instagram</a>
+                    {{/if}}
+                    {{#if tiktok}}
+                        <a href="https://www.tiktok.com/@{{tiktok}}" target="_blank" rel="noopener" class="ds-link">TikTok</a>
+                    {{/if}}
+                    {{#if youtube}}
+                        <a href="https://www.youtube.com/@{{youtube}}" target="_blank" rel="noopener" class="ds-link">YouTube</a>
+                    {{/if}}
+                </div>
+                </div>
+            </div>
+        </header>
+
+        {{!-- the author's stories: the 3 most read (bento), then all of them as a list.
+              Ghost 6 caps {{#get}} at 100 (limit="all" is gone): two pages, up to 200 stories. --}}
+
+        {{!-- filled by assets/js/popularity.js from Umami views (a companion tool outside this repo); stays hidden without them.
+             The same photo cards as the brèves (partials/breve-card.hbs): caption over the print. --}}
+        <section class="ap-popular" hidden>
+            <h2 class="ap-sec-title">Les plus lues</h2>
+            <div class="ap-bento"></div>
+        </section>
+        <template class="ap-cards">
+            {{#get "posts" filter="authors:{{slug}}+tag:-podcast" limit="100" page="1" include="authors,tags"}}{{#foreach posts}}{{> "breve-card" big=true}}{{/foreach}}{{/get}}
+            {{#get "posts" filter="authors:{{slug}}+tag:-podcast" limit="100" page="2" include="authors,tags"}}{{#foreach posts}}{{> "breve-card" big=true}}{{/foreach}}{{/get}}
+        </template>
+
+        <h2 class="ap-sec-title ap-all-title">Toutes les histoires</h2>
+        <ol class="ap-list">
+            {{#get "posts" filter="authors:{{slug}}+tag:-podcast" limit="100" page="1" include="tags"}}{{#foreach posts}}{{> "author-row"}}{{/foreach}}{{/get}}
+            {{#get "posts" filter="authors:{{slug}}+tag:-podcast" limit="100" page="2" include="tags"}}{{#foreach posts}}{{> "author-row"}}{{/foreach}}{{/get}}
+        </ol>
+
+        {{/author}}
+
+    </div>
+</div>
+
+{{> "explorateur-cta"}}

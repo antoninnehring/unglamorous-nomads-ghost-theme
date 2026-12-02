@@ -1,0 +1,383 @@
+/* Post Hero — Full-bleed image fading into content
+/* Matches MagicPath: PageArticlePost
+/* ---------------------------------------------------------- */
+
+.post-template .gh-viewport {
+    padding-top: 0;
+}
+
+/* The hero — image sits behind hero and body, fades away gradually */
+.gh-post-hero {
+    position: relative;
+    width: 100%;
+    min-height: 110vh;                    /* immersive: the photo fills the screen and runs on a bit */
+    min-height: 110svh;
+    display: flex;
+    align-items: center;                  /* title mid-photo: the long dot fade runs below it */
+    justify-content: center;
+    z-index: 1;
+    overflow: visible;
+}
+
+/* The article element gets position:relative so the absolute image is scoped */
+.post-template .gh-article {
+    position: relative;
+}
+
+/* Background image — absolute within article, 1200px tall, fades into content */
+.gh-post-hero-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: max(1400px, calc(110svh + 520px));   /* the photo reaches well past the hero: the long fade needs it */
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.gh-post-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;          /* full colour: the file already is the print (a companion tool outside this repo) */
+    opacity: 0;                           /* shown once loaded and decoded (post.hbs script → .is-loaded) */
+    transition: opacity 0.6s ease;        /* over the small print already on screen (--hero-ph) */
+}
+.gh-post-hero-image.is-loaded img { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .gh-post-hero-image img { transition-duration: 0.3s; } }
+
+/* Parallax: as the page scrolls, the photo slides down at 30% of the scroll, so it moves slower than the
+   page. The dot fade stays with the text; only the photo moves under it. The gap this opens at the top
+   of the box is already above the screen by then. Longhand lists: the fade-in keeps its own timeline. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gh-post-hero-image img {
+      animation-name: hero-drift;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes hero-drift { from { translate: 0 0; } to { translate: 0 30vh; } }
+
+.gh-post-hero-image source {
+    display: none;
+}
+
+@keyframes heroReveal {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Very long smooth gradient — fades image into page bg */
+.gh-post-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Light mode gradient */
+.gh-post-hero-overlay {
+    background: linear-gradient(
+        180deg,
+        transparent 20%,
+        rgba(245,240,235,0.19) 40%,
+        rgba(245,240,235,0.50) 60%,
+        rgba(245,240,235,0.80) 75%,
+        #F5F0EB 90%
+    );
+}
+
+/* Dark mode gradient */
+[data-theme="dark"] .gh-post-hero-overlay {
+    background: linear-gradient(
+        180deg,
+        transparent 20%,
+        rgba(44,37,34,0.19) 40%,
+        rgba(44,37,34,0.50) 60%,
+        rgba(44,37,34,0.80) 75%,
+        #2C2522 90%
+    );
+}
+
+/* Hero content — centered, on top of image */
+.gh-post-hero-content {
+    position: relative;
+    z-index: 4;
+    text-align: center;
+    max-width: min(58%, 1000px);
+    margin-inline: auto;
+    padding-top: 0;                      /* centred, then lifted: the extra room below puts the title block well above the middle */
+    padding-bottom: 14vh;
+    animation: heroContentReveal 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;   /* no start delay: the title counts as painted (LCP) only once visible */
+}
+
+@keyframes heroContentReveal {
+    0% {
+        opacity: 0.01;                   /* not 0: text at opacity 0 doesn't count as painted, and the LCP waited out the fade (+1.3 s on a phone) */
+        transform: translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Category tag — colored by category */
+.gh-post-hero-tag { display: block; margin-bottom: 24px; }
+/* the design system tag (as on the brève cards): a rubber stamp, outline only, slightly tilted */
+.ds-stamp-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: #F5F0EB;
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    line-height: 1.3;
+    transform: rotate(-4deg);
+}
+.ds-stamp-tag[data-cat] { color: var(--cat-fg); }
+/* on a photo an outline alone never holds its contrast: solid fill in the category's dark, bright text */
+/* plain block, no outline: the category's own colour, or the title's when there is no category */
+.gh-post-hero .ds-stamp-tag { background: #FFFFFF; color: var(--color-ink); border-color: transparent; }
+[data-theme="dark"] .gh-post-hero .ds-stamp-tag { background: var(--color-ink); color: #F5F0EB; }
+.gh-post-hero .ds-stamp-tag[data-cat] { background: var(--cat-fg); color: var(--cat-bg); border-color: transparent; }
+
+/* Title — giant and centered on the photo, in sentence case like every other title in the theme,
+   carried by the hard ink offset rather than a panel */
+/* The photo is blended into the page, so it darkens on paper and lightens on ink: the title
+   takes the opposite side each time and needs no shadow to hold. */
+.gh-post-hero .gh-title {
+    font-family: var(--font-sans-serif);
+    font-size: clamp(56px, 9.6vw, 132px);
+    font-weight: var(--weight-bold);
+    line-height: 0.92;
+    margin: 0 0 32px;
+    text-transform: none;
+    text-wrap: balance;
+    color: #F5F0EB;                          /* paper white in both themes (2026-10-06): it always sits on the photo */
+    text-align: center;
+    /* a wide, soft halo in the opposite colour (dark under the light title, light under the dark one in
+       dark mode), centred: it lifts the title off pale photos without reading as a shadow. No offset —
+       the fill and the outline below each cast it, and offset copies drew ghosts */
+    /* as a filter on the whole title, not a text-shadow: a text-shadow is painted between the outline and
+       the fill, which drew a darker seam inside every letter */
+    text-shadow: none;
+    filter: drop-shadow(0 0 0.35em rgba(43, 7, 11, 0.3));
+    /* heavier than the font's 800: a same-colour outline painted under the fill */
+    -webkit-text-stroke: 0.028em currentColor;
+    paint-order: stroke fill;
+    letter-spacing: -0.005em;
+}
+
+[data-theme="dark"] .gh-post-hero .gh-title { color: #F5F0EB; }
+
+/* Author row — on the paper, right before the story */
+.gh-post-hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-family: var(--font-sans-serif);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--theme-text-sub);          /* on the paper now, under the fade */
+    text-shadow: none;
+}
+.gh-post-hero-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 700;
+}
+@media (hover: hover) { .gh-post-hero-author:hover { color: var(--theme-text); text-decoration: underline; text-underline-offset: 3px; } }
+.gh-post-hero-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;                   /* a small square portrait, like the photo cards */
+    object-fit: cover;
+    border: 0;
+    box-shadow: none;
+}
+.gh-post-hero-sep { opacity: 0.7; }
+
+/* "Lire plus tard" / "Liseuse" sit on the photo too: solid paper chips, ink text */
+.gh-article:has(> .gh-post-hero-image) .gh-article-info .btn {
+    background: var(--theme-bg2);
+    color: var(--theme-text) !important;
+    border: 0;
+    box-shadow: none;
+    font-weight: 700;
+}
+@media (hover: hover) {
+    .gh-article:has(> .gh-post-hero-image) .gh-article-info .btn:hover { background: var(--theme-border); }
+}
+.gh-article:has(> .gh-post-hero-image) .gh-article-info .btn.readlist-saved { color: var(--color-accent) !important; }
+
+/* Category-specific tag colors */
+
+/* Remove old elements replaced by hero */
+.post-template .gh-feature-image { display: none; }
+
+/* Article info bar — no border, centered */
+.post-template .gh-article-info {
+    border-top: none;
+    justify-content: center;
+    padding: var(--gap) var(--margin);
+    position: relative;
+    z-index: 10;
+}
+/* the byline and the two buttons open the article now, not the hero — side by side once there is room */
+.post-template .gh-article-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    box-sizing: border-box;
+    width: min(860px, 100% - 40px);           /* same box as the chapo (reading.css), at every width */
+    padding-inline: 0;
+    margin-inline: auto;
+    margin-top: var(--space-6);               /* below the fade, on clean paper */
+}
+@media (min-width: 900px) {
+    .post-template .gh-article-info {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        box-sizing: border-box;
+        width: min(860px, 100% - 40px);       /* same box as the chapo (reading.css): edges flush, no padding */
+        max-width: none;
+        padding-inline: 0;
+        margin-inline: auto;
+    }
+}
+
+/* Content area must sit above the background image */
+.post-template .gh-content {
+    position: relative;
+    z-index: 5;
+}
+
+.post-template .gh-footer {
+    position: relative;
+    z-index: 5;
+}
+
+.post-template .gh-readmore {
+    position: relative;
+    z-index: 5;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+    .gh-post-hero-content {
+        max-width: 80%;
+        padding-top: 0;                  /* lifted like desktop (it used to push the block down) */
+        padding-bottom: 14vh;
+    }
+}
+
+@media (max-width: 740px) {
+    .gh-post-hero-content {
+        max-width: 95%;
+        padding-top: 0;                  /* higher on the photo than the middle, like on bigger screens */
+        padding-bottom: 10vh;
+    }
+    .gh-post-hero .gh-title {
+        font-size: clamp(30px, 9vw, 56px);
+    }
+    .gh-post-hero-meta {
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: var(--text-xs);
+    }
+}
+
+/* the fade is a fine halftone (dither.js › postHeroDots); the gradient above is only the no-JS fallback */
+.gh-post-hero-overlay.has-dots,
+[data-theme="dark"] .gh-post-hero-overlay.has-dots { background: none; }
+.gh-post-hero-dots { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+@media (max-width: 740px) { .gh-post-hero { min-height: 100vh; min-height: 100svh; } }   /* phones: the photo fills the screen, a sliver of paper below says there's more */
+.post-template .gh-article .gh-canvas { margin-top: var(--space-5); }   /* the story starts right under the buttons */
+
+/* Lire plus tard / Liseuse up in the hero: one paper pill, two halves, a hairline between */
+.gh-post-hero .gh-post-metacont {
+    display: inline-flex;
+    align-items: stretch;
+    margin-top: var(--space-5);
+    border-radius: 6px;
+    background: #F5F0EB;
+    box-shadow: none;
+    overflow: hidden;
+}
+.gh-post-hero .gh-post-metacont .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    padding: 0 14px;                     /* same on both halves */
+    border: 0 !important;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #2B070B !important;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-shadow: none;
+    transition: background-color 0.2s ease;
+}
+.gh-post-hero .gh-post-metacont .btn + .btn { box-shadow: inset 1px 0 0 rgba(43, 7, 11, 0.15); }
+.gh-post-hero .gh-post-metacont .btn svg { width: 17px; height: 17px; }
+@media (hover: hover) { .gh-post-hero .gh-post-metacont .btn:hover { background: #FFFFFF; } }
+.gh-post-hero .gh-post-metacont .btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -3px; }
+.gh-post-hero .gh-post-metacont .readlist-saved { color: var(--color-accent) !important; }
+/* the old row under the hero is empty on photo posts now */
+.gh-article:has(> .gh-post-hero-image) .gh-article-info:not(:has(*)) { display: none; }
+
+.gh-post-hero .gh-post-metacont .btn { flex: none; width: auto !important; min-width: 0 !important; justify-content: flex-start; }
+.gh-post-hero .gh-post-metacont .btn { flex: 0 0 auto; width: max-content !important; max-width: none; }
+
+/* the photo blends into the page rather than being faded flat: multiplied into the paper on
+   light, screened into the ink on dark, so it sits in the page in either theme */
+.gh-post-hero-image { background: var(--theme-bg); }
+/* while the hero print loads (post.hbs): the 300px print at once, blurred so it reads as a photo coming into focus,
+   not as enlarged dots; on a computer the 1000px print lands over it; the hero print fades in on top */
+.gh-post-hero-image::before {
+    content: "";
+    position: absolute;
+    inset: -24px -24px auto;
+    height: calc(var(--hero-photo-h, calc(110svh + 60px)) + 48px);   /* framed like the photo that lands over it */
+    background: var(--hero-ph, none) center 20% / cover no-repeat;
+    filter: blur(10px);
+}
+@media (min-width: 741px) {
+    .gh-post-hero-image::before { background: var(--hero-mid, none) center 20% / cover no-repeat, var(--hero-ph, none) center 20% / cover no-repeat; filter: blur(3px); }
+}
+/* the photo stops where the dot fade turns to solid paper (--hero-photo-h, dither.js › postHeroDots): what's below is
+   never seen, and cropping to the taller box zoomed landscape photos in by a third or more (the designer, 1/11/2026) */
+.gh-post-hero-image picture { position: relative; z-index: 1; display: block; width: 100%; height: var(--hero-photo-h, calc(110svh + 60px)); }
+/* #photo-bas / #photo-haut (the designer, 1/11/2026): a photo that fits has no slack for object-position to use, so the tag
+   enlarges it from its top edge (everything slides down) or from its bottom edge (everything slides up) */
+.hero-photo-bas img, .hero-photo-bas::before { scale: 1.4; transform-origin: 50% 0; }
+.hero-photo-haut img, .hero-photo-haut::before { scale: 1.4; transform-origin: 50% 100%; }
+.gh-post-hero-image img { mix-blend-mode: normal; }   /* was multiply: the print's paper is the page's (#F5F0EB), and multiply over the small print under it (--hero-ph) darkened the photo */
+/* dark: the photo as it is, a touch dimmed, so the paper-white title reads (screened, it washed out pale) */
+[data-theme="dark"] .gh-post-hero-image img { mix-blend-mode: normal; filter: brightness(0.8); }
+@keyframes heroReveal { 0% { opacity: 0; } 100% { opacity: 1; } }
+.gh-post-hero .gh-post-metacont { gap: 0 !important; column-gap: 0 !important; }   /* the two halves touch; the hairline is the only divider */
+.gh-post-hero .gh-post-metacont .btn + .btn { margin-left: 0 !important; }

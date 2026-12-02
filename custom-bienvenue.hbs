@@ -1,0 +1,60 @@
+{{!< default}}
+{{!-- Template "Bienvenue" — the page a new free member lands on after signing up (Ghost › Tiers ›
+      the free tier's welcome page; pick this template in the page's settings).
+      A plain boarding pass: the member's name, the free tier's own name as class, Tuesday mornings;
+      the stub is the first trip — the story given on signup (the post carrying the internal tag #offerte).
+      Then the page's own text ("le mot de l'équipage") and three brèves to start with.
+      Today's date on the stamp comes from assets/js/welcome.js. --}}
+{{#post}}
+<div class="wb">
+  <header class="wb-head">
+    <span class="ds-eyebrow">Inscription confirmée</span>
+    <h1 class="ds-h1 wb-title">{{title}}</h1>
+    {{> "welcome-quote" filter="tag:hash-citation-bienvenue"}}
+  </header>
+
+  <section class="wb-pass" aria-label="Carte d'embarquement">
+    <div class="wb-main">
+      <div class="wb-top">
+        {{!-- the site's wordmark (Ghost › Design › logo), drawn in the text colour so it reads on light and dark (the designer, 22/10/2026) --}}
+        {{#if @site.logo}}<span class="wb-brand wb-brand-logo" role="img" aria-label="{{@site.title}}" style="--wb-logo: url('{{@site.logo}}')"></span>{{else}}<span class="wb-brand">{{@site.title}}</span>{{/if}}
+        <span class="wb-kind">Carte d'embarquement</span>
+      </div>
+      <div class="wb-passenger">
+        <span class="wb-l">Passager</span>
+        <span class="wb-name">{{#if @member.name}}{{@member.name}}{{else if @member}}{{@member.email}}{{else}}—{{/if}}</span>
+      </div>
+      <dl class="wb-grid">
+        <div><dt class="wb-l">Classe</dt><dd>{{#get "tiers" filter="type:free" limit="1"}}{{#foreach tiers}}{{name}}{{/foreach}}{{/get}}</dd></div>
+        <div><dt class="wb-l">Départ</dt><dd>Chaque mardi matin</dd></div>
+      </dl>
+    </div>
+
+    <div class="wb-stub">
+      <span class="wb-l">Premier trajet</span>
+      {{!-- the reader's own story (the designer, 27/10/2026): ?histoire=<slug> (the « Bienvenue à bord » email's button), else the
+            story they signed up from on this device (assets/js/signupReturn.js) — « Reprendre ta lecture »; else the latest
+            brève, « Commencer à lire ». The swap is assets/js/signupReturn.js › welcomeStub. --}}
+      {{#get "posts" filter="tag:breves+visibility:public" limit="1"}}{{#foreach posts}}
+          <a class="wb-gift" href="{{url}}" data-welcome-stub>
+            {{#if feature_image}}<span class="wb-gift-media"><picture class="pp"><source type="image/avif" srcset="{{> "print-srcset-avif" src=feature_image}}" sizes="280px"><img class="ds-photocard-img" srcset="{{> "print-srcset" src=feature_image}}" sizes="280px" src="{{img_url feature_image size='m'}}" alt=""></picture></span>{{/if}}
+            <span class="wb-gift-title">{{title}}</span>
+            <span class="btn wb-gift-btn">Commencer à lire</span>
+          </a>
+      {{/foreach}}{{else}}
+        <a class="wb-gift" href="/breves/" data-welcome-stub><span class="wb-gift-title">Les brèves</span><span class="btn wb-gift-btn">Commencer à lire</span></a>
+      {{/get}}
+      {{> "visa-stamp" class="wb-stamp" label="EMBARQUÉ"}}
+    </div>
+  </section>
+
+  {{#if html}}
+  <section class="wb-note">
+    <span class="ds-eyebrow">Le mot de l'équipage</span>
+    <div class="gh-content wb-note-body">{{content}}</div>
+  </section>
+  {{/if}}
+
+  {{> "welcome-next"}}
+</div>
+{{/post}}
